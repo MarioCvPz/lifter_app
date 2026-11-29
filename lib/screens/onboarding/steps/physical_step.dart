@@ -3,8 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../models/models.dart';
 import '../onboarding_widgets.dart';
 
-/// Pregunta 3: sexo, fecha de nacimiento, altura y peso. Son los datos de
-/// la fórmula de calorías.
+/// Pregunta 3: los datos de la fórmula de calorías.
 class PhysicalStep extends StatefulWidget {
   const PhysicalStep({
     super.key,
@@ -22,7 +21,6 @@ class PhysicalStep extends StatefulWidget {
   static const minWeightKg = 30;
   static const maxWeightKg = 250;
 
-  /// Mensaje de error, o null si los datos están en rangos razonables.
   static String? validate(UserProfile profile) {
     final age = profile.age;
     final height = profile.heightCm;
@@ -52,8 +50,7 @@ class _PhysicalStepState extends State<PhysicalStep> {
     text: _initialText(widget.profile.weightKg, decimals: 1),
   );
 
-  /// Texto inicial de un campo: vacío si vale 0 (cuenta nueva, sin
-  /// rellenar); si no, el valor que ya tenía el usuario.
+  /// Vacío si vale 0 (cuenta nueva).
   static String _initialText(double value, {required int decimals}) =>
       value > 0 ? value.toStringAsFixed(decimals) : '';
 
@@ -64,8 +61,7 @@ class _PhysicalStepState extends State<PhysicalStep> {
     super.dispose();
   }
 
-  /// Convierte el texto a número (acepta coma decimal). Si no es un
-  /// número, devuelve 0 y la validación mostrará el error.
+  /// Acepta coma decimal. Si no es un número, 0 y la validación avisará.
   double _parse(String text) =>
       double.tryParse(text.trim().replaceAll(',', '.')) ?? 0;
 
@@ -125,7 +121,6 @@ class _PhysicalStepState extends State<PhysicalStep> {
   }
 }
 
-/// Botón que abre el calendario y muestra la fecha y la edad calculada.
 class _BirthDateField extends StatelessWidget {
   const _BirthDateField({required this.profile, required this.onChanged});
 

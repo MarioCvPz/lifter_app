@@ -14,9 +14,8 @@ import 'steps/injuries_step.dart';
 import 'steps/personal_step.dart';
 import 'steps/physical_step.dart';
 
-/// Cuestionario inicial: una pregunta por pantalla, con barra de progreso y
-/// botones "Atrás" y "Siguiente". Las respuestas se guardan en [_draft], una
-/// copia del perfil, y no llegan a Firestore hasta pulsar "Empezar".
+/// Cuestionario inicial. Las respuestas se guardan en [_draft] y no llegan
+/// a Firestore hasta pulsar "Empezar".
 class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({super.key});
 
@@ -25,39 +24,32 @@ class OnboardingScreen extends StatefulWidget {
 }
 
 class _OnboardingScreenState extends State<OnboardingScreen> {
-  /// Número de preguntas.
   static const _stepCount = 8;
 
   late UserProfile _draft;
   int _step = 0;
   bool _loaded = false;
 
-  /// Plan generado con las respuestas al pulsar "Ver mi plan". Mientras es
-  /// null se ven las preguntas; si no, "Tu plan". Es el mismo que se guarda
-  /// al pulsar "Empezar", así que se guarda lo que el usuario ha visto.
+  /// Mientras es null se ven las preguntas; si no, "Tu plan". Es el mismo
+  /// que se guarda, así se guarda lo que el usuario ha visto.
   TrainingPlan? _plan;
 
-  /// True mientras se guardan las respuestas en Firestore.
   bool _saving = false;
 
-  /// Error del paso actual o del guardado. Se muestra encima de los
-  /// botones (un SnackBar los taparía).
+  /// Se muestra encima de los botones (un SnackBar los taparía).
   String? _error;
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     if (_loaded) return;
-    // app.dart solo abre esta pantalla con sesión, así que hay usuario.
+    // app.dart solo abre esta pantalla con sesión.
     final user = SessionScope.of(context).user!;
-    // Copia del perfil para no cambiar el del store hasta guardar.
     _draft = user.copy();
-    // Los días por semana salen siempre de los días marcados.
     _draft.daysPerWeek = _draft.trainingDays.length;
     _loaded = true;
   }
 
-  /// Error del paso actual, o null si se puede avanzar.
   String? _validateStep() => switch (_step) {
     0 => PersonalStep.validate(_draft),
     2 => PhysicalStep.validate(_draft),
@@ -80,19 +72,16 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     });
   }
 
-  /// "Cambiar respuestas": vuelve a la primera pregunta. Las respuestas se
-  /// conservan, así que solo hay que cambiar lo que se quiera.
+  /// Vuelve a la primera pregunta conservando las respuestas.
   void _changeAnswers() => setState(() {
     _error = null;
     _plan = null;
     _step = 0;
   });
 
-  /// "Empezar": guarda el perfil. Si va bien, app.dart cambia solo a la
-  /// pantalla principal porque el perfil ya tiene onboardingCompleted.
+  /// Si va bien, app.dart cambia solo a la pantalla principal.
   Future<void> _start(TrainingPlan plan) async {
-    // Se coge el store antes del await: después, el context puede no ser
-    // válido.
+    // Antes del await: después, el context puede no ser válido.
     final store = SessionScope.of(context);
     setState(() {
       _saving = true;
@@ -102,7 +91,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       ..name = _draft.name.trim()
       ..surname = _draft.surname.trim();
     final error = await store.completeOnboarding(_draft, plan);
-    // Si ha ido bien, esta pantalla ya no existe y no hay nada que hacer.
+    // Si ha ido bien, esta pantalla ya no existe.
     if (!mounted) return;
     setState(() {
       _saving = false;
@@ -115,13 +104,12 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     _step--;
   });
 
-  /// Redibuja la pantalla cuando un paso cambia una respuesta y quita el
-  /// error, que ya puede no ser cierto.
+  /// Quita el error, que ya puede no ser cierto.
   void _onChanged() => setState(() => _error = null);
 
   Widget _currentStep() {
-    // La key hace que cada paso sea un widget nuevo: así sus campos de
-    // texto se crean con los valores del borrador al volver atrás.
+    // Cada paso es un widget nuevo: así sus campos se crean con los valores
+    // del borrador al volver atrás.
     final key = ValueKey(_step);
     return switch (_step) {
       0 => PersonalStep(key: key, profile: _draft, onChanged: _onChanged),
@@ -154,7 +142,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     );
   }
 
-  /// La pregunta actual con la barra de progreso y los botones.
   Widget _questions() {
     return Column(
       children: [
@@ -177,7 +164,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   }
 }
 
-/// "Paso X de N" y la barra de progreso.
 class _ProgressHeader extends StatelessWidget {
   const _ProgressHeader({required this.step, required this.stepCount});
 
@@ -205,7 +191,6 @@ class _ProgressHeader extends StatelessWidget {
   }
 }
 
-/// Mensaje de error (si lo hay) y los botones "Atrás" y "Siguiente".
 class _NavigationButtons extends StatelessWidget {
   const _NavigationButtons({
     required this.error,
@@ -218,7 +203,6 @@ class _NavigationButtons extends StatelessWidget {
   final String? error;
   final bool canGoBack;
 
-  /// En la última pregunta el botón dice "Ver mi plan".
   final bool isLastStep;
   final VoidCallback onBack;
   final VoidCallback onNext;

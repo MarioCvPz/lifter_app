@@ -1,8 +1,7 @@
 import '../models/models.dart';
 
-/// Estadísticas de un usuario en las últimas [weeks] semanas (la última es la
-/// actual, de lunes a hoy). Las usan la ficha de cliente del entrenador y los
-/// informes en Excel/PDF. Solo calcula: no lee de Firestore.
+/// Estadísticas de un usuario en las últimas [weeks] semanas (la última, de
+/// lunes a hoy). Para la ficha de cliente y los informes. No lee de Firestore.
 class ClientReport {
   ClientReport({
     required this.user,
@@ -29,16 +28,15 @@ class ClientReport {
   final int weeks;
   final DateTime now;
 
-  /// Ids de las rutinas que le ha asignado el entrenador del informe.
+  /// Las que le ha asignado el entrenador del informe.
   final Set<String> assignedRoutineIds;
 
-  /// Todos sus entrenos, del más reciente al más antiguo.
+  /// Del más reciente al más antiguo.
   final List<Workout> all;
 
-  /// Lunes de cada semana del periodo, de la más antigua a la actual.
+  /// De la más antigua a la actual.
   late final List<DateTime> weekStarts;
 
-  /// Entrenos dentro del periodo.
   late final List<Workout> inPeriod;
 
   String get name =>
@@ -55,14 +53,12 @@ class ClientReport {
 
   double get sessionsPerWeek => weeks == 0 ? 0 : sessions / weeks;
 
-  /// Sesiones hechas frente a las previstas (días/semana × semanas), en %.
-  /// Puede pasar de 100 si entrena más de lo previsto.
+  /// Sesiones hechas frente a las previstas, en %. Puede pasar de 100.
   double get adherencePct {
     final planned = daysPerWeek * weeks;
     return planned == 0 ? 0 : sessions * 100 / planned;
   }
 
-  /// Sesiones del periodo hechas desde una rutina asignada por el entrenador.
   int get assignedSessions => inPeriod
       .where(
         (w) => w.routineId != null && assignedRoutineIds.contains(w.routineId),
@@ -71,7 +67,7 @@ class ClientReport {
 
   DateTime? get lastWorkout => all.isEmpty ? null : all.first.date;
 
-  /// Días desde el último entreno (null si nunca ha entrenado).
+  /// Null si nunca ha entrenado.
   int? get daysSinceLast {
     final last = lastWorkout;
     if (last == null) return null;
@@ -80,10 +76,9 @@ class ClientReport {
     return a.difference(b).inHours ~/ 24;
   }
 
-  /// Sesiones de cada semana del periodo (misma posición que [weekStarts]).
+  /// Misma posición que [weekStarts].
   List<int> get sessionsByWeek => [for (final w in _byWeek) w.length];
 
-  /// Volumen (kg) de cada semana del periodo.
   List<double> get volumeByWeek => [
     for (final w in _byWeek) w.fold(0.0, (s, x) => s + x.volumeKg),
   ];
@@ -101,7 +96,7 @@ class ClientReport {
     return buckets;
   }
 
-  /// Ejercicios más hechos en el periodo: veces, series y peso máximo.
+  /// Veces, series y peso máximo.
   List<ExerciseSummary> topExercises({int limit = 5}) {
     final map = <String, ExerciseSummary>{};
     for (final w in inPeriod) {
@@ -123,9 +118,7 @@ class ClientReport {
     return list.take(limit).toList();
   }
 
-  /// Comentarios de sus ejercicios en el periodo, del más reciente al más
-  /// antiguo (como mucho [limit]). Así el entrenador ve, por ejemplo,
-  /// "Molestia en el hombro en la última serie".
+  /// Del más reciente al más antiguo (como mucho [limit]).
   List<ExerciseComment> recentComments({int limit = 5}) => [
     for (final w in inPeriod)
       for (final e in w.exercises)
@@ -134,7 +127,6 @@ class ClientReport {
   ].take(limit).toList();
 }
 
-/// Comentario que el cliente dejó en un ejercicio durante un entreno.
 typedef ExerciseComment = ({DateTime date, String exercise, String text});
 
 class ExerciseSummary {
@@ -146,9 +138,7 @@ class ExerciseSummary {
   double bestKg = 0;
 }
 
-/// Fecha corta dd/mm.
 String shortDate(DateTime d) =>
     '${d.day.toString().padLeft(2, '0')}/${d.month.toString().padLeft(2, '0')}';
 
-/// Fecha dd/mm/aaaa.
 String longDate(DateTime d) => '${shortDate(d)}/${d.year}';

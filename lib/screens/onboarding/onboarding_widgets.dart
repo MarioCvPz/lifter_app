@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../../theme/app_theme.dart';
 
-/// Título y explicación corta que encabezan cada pregunta del cuestionario.
 class StepHeader extends StatelessWidget {
   const StepHeader({super.key, required this.title, this.subtitle});
 
@@ -34,9 +33,6 @@ class StepHeader extends StatelessWidget {
   }
 }
 
-/// Lista de opciones de las que se elige una sola (objetivo, actividad,
-/// experiencia…). Es genérica (`<T>`), como un `List<T>` de Java: sirve
-/// igual para un enum que para un texto.
 class ChoiceList<T> extends StatelessWidget {
   const ChoiceList({
     super.key,
@@ -50,10 +46,8 @@ class ChoiceList<T> extends StatelessWidget {
   final List<T> options;
   final T selected;
 
-  /// Texto que se muestra para cada opción.
   final String Function(T option) label;
 
-  /// Frase opcional debajo de cada opción.
   final String Function(T option)? description;
   final ValueChanged<T> onSelected;
 

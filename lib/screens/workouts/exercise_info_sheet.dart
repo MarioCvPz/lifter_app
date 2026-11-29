@@ -6,9 +6,7 @@ import '../../data/stats.dart';
 import '../../data/workout_draft.dart';
 import '../../models/models.dart';
 
-/// Abre la hoja del ejercicio con dos pestañas: "Cómo hacerlo" y
-/// "Historial". [showHistory] abre directamente la segunda (botón
-/// "Historial" de la tarjeta).
+/// [showHistory] abre directamente la pestaña "Historial".
 Future<void> showExerciseInfoSheet(
   BuildContext context,
   Exercise exercise, {
@@ -44,8 +42,6 @@ Future<void> showExerciseInfoSheet(
   );
 }
 
-/// Datos del catálogo (no hay vídeos): grupo, material, patrón, tipo,
-/// nivel y zonas que carga.
 class _HowTo extends StatelessWidget {
   const _HowTo(this.exercise);
 
@@ -99,7 +95,6 @@ class _InfoTile extends StatelessWidget {
   }
 }
 
-/// Últimas veces que hizo el ejercicio: fecha, series y comentario.
 class _History extends StatelessWidget {
   const _History(this.exercise);
 

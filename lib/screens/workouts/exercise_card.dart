@@ -5,13 +5,9 @@ import '../../models/models.dart';
 import 'exercise_menu.dart';
 import 'set_row.dart';
 
-/// Tarjeta de un ejercicio del entrenamiento en directo: número, nombre,
-/// etiquetas con el objetivo, una fila por serie y los botones "Añadir
-/// serie", "Historial" y ✓✓.
-///
-/// No cambia el borrador por su cuenta (salvo lo que se escribe en los
-/// campos): avisa a la pantalla con los callbacks y la pantalla hace el
-/// cambio y repinta.
+/// Tarjeta de un ejercicio del entrenamiento en directo. No cambia el
+/// borrador por su cuenta (salvo los campos): avisa con los callbacks y la
+/// pantalla hace el cambio y repinta.
 class ExerciseCard extends StatelessWidget {
   const ExerciseCard({
     super.key,
@@ -29,25 +25,22 @@ class ExerciseCard extends StatelessWidget {
     required this.isLast,
   });
 
-  /// Posición en el entreno (1, 2, 3…).
   final int number;
   final DraftExercise item;
 
-  /// Series de la última vez, para las pistas.
   final List<WorkoutSet> lastSets;
 
   final VoidCallback onChanged;
   final ValueChanged<int> onToggleSet;
   final VoidCallback onAddSet;
 
-  /// Borra la serie de esa posición (al deslizar su fila).
+  /// Al deslizar la fila.
   final ValueChanged<int> onDeleteSet;
   final VoidCallback onMarkAll;
 
   final VoidCallback onHistory;
   final ValueChanged<ExerciseMenuAction> onMenu;
 
-  /// Para desactivar "Subir" en el primero y "Bajar" en el último.
   final bool isFirst;
   final bool isLast;
 
@@ -77,7 +70,6 @@ class ExerciseCard extends StatelessWidget {
     );
   }
 
-  /// Botón ⋯ con las opciones del ejercicio.
   Widget _menu() {
     return PopupMenuButton<ExerciseMenuAction>(
       tooltip: 'Opciones del ejercicio',
@@ -100,12 +92,10 @@ class ExerciseCard extends StatelessWidget {
     );
   }
 
-  /// Fila de la serie [i]. Se puede borrar deslizándola hacia la izquierda.
   Widget _setRow(BuildContext context, int i) {
     final scheme = Theme.of(context).colorScheme;
     return Dismissible(
-      // La key hace que cada fila conserve sus campos aunque se añadan o
-      // se borren series.
+      // Cada fila conserva sus campos aunque se añadan o borren series.
       key: ObjectKey(item.sets[i]),
       direction: DismissDirection.endToStart,
       background: Container(
@@ -130,7 +120,6 @@ class ExerciseCard extends StatelessWidget {
   }
 }
 
-/// Número de orden, nombre y botón ⋯.
 class _CardTitle extends StatelessWidget {
   const _CardTitle({
     required this.number,
@@ -168,7 +157,6 @@ class _CardTitle extends StatelessWidget {
   }
 }
 
-/// Comentario de hoy, bajo el nombre.
 class _Comment extends StatelessWidget {
   const _Comment(this.text);
 
@@ -197,7 +185,6 @@ class _Comment extends StatelessWidget {
   }
 }
 
-/// Etiquetas pequeñas: "4 series", "8–12 reps" y "Descanso 1:30".
 class _TargetTags extends StatelessWidget {
   const _TargetTags(this.item);
 
@@ -242,7 +229,6 @@ class _Tag extends StatelessWidget {
   }
 }
 
-/// Títulos de las columnas, alineados con [SetRow].
 class _SetsHeader extends StatelessWidget {
   const _SetsHeader();
 
@@ -274,7 +260,6 @@ class _SetsHeader extends StatelessWidget {
   }
 }
 
-/// "Añadir serie", "Historial" y ✓✓ (marcar todas).
 class _CardActions extends StatelessWidget {
   const _CardActions({
     required this.onAddSet,
@@ -290,8 +275,7 @@ class _CardActions extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        // En pantallas estrechas, los dos botones pasan a otra línea en
-        // vez de salirse de la tarjeta.
+        // En pantallas estrechas los botones bajan de línea en vez de salirse.
         Expanded(
           child: Wrap(
             children: [

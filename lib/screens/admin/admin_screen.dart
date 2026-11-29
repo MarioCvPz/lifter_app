@@ -8,8 +8,6 @@ import '../../widgets/brand.dart';
 import '../../widgets/help.dart';
 import 'catalog_screens.dart';
 
-/// Panel solo para admins: resumen de la app, usuarios y roles, y catálogo
-/// (alimentos, ejercicios y plantillas).
 class AdminScreen extends StatefulWidget {
   const AdminScreen({super.key});
 
@@ -132,7 +130,7 @@ class _AdminScreenState extends State<AdminScreen> {
     return RefreshIndicator(onRefresh: _load, child: child());
   }
 
-  // ------------------------------------------------------------ Resumen --
+  // --- Resumen ---
 
   Widget _summaryTab() {
     final store = SessionScope.of(context);
@@ -151,7 +149,6 @@ class _AdminScreenState extends State<AdminScreen> {
         ? 0
         : all.fold(0, (s, w) => s + w.durationMin) / all.length;
 
-    // Entrenos de toda la app en las últimas 8 semanas.
     const weeks = 8;
     final perWeek = List.filled(weeks, 0);
     for (final w in all) {
@@ -165,7 +162,6 @@ class _AdminScreenState extends State<AdminScreen> {
       if (ago >= 0 && ago < weeks) perWeek[weeks - 1 - ago]++;
     }
 
-    // Ejercicios más usados por todos.
     final counts = <String, int>{};
     for (final w in all) {
       for (final e in w.exercises) {
@@ -244,7 +240,7 @@ class _AdminScreenState extends State<AdminScreen> {
     ];
   }
 
-  // ----------------------------------------------------------- Usuarios --
+  // --- Usuarios ---
 
   Widget _usersTab() {
     final myUid = SessionScope.of(context).currentUid;
@@ -286,13 +282,16 @@ class _AdminScreenState extends State<AdminScreen> {
                 '${(_workouts?[u.uid] ?? const []).length} entrenos',
               ),
               isThreeLine: true,
+              // A otro admin no se le puede cambiar el rol.
               trailing: u.uid == myUid
                   ? Chip(label: Text('${u.profile.role.label} (tú)'))
+                  : !UserRole.assignable.contains(u.profile.role)
+                  ? Chip(label: Text(u.profile.role.label))
                   : DropdownButton<UserRole>(
                       value: u.profile.role,
                       underline: const SizedBox.shrink(),
                       items: [
-                        for (final r in UserRole.values)
+                        for (final r in UserRole.assignable)
                           DropdownMenuItem(value: r, child: Text(r.label)),
                       ],
                       onChanged: (r) {
@@ -306,7 +305,7 @@ class _AdminScreenState extends State<AdminScreen> {
   }
 }
 
-// -------------------------------------------------------------- Catálogo --
+// --- Catálogo ---
 
 class _CatalogTab extends StatelessWidget {
   const _CatalogTab();
@@ -342,16 +341,13 @@ class _CatalogTab extends StatelessWidget {
     );
   }
 
-  /// "1 plantilla" / "3 plantillas".
   static String _templatesText(int n) =>
       n == 1 ? '1 plantilla' : '$n plantillas';
 
-  /// Sube los ejercicios del archivo y crea las plantillas que faltan,
-  /// tras confirmar cuántos son.
   Future<void> _updateExercises(BuildContext context) async {
     final store = SessionScope.of(context);
     final messenger = ScaffoldMessenger.of(context);
-    // Se lee el archivo antes para poder decir cuánto se va a subir.
+    // Se lee antes para poder decir cuánto se va a subir.
     final seed = await CatalogSeed.load();
     final count = seed.exercises.length;
     final newTemplates = store.missingSeedTemplates(seed).length;

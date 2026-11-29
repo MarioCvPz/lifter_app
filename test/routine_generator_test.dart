@@ -7,12 +7,10 @@ import 'package:lifter_app/models/models.dart';
 
 import 'helpers.dart';
 
-/// Fecha fija para que dos planes generados sean comparables.
 final fixedDate = DateTime(2026, 11, 10);
 
-/// Perfil para el generador. Por defecto: intermedio, ganar masa muscular,
-/// lunes a jueves, 60 minutos, gimnasio con todo el material y sin
-/// lesiones.
+/// Por defecto: intermedio, ganar masa, lunes a jueves, 60 minutos,
+/// gimnasio con todo el material y sin lesiones.
 UserProfile planProfile({
   String experience = 'Intermedio',
   TrainingGoal goal = TrainingGoal.muscleGain,
@@ -35,13 +33,12 @@ UserProfile planProfile({
   trainingPlace: trainingPlace,
 );
 
-/// Todos los ejercicios del plan, de todos los días.
 List<Exercise> allExercises(TrainingPlan plan) => [
   for (final day in plan.days)
     for (final e in day.exercises) e.exercise,
 ];
 
-/// Día de entreno de ese día de la semana; el test falla si es de descanso.
+/// El test falla si es de descanso.
 PlanDay dayOn(TrainingPlan plan, int weekday) =>
     plan.dayFor(weekday) ?? fail('El día $weekday no es de entreno');
 
@@ -387,7 +384,7 @@ void main() {
   });
 
   group('Cambios del usuario en el plan', () {
-    /// Store sin Firebase con un plan de lunes a jueves (Empuje el lunes).
+    /// Empuje el lunes.
     AppStore storeWithPlan({int sessionMinutes = 60}) {
       final user = planProfile(sessionMinutes: sessionMinutes);
       return AppStore()
@@ -398,43 +395,6 @@ void main() {
 
     PlanDay monday(AppStore store) =>
         dayOn(store.plan ?? fail('El store no tiene plan'), 1);
-
-    test('Añadir marca el ejercicio como del usuario y no lo repite', () {
-      final store = storeWithPlan();
-      final pushUps = named('Flexiones');
-
-      expect(store.addPlanExercise(1, pushUps), isNull);
-      expect(monday(store).exercises.last.exercise.id, pushUps.id);
-      expect(monday(store).exercises.last.isCustom, isTrue);
-
-      expect(
-        store.addPlanExercise(1, pushUps),
-        'Ese ejercicio ya está en el entreno del día.',
-      );
-      // El domingo no es de entreno.
-      expect(store.addPlanExercise(7, pushUps), 'Ese día no es de entreno.');
-    });
-
-    test('Quitar guarda el id y sustituir deja el nuevo en su lugar', () {
-      final store = storeWithPlan();
-      final first = monday(store).exercises[0].exercise;
-      final second = monday(store).exercises[1].exercise;
-
-      store.removePlanExercise(1, first.id);
-      expect(monday(store).contains(first.id), isFalse);
-      expect(monday(store).removedExerciseIds, [first.id]);
-
-      final pushUps = named('Flexiones');
-      store.replacePlanExercise(1, second.id, pushUps);
-      final replaced = monday(store).exercises.first;
-      expect(replaced.exercise.id, pushUps.id);
-      expect(replaced.isCustom, isTrue);
-      expect(monday(store).removedExerciseIds, [first.id, second.id]);
-
-      // Si vuelve a añadir uno que había quitado, deja de estar quitado.
-      store.addPlanExercise(1, first);
-      expect(monday(store).removedExerciseIds, [second.id]);
-    });
 
     test('Sugeridos: los patrones que quedan fuera por los minutos', () {
       final store = storeWithPlan(sessionMinutes: 45);

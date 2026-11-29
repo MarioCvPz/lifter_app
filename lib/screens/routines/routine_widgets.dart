@@ -4,10 +4,9 @@ import '../../models/models.dart';
 import '../../theme/app_theme.dart';
 import '../workouts/live_workout_screen.dart';
 
-/// Diálogo para crear una rutina (nombre, descripción y ejercicios) a partir
-/// de [exercises] (el catálogo). Con [initial] edita esa rutina manteniendo su
-/// id. Con [askRecommendedDays] pide también para cuántos días por semana se
-/// recomienda (plantillas). Devuelve null si se cancela.
+/// Con [initial] edita esa rutina manteniendo su id. Con
+/// [askRecommendedDays] pide también los días recomendados (plantillas).
+/// Devuelve null si se cancela.
 Future<Routine?> showRoutineEditor(
   BuildContext context, {
   required List<Exercise> exercises,
@@ -28,9 +27,9 @@ Future<Routine?> showRoutineEditor(
   );
 }
 
-/// Los controladores viven en el State del diálogo para liberarlos cuando
-/// el diálogo ya se ha cerrado del todo (no al acabar showDialog, que vuelve
-/// antes de que termine la animación de cierre).
+/// Los controladores viven en el State para liberarlos cuando el diálogo
+/// se ha cerrado del todo (showDialog vuelve antes de que acabe la
+/// animación).
 class _RoutineEditorDialog extends StatefulWidget {
   const _RoutineEditorDialog({
     required this.title,
@@ -178,7 +177,6 @@ class _RoutineEditorDialogState extends State<_RoutineEditorDialog> {
           child: const Text('Cancelar'),
         ),
         FilledButton(
-          // Solo se puede guardar con nombre y al menos un ejercicio.
           onPressed: _name.text.trim().isEmpty || _selected.isEmpty
               ? null
               : _save,
@@ -191,13 +189,11 @@ class _RoutineEditorDialogState extends State<_RoutineEditorDialog> {
 
 void startWorkoutFrom(BuildContext context, Routine routine) {
   Navigator.of(context).push(
-    MaterialPageRoute(
-      builder: (_) => LiveWorkoutScreen(routine: routine),
-    ),
+    MaterialPageRoute(builder: (_) => LiveWorkoutScreen(routine: routine)),
   );
 }
 
-/// Color de acento de una rutina (estable para cada rutina).
+/// Estable para cada rutina.
 Color routineAccent(BuildContext context, Routine routine) {
   final scheme = Theme.of(context).colorScheme;
   final colors = [AppTheme.coral, scheme.secondary, scheme.tertiary];
@@ -215,10 +211,9 @@ class RoutineCard extends StatelessWidget {
 
   final Routine routine;
 
-  /// Texto extra (p. ej. quién la asignó).
   final String? caption;
 
-  /// Si no es null, aparece el botón de borrar (con confirmación).
+  /// Si no es null, aparece el botón de borrar.
   final VoidCallback? onDelete;
 
   final bool showUse;
@@ -267,7 +262,6 @@ class RoutineCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          // Cabecera con degradado del color de la rutina.
           Container(
             height: 136,
             decoration: BoxDecoration(
@@ -479,13 +473,12 @@ class _RoutineDetail extends StatelessWidget {
               const SizedBox(height: 8),
               FilledButton.icon(
                 onPressed: () {
-                  // Se coge el navigator antes de cerrar la hoja.
+                  // Antes de cerrar la hoja.
                   final nav = Navigator.of(context);
                   nav.pop();
                   nav.push(
                     MaterialPageRoute(
-                      builder: (_) =>
-                          LiveWorkoutScreen(routine: routine),
+                      builder: (_) => LiveWorkoutScreen(routine: routine),
                     ),
                   );
                 },

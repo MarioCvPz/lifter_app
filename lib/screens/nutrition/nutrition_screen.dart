@@ -195,7 +195,6 @@ class _NutritionScreenState extends State<NutritionScreen> {
     );
     if (g == null || g <= 0) return;
 
-    // Se apunta en el día que se está viendo, con la hora actual.
     final now = DateTime.now();
     store.addNutrition(
       NutritionEntry(
@@ -215,11 +214,9 @@ class _NutritionScreenState extends State<NutritionScreen> {
   }
 }
 
-/// Pide los gramos de un alimento. Devuelve null si se cancela.
-///
-/// El controlador vive en el State del diálogo para liberarlo cuando el
-/// diálogo ya se ha cerrado del todo (no al acabar showDialog, que vuelve
-/// antes de que termine la animación de cierre).
+/// Devuelve null si se cancela. El controlador vive en el State para
+/// liberarlo cuando el diálogo se ha cerrado del todo (showDialog vuelve
+/// antes de que acabe la animación).
 class _GramsDialog extends StatefulWidget {
   const _GramsDialog({required this.food});
 

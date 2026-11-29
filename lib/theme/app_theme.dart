@@ -1,15 +1,12 @@
 import 'package:flutter/material.dart';
 
-/// Tema oscuro de la app: grafito con acentos coral (primario), lima
-/// (secundario) y ámbar (terciario). Fuente Plus Jakarta Sans.
+/// Tema oscuro: grafito con acentos coral, lima y ámbar.
 class AppTheme {
   static const font = 'PlusJakartaSans';
 
-  /// Coral intenso de botones y elementos activos (texto blanco encima).
   static const coral = Color(0xFFFF6B4A);
   static const coralLight = Color(0xFFFF8C6B);
 
-  /// Radios: tarjetas normales y tarjetas grandes.
   static const radius = 16.0;
   static const radiusLg = 32.0;
 

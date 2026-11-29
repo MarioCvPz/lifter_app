@@ -62,7 +62,6 @@ void main() {
     );
     // El nivel es el del ejercicio más exigente (peso muerto: Avanzado).
     expect(routine.level, 'Avanzado');
-    // 3 ejercicios × 5 min.
     expect(routine.estimatedMin, 15);
     expect(routine.muscleGroups, ['Pecho', 'Piernas', 'Espalda']);
   });

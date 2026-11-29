@@ -6,9 +6,8 @@ import 'package:pdf/widgets.dart' as pw;
 
 import 'client_report.dart';
 
-/// Informe de un entrenador sobre sus usuarios, en Excel (datos en tablas)
-/// o en PDF (resumen con gráficas). Se descarga con file_saver, que funciona
-/// en web, Android, iOS y escritorio.
+/// Informe del entrenador sobre sus usuarios, en Excel (tablas) o PDF
+/// (resumen con gráficas).
 class TrainerReport {
   TrainerReport({
     required this.trainerName,
@@ -33,7 +32,7 @@ class TrainerReport {
   List<DateTime> get _weekStarts =>
       clients.isEmpty ? const [] : clients.first.weekStarts;
 
-  // ---------------------------------------------------------------- Excel --
+  // --- Excel ---
 
   Uint8List buildExcel() {
     final book = xl.Excel.createExcel();
@@ -177,7 +176,7 @@ class TrainerReport {
     mimeType: MimeType.microsoftExcel,
   );
 
-  // ------------------------------------------------------------------ PDF --
+  // --- PDF ---
 
   static const _coral = PdfColor.fromInt(0xFFFF6B4A);
   static const _teal = PdfColor.fromInt(0xFF2A9D8F);
@@ -485,7 +484,7 @@ class TrainerReport {
     ];
   }
 
-  // ------------------------------------------------------- gráficas PDF --
+  // --- Gráficas ---
 
   pw.Widget _barChart({
     required List<String> labels,

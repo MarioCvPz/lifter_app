@@ -5,11 +5,8 @@ import 'package:google_sign_in/google_sign_in.dart';
 
 import '../models/models.dart';
 
-/// Entrar, registrarse y salir con Firebase Auth. Al crear una cuenta guarda
-/// también su perfil en `users/{uid}`.
-///
-/// Los métodos devuelven null si todo va bien o un mensaje de error para
-/// mostrar al usuario.
+/// Al crear una cuenta guarda también su perfil en `users/{uid}`. Los
+/// métodos devuelven null si va bien o el mensaje de error.
 class AuthService {
   bool _googleReady = false;
 
@@ -64,8 +61,7 @@ class AuthService {
     }
   }
 
-  /// Entra (o crea la cuenta) con Google. Devuelve null si va bien o si el
-  /// usuario cierra el selector de cuentas.
+  /// También null si el usuario cierra el selector de cuentas.
   Future<String?> signInWithGoogle() async {
     try {
       final UserCredential cred;
@@ -136,17 +132,14 @@ class AuthService {
     await _auth.signOut();
   }
 
-  /// Perfil a partir de los datos de la cuenta de Firebase (nombre de
-  /// Google o la parte del correo antes de la @).
+  /// Con el nombre de Google o lo que va antes de la @ del correo.
   static UserProfile defaultProfile(User fbUser) {
     final email = fbUser.email ?? '';
     final name = fbUser.displayName ?? email.split('@').first;
     return _newProfile(name: name, email: email);
   }
 
-  /// Perfil de una cuenta nueva. La altura y el peso van a 0 ("sin
-  /// rellenar") para que el cuestionario los muestre vacíos y obligue a
-  /// escribirlos.
+  /// Altura y peso a 0 para que el cuestionario obligue a escribirlos.
   static UserProfile _newProfile({
     required String name,
     required String email,

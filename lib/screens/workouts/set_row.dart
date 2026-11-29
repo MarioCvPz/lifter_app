@@ -4,12 +4,7 @@ import 'package:flutter/services.dart';
 import '../../data/workout_draft.dart';
 import '../../models/models.dart';
 
-/// Una fila de serie: número, peso (kg), repeticiones y el botón ✓.
 /// Los campos vacíos muestran como pista lo de la última vez ([hint]).
-/// La fila marcada cambia de color.
-///
-/// Es un StatefulWidget porque tiene que guardar sus dos
-/// [TextEditingController] (y cerrarlos en [dispose]).
 class SetRow extends StatefulWidget {
   const SetRow({
     super.key,
@@ -22,11 +17,10 @@ class SetRow extends StatefulWidget {
 
   final int number;
 
-  /// La serie del borrador. La fila la modifica directamente al escribir.
+  /// La fila la modifica directamente al escribir.
   final DraftSet set;
   final WorkoutSet? hint;
 
-  /// Avisa a la pantalla de que ha cambiado un valor (para el resumen).
   final VoidCallback onChanged;
   final VoidCallback onToggle;
 
@@ -46,7 +40,7 @@ class _SetRowState extends State<SetRow> {
   }
 
   /// Al marcar ✓ con un campo vacío, el borrador lo rellena con la pista:
-  /// aquí se copia ese valor al campo para que se vea.
+  /// aquí se copia al campo para que se vea.
   @override
   void didUpdateWidget(SetRow oldWidget) {
     super.didUpdateWidget(oldWidget);
@@ -68,8 +62,8 @@ class _SetRowState extends State<SetRow> {
 
   String _weightText(double? kg) => kg == null ? '' : formatKg(kg);
 
-  /// Campo vacío → null (se usará la pista). Un texto que no es un número
-  /// (por ejemplo "2,,5") se guarda como -1 para que la validación avise.
+  /// Vacío → null (se usará la pista). Un texto que no es un número se guarda
+  /// como -1 para que la validación avise.
   void _onWeightChanged(String text) {
     widget.set.weightKg = text.isEmpty
         ? null
@@ -136,15 +130,12 @@ class _SetRowState extends State<SetRow> {
   }
 }
 
-/// Anchos de las columnas fijas, compartidos con la fila de títulos de la
-/// tarjeta para que todo quede alineado.
+/// Compartidos con la fila de títulos para que todo quede alineado.
 class SetColumns {
   static const numberWidth = 28.0;
   static const checkWidth = 48.0;
 }
 
-/// Campo numérico pequeño. Solo deja escribir cifras (y coma o punto si
-/// [decimals] es true).
 class _NumberField extends StatelessWidget {
   const _NumberField({
     required this.controller,

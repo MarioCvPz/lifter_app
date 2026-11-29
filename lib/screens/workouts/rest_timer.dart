@@ -2,10 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../../data/workout_draft.dart';
 
-/// Abre la hoja del temporizador de descanso: los tiempos (30 s … 3:00) y
-/// el interruptor "Descanso automático". Devuelve los segundos elegidos, o
-/// null si se cierra sin elegir. El interruptor avisa al momento con
-/// [onAutoRestChanged].
+/// Devuelve los segundos elegidos, o null. El interruptor avisa al momento
+/// con [onAutoRestChanged].
 Future<int?> showRestTimerSheet(
   BuildContext context, {
   required bool autoRest,
@@ -35,7 +33,7 @@ class _RestTimerSheet extends StatefulWidget {
 }
 
 class _RestTimerSheetState extends State<_RestTimerSheet> {
-  // Copia local del interruptor para que la hoja se repinte al cambiarlo.
+  // Copia local para que la hoja se repinte al cambiarlo.
   late bool _autoRest = widget.autoRest;
 
   @override
@@ -81,7 +79,6 @@ class _RestTimerSheetState extends State<_RestTimerSheet> {
   }
 }
 
-/// Barra fija de abajo con la cuenta atrás, "−15 s", "+15 s" y "Saltar".
 class RestTimerBar extends StatelessWidget {
   const RestTimerBar({
     super.key,

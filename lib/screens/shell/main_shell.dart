@@ -17,13 +17,10 @@ class MainShell extends StatefulWidget {
 class _MainShellState extends State<MainShell> {
   int _index = 0;
 
-  /// Posición de Nutrición en [_items]; Inicio abre esta pestaña al tocar
-  /// las calorías.
+  /// Inicio abre esta pestaña al tocar las calorías.
   static const _nutritionIndex = 3;
 
-  // `late`: se crea la primera vez que se usa, cuando ya existe `this` y se
-  // puede pasar un método del State (en Java sería inicializarlo en el
-  // constructor).
+  // `late` para poder pasar un método del State.
   late final _pages = [
     HomeScreen(onOpenNutrition: () => _select(_nutritionIndex)),
     const WorkoutsScreen(),
@@ -48,7 +45,6 @@ class _MainShellState extends State<MainShell> {
 
     return Scaffold(
       body: IndexedStack(index: _index, children: _pages),
-      // Barra flotante en forma de píldora; la pestaña activa va en coral.
       bottomNavigationBar: SafeArea(
         minimum: const EdgeInsets.fromLTRB(16, 0, 16, 12),
         child: Container(
@@ -107,9 +103,8 @@ class _MainShellState extends State<MainShell> {
                   ]
                 : null,
           ),
-          // La pestaña seleccionada muestra solo el icono; las demás,
-          // icono y texto. El nombre sigue en Semantics para los lectores
-          // de pantalla.
+          // La seleccionada muestra solo el icono; el nombre sigue en Semantics
+          // para los lectores de pantalla.
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [

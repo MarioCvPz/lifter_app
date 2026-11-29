@@ -3,8 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../models/models.dart';
 import '../onboarding_widgets.dart';
 
-/// Pregunta 5: experiencia entrenando. Usa los niveles de las rutinas
-/// ([Routine.levels]) para poder recomendar una de su nivel.
+/// Pregunta 5: experiencia.
 class ExperienceStep extends StatelessWidget {
   const ExperienceStep({
     super.key,
@@ -17,8 +16,7 @@ class ExperienceStep extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Perfiles antiguos con un texto que ya no existe: se marca el
-    // intermedio, que es el valor por defecto del modelo.
+    // Perfiles antiguos con un texto que ya no existe: intermedio.
     final selected = Routine.levels.contains(profile.experience)
         ? profile.experience
         : Routine.levels[1];

@@ -9,8 +9,7 @@ import '../../widgets/brand.dart';
 import '../../widgets/help.dart';
 import '../routines/routine_widgets.dart';
 
-/// Panel de entrenadores: sus usuarios (los que tienen alguna rutina suya),
-/// la ficha de cada uno, las rutinas asignadas y los informes Excel/PDF.
+/// Sus usuarios son los que tienen alguna rutina suya.
 class TrainerScreen extends StatefulWidget {
   const TrainerScreen({super.key});
 
@@ -19,7 +18,7 @@ class TrainerScreen extends StatefulWidget {
 }
 
 class _TrainerScreenState extends State<TrainerScreen> {
-  /// Periodos que se pueden elegir para las estadísticas, en semanas.
+  /// En semanas.
   static const _periods = [4, 8, 12];
 
   int _weeks = 4;
@@ -28,7 +27,7 @@ class _TrainerScreenState extends State<TrainerScreen> {
   List<AppUser> _allUsers = const [];
   Map<String, List<Workout>> _workouts = const {};
 
-  /// Clientes con los que se cargaron los datos (para recargar si cambian).
+  /// Para recargar si cambian.
   Set<String> _loadedFor = const {};
 
   @override
@@ -378,7 +377,6 @@ class _Kpi extends StatelessWidget {
   }
 }
 
-/// Ficha de un usuario: datos, sesiones por semana, ejercicios y rutinas.
 class _ClientSheet extends StatelessWidget {
   const _ClientSheet({
     required this.report,
@@ -491,7 +489,6 @@ class _ClientSheet extends StatelessWidget {
   }
 }
 
-/// Barras sencillas de sesiones por semana con la línea de su objetivo.
 class _WeekBars extends StatelessWidget {
   const _WeekBars({required this.report});
 

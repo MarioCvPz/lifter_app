@@ -18,14 +18,12 @@ void main() {
     expect(seed.exercises, hasLength(85));
     expect(seed.foods, hasLength(6));
     expect(seed.templates, hasLength(3));
-    // Ids únicos.
     expect({for (final e in seed.exercises) e.id}, hasLength(85));
     expect({for (final f in seed.foods) f.id}, hasLength(6));
     for (final t in seed.templates) {
       expect(t.isTemplate, isTrue);
       expect(t.recommendedDays, isNotNull);
       expect(t.exercises, isNotEmpty);
-      // Todos los ejercicios de las plantillas existen en el catálogo.
       expect(seed.exercises, containsAll(t.exercises));
     }
   });
@@ -69,6 +67,13 @@ void main() {
     final admin = AppStore()..user = profile(role: UserRole.admin);
     expect(admin.isTrainer, isTrue);
     expect(admin.isAdmin, isTrue);
+
+    // Pero no puede dar el rol de admin.
+    expect(UserRole.assignable, isNot(contains(UserRole.admin)));
+    expect(
+      await admin.setRole('otro', UserRole.admin),
+      'El rol de admin no se puede dar desde la app.',
+    );
   });
 
   test('Las insignias se desbloquean al llegar al objetivo', () {

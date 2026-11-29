@@ -10,12 +10,9 @@ import 'day_workout_card.dart';
 import 'today_strip.dart';
 import 'week_strip.dart';
 
-/// Inicio, de arriba abajo: saludo con la racha, semana L–D, franja de hoy
-/// (calorías y agua) y el entreno del día seleccionado.
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key, this.onOpenNutrition});
 
-  /// Abre la pestaña Nutrición (al tocar las calorías).
   final VoidCallback? onOpenNutrition;
 
   @override
@@ -23,7 +20,7 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  /// Día seleccionado en la semana (1 = lunes). Por defecto, hoy.
+  /// 1 = lunes.
   int _selectedWeekday = DateTime.now().weekday;
 
   @override
@@ -54,7 +51,6 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
           const SizedBox(height: 16),
           TodayStrip(store: store, onOpenNutrition: widget.onOpenNutrition),
-          // Los días de descanso no tienen esta sección.
           if (workout != null) ...[
             const SizedBox(height: 24),
             SectionHeader(
@@ -70,7 +66,6 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 }
 
-/// Racha de días entrenando y estado de hoy.
 class _StatusPills extends StatelessWidget {
   const _StatusPills({required this.store});
 
@@ -79,8 +74,7 @@ class _StatusPills extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final streak = store.streakDays();
-    // Wrap: en pantallas estrechas la segunda etiqueta baja de línea en vez
-    // de salirse por la derecha.
+    // Wrap: en pantallas estrechas la segunda etiqueta baja de línea.
     return Wrap(
       spacing: 8,
       runSpacing: 8,

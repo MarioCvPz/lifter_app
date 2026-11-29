@@ -1,8 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 
-/// Patrón de movimiento de un ejercicio. Lo usará el generador de rutinas
-/// para repartir los ejercicios. En Firestore y en el JSON se guarda [key]
-/// (en español, como viene en `assets/seed/catalog.json`).
+/// En Firestore y en el JSON se guarda [key].
 enum MovementPattern {
   horizontalPush('empuje_horizontal', 'Empuje horizontal'),
   verticalPush('empuje_vertical', 'Empuje vertical'),
@@ -29,7 +27,6 @@ enum MovementPattern {
   final String key;
   final String label;
 
-  /// Busca por [key] (o por el nombre del enum); si no existe, "otro".
   static MovementPattern fromName(String? name) {
     return MovementPattern.values.firstWhere(
       (p) => p.key == name || p.name == name,
@@ -50,7 +47,6 @@ class Exercise {
     this.stressedZones = const [],
   });
 
-  /// Valores del campo `type` en Firestore y en el JSON.
   static const compoundType = 'multiarticular';
   static const isolationType = 'aislamiento';
 
@@ -61,17 +57,13 @@ class Exercise {
   final String level;
   final MovementPattern pattern;
 
-  /// True si es multiarticular (mueve varias articulaciones, como la
-  /// sentadilla); false si es de aislamiento (como el curl de bíceps).
+  /// False si es de aislamiento.
   final bool isCompound;
 
-  /// Zonas que carga el ejercicio, con los nombres de
-  /// [ProfileOptions.injuries], para poder evitarlo si hay una lesión.
+  /// Con los nombres de [ProfileOptions.injuries].
   final List<String> stressedZones;
 
-  /// Los entrenos, rutinas y plantillas guardan copias antiguas de los
-  /// ejercicios sin `pattern`, `type` ni `stressedZones`: se leen con
-  /// valores por defecto (patrón "otro", aislamiento y sin zonas).
+  /// Las copias antiguas no tienen `pattern`, `type` ni `stressedZones`.
   factory Exercise.fromMap(Map<String, dynamic> m) => Exercise(
     id: m['id'] as String,
     name: m['name'] as String,
@@ -97,8 +89,7 @@ class Exercise {
     'stressedZones': stressedZones,
   };
 
-  // Los ejercicios llegan de Firestore y se recrean en cada lectura, así que
-  // se comparan por id (p. ej. para saber si ya está elegido en un editor).
+  // Se recrean en cada lectura de Firestore, así que se comparan por id.
   @override
   bool operator ==(Object other) => other is Exercise && other.id == id;
 
@@ -130,12 +121,9 @@ class WorkoutExercise {
   final Exercise exercise;
   final List<WorkoutSet> sets;
 
-  /// Comentario del usuario sobre este ejercicio en este entreno (por
-  /// ejemplo, "Molestia en el hombro en la última serie"). Lo ve también
-  /// su entrenador. Null si no escribió nada.
+  /// Lo ve también su entrenador.
   final String? comment;
 
-  /// Los entrenos antiguos no tienen `comment`: se leen con null.
   factory WorkoutExercise.fromMap(Map<String, dynamic> m) => WorkoutExercise(
     exercise: Exercise.fromMap(Map<String, dynamic>.from(m['exercise'])),
     sets: [
@@ -148,13 +136,11 @@ class WorkoutExercise {
   Map<String, dynamic> toMap() => {
     'exercise': exercise.toMap(),
     'sets': [for (final s in sets) s.toMap()],
-    // Solo se guarda si hay comentario, como `routineId` en Workout.
     'comment': ?comment,
   };
 }
 
 class Workout {
-  /// Minutos que se cuentan por ejercicio cuando no se indica la duración.
   static const minutesPerExercise = 5;
 
   const Workout({
@@ -172,10 +158,8 @@ class Workout {
   final int durationMin;
   final List<WorkoutExercise> exercises;
 
-  /// Rutina de la que salió este entreno, si salió de una.
   final String? routineId;
 
-  /// Volumen total: suma de reps × kg de todas las series.
   double get volumeKg => exercises.fold(
     0,
     (total, ex) =>
@@ -221,12 +205,12 @@ class Routine {
   final List<Exercise> exercises;
   final bool isTemplate;
 
-  /// Solo plantillas: días por semana para los que se recomienda.
+  /// Solo plantillas.
   final int? recommendedDays;
 
   static const levels = ['Principiante', 'Intermedio', 'Avanzado'];
 
-  /// Nivel de la rutina: el del ejercicio más exigente.
+  /// El del ejercicio más exigente.
   String get level {
     var max = 0;
     for (final e in exercises) {
@@ -239,7 +223,6 @@ class Routine {
   List<String> get muscleGroups =>
       {for (final e in exercises) e.muscleGroup}.toList();
 
-  /// Estimación: los mismos minutos por ejercicio que un entreno sin duración.
   int get estimatedMin => exercises.length * Workout.minutesPerExercise;
 
   factory Routine.fromMap(
@@ -346,6 +329,10 @@ enum UserRole {
   const UserRole(this.label);
   final String label;
 
+  /// Los que un admin puede dar. El de admin no se da desde la app: solo lo
+  /// tienen las cuentas que ya lo tenían (o se pone en la consola de Firebase).
+  static const assignable = [user, trainer];
+
   static UserRole fromName(String? name) {
     return UserRole.values.firstWhere(
       (r) => r.name == name,
@@ -354,12 +341,10 @@ enum UserRole {
   }
 }
 
-/// Opciones compartidas por el cuestionario y la edición del perfil.
 class ProfileOptions {
-  /// Solo dos opciones porque la fórmula de calorías depende del sexo.
+  /// Solo dos porque la fórmula de calorías depende del sexo.
   static const sexes = ['Hombre', 'Mujer'];
 
-  /// Explicación de cada nivel de [Routine.levels], en el mismo orden.
   static const experienceDescriptions = [
     'Menos de 6 meses entrenando',
     'De 6 meses a 2 años',
@@ -380,13 +365,10 @@ class ProfileOptions {
   ];
   static const sessionMinutes = [45, 60, 90];
 
-  /// Texto de cada duración. La última opción cubre también las sesiones
-  /// más largas.
   static String sessionLabel(int minutes) =>
       minutes == sessionMinutes.last ? '$minutes min o más' : '$minutes min';
 
-  /// Duración guardada en Firestore ajustada a las opciones actuales: los
-  /// perfiles antiguos con 30 min (opción que ya no existe) pasan a 45.
+  /// Los perfiles antiguos con 30 min (ya no es opción) pasan a 45.
   static int sessionMinutesFrom(int minutes) =>
       minutes < sessionMinutes.first ? sessionMinutes.first : minutes;
   static const equipment = [
@@ -409,10 +391,8 @@ class ProfileOptions {
     'Tobillo',
   ];
 
-  /// Nombre de la lesión tal como aparece en [injuries], sin importar
-  /// mayúsculas: el JSON del catálogo trae las zonas en minúscula
-  /// ("espalda baja") y el cuestionario las guarda con mayúscula
-  /// ("Espalda baja"). Así se pueden comparar directamente.
+  /// El JSON trae las zonas en minúscula y el cuestionario con mayúscula:
+  /// así se pueden comparar.
   static String injuryNamed(String zone) {
     return injuries.firstWhere(
       (injury) => injury.toLowerCase() == zone.toLowerCase(),
@@ -421,7 +401,7 @@ class ProfileOptions {
   }
 }
 
-/// Nivel de actividad habitual, sin contar los entrenamientos.
+/// Sin contar los entrenamientos.
 enum ActivityLevel {
   sedentary('Sedentario', 'Trabajo sentado y me muevo poco', 1.3),
   lightlyActive('Ligeramente activo', 'Camino algo durante el día', 1.4),
@@ -432,11 +412,9 @@ enum ActivityLevel {
   final String label;
   final String description;
 
-  /// Multiplica el metabolismo basal para obtener las calorías de
-  /// mantenimiento. Ya tiene en cuenta que el usuario entrena.
+  /// Multiplica el metabolismo basal. Ya tiene en cuenta que entrena.
   final double activityFactor;
 
-  /// Busca por nombre del enum; si no existe, usa la opción menos activa.
   static ActivityLevel fromName(String? name) {
     return ActivityLevel.values.firstWhere(
       (level) => level.name == name,
@@ -445,7 +423,6 @@ enum ActivityLevel {
   }
 }
 
-/// Objetivo de entrenamiento mostrado al usuario y guardado en Firestore.
 enum TrainingGoal {
   muscleGain('Ganar masa muscular', 250),
   fatLoss('Perder grasa', -350),
@@ -456,11 +433,10 @@ enum TrainingGoal {
   const TrainingGoal(this.label, this.calorieAdjustment);
   final String label;
 
-  /// Kcal que se suman (superávit) o restan (déficit) a las de
-  /// mantenimiento para conseguir el objetivo.
+  /// Kcal que se suman o restan a las de mantenimiento.
   final int calorieAdjustment;
 
-  /// Acepta nombres actuales y textos usados por perfiles antiguos.
+  /// Acepta también textos de perfiles antiguos.
   static TrainingGoal fromName(String? name) {
     return switch (name) {
       'Hipertrofia' => TrainingGoal.muscleGain,
@@ -475,7 +451,6 @@ enum TrainingGoal {
   }
 }
 
-/// Lugar habitual de entrenamiento y material sugerido para ese lugar.
 enum TrainingPlace {
   gym('Gimnasio', ProfileOptions.equipment),
   home('Casa', ['Mancuernas', 'Bandas elásticas', 'Peso corporal']),
@@ -485,7 +460,6 @@ enum TrainingPlace {
   final String label;
   final List<String> defaultEquipment;
 
-  /// Busca por nombre del enum; si no existe, usa el gimnasio.
   static TrainingPlace fromName(String? name) {
     return TrainingPlace.values.firstWhere(
       (place) => place.name == name,
@@ -522,13 +496,11 @@ class UserProfile {
   String email;
   String surname;
 
-  /// Solo lectura desde la app: lo cambia un admin (o la consola de
-  /// Firebase). Por eso no va en [toMap].
+  /// Lo cambia un admin, por eso no va en [toMap].
   final UserRole role;
   String sex;
 
-  /// La altura y el peso valen 0 en una cuenta nueva hasta que se completa
-  /// el cuestionario (ver `AuthService`).
+  /// 0 en una cuenta nueva hasta completar el cuestionario.
   double heightCm;
   double weightKg;
   String experience;
@@ -543,7 +515,6 @@ class UserProfile {
   List<String> injuries;
   bool onboardingCompleted;
 
-  /// Edad en años, o `null` mientras no haya fecha de nacimiento.
   int? get age {
     final date = birthDate;
     if (date == null) return null;
@@ -557,14 +528,12 @@ class UserProfile {
     return years;
   }
 
-  /// Copia independiente del perfil, para editarla en un formulario sin
-  /// cambiar el original hasta guardar. Reutiliza toMap/fromMap para no
-  /// olvidar ningún campo; el rol se añade a mano porque toMap no lo lleva.
+  /// Copia para editar en un formulario. El rol se añade a mano porque
+  /// toMap no lo lleva.
   UserProfile copy() => UserProfile.fromMap({...toMap(), 'role': role.name});
 
-  /// True si [other] tiene los mismos datos de los que depende el plan de
-  /// entrenamiento: días, minutos, material, lesiones, objetivo y
-  /// experiencia. Si alguno cambia, hay que actualizar el plan.
+  /// Mismos datos de los que depende el plan. Si alguno cambia, hay que
+  /// actualizarlo.
   bool sameTrainingAs(UserProfile other) =>
       _sameItems(trainingDays, other.trainingDays) &&
       sessionMinutes == other.sessionMinutes &&
@@ -573,8 +542,7 @@ class UserProfile {
       goal == other.goal &&
       experience == other.experience;
 
-  /// True si las dos listas tienen los mismos elementos, sin importar el
-  /// orden (marcar "Barra" y luego "Polea" es lo mismo que al revés).
+  /// Sin importar el orden.
   static bool _sameItems<T>(List<T> a, List<T> b) =>
       a.toSet().length == b.toSet().length && a.toSet().containsAll(b);
 
@@ -589,8 +557,7 @@ class UserProfile {
     experience: m['experience'] as String? ?? 'Intermedio',
     goal: TrainingGoal.fromName(m['goal'] as String?),
     daysPerWeek: (m['daysPerWeek'] as num?)?.toInt() ?? 4,
-    // Solo el material que sigue siendo una opción: así se ignoran los
-    // que ya no existen (por ejemplo "Kettlebell", que se quitó).
+    // Se ignora el material que ya no es una opción (como "Kettlebell").
     equipment: [
       for (final item in m['equipment'] as List? ?? ProfileOptions.equipment)
         if (ProfileOptions.equipment.contains(item)) item as String,
@@ -635,7 +602,6 @@ class UserProfile {
   }
 }
 
-/// Usuario visto desde los paneles de admin y entrenador.
 class AppUser {
   const AppUser({required this.uid, required this.profile});
 
@@ -643,8 +609,7 @@ class AppUser {
   final UserProfile profile;
 }
 
-/// Rutina que un entrenador asigna a un usuario. Se guarda en la colección
-/// `assignedRoutines` para que la lean los dos.
+/// Va en `assignedRoutines` para que la lean el entrenador y el usuario.
 class AssignedRoutine {
   const AssignedRoutine({
     required this.id,
@@ -707,10 +672,9 @@ class DailyMacros {
   final double fat;
 }
 
-// ------------------------------------------------- Plan de entrenamiento --
+// --- Plan de entrenamiento ---
 
-/// Tipo de día del plan semanal. Los patrones de cada tipo están en
-/// `RoutineGenerator`.
+/// Los patrones de cada tipo están en `RoutineGenerator`.
 enum PlanDayType {
   fullBodyA('Full body A'),
   fullBodyB('Full body B'),
@@ -725,7 +689,6 @@ enum PlanDayType {
   const PlanDayType(this.label);
   final String label;
 
-  /// Busca por nombre del enum; si no existe, Full body A.
   static PlanDayType fromName(String? name) {
     return PlanDayType.values.firstWhere(
       (type) => type.name == name,
@@ -734,7 +697,6 @@ enum PlanDayType {
   }
 }
 
-/// Un ejercicio del plan con sus series, repeticiones y descanso.
 class PlanExercise {
   const PlanExercise({
     required this.exercise,
@@ -745,16 +707,15 @@ class PlanExercise {
     this.isCustom = false,
   });
 
-  /// Copia del ejercicio, como en los entrenos: si el admin lo cambia o lo
-  /// borra del catálogo, el plan se sigue viendo bien.
+  /// Copia, como en los entrenos: si el admin cambia o borra el ejercicio,
+  /// el plan se sigue viendo bien.
   final Exercise exercise;
   final int sets;
   final int minReps;
   final int maxReps;
   final int restSeconds;
 
-  /// True si lo ha añadido o sustituido el usuario: se conserva al
-  /// actualizar el plan.
+  /// Añadido o sustituido por el usuario: se conserva al actualizar el plan.
   final bool isCustom;
 
   factory PlanExercise.fromMap(Map<String, dynamic> m) => PlanExercise(
@@ -776,7 +737,6 @@ class PlanExercise {
   };
 }
 
-/// Un día de entreno del plan.
 class PlanDay {
   const PlanDay({
     required this.weekday,
@@ -785,49 +745,38 @@ class PlanDay {
     this.removedExerciseIds = const [],
   });
 
-  /// 1 = lunes … 7 = domingo, como `UserProfile.trainingDays`.
+  /// 1 = lunes … 7 = domingo.
   final int weekday;
   final PlanDayType type;
   final List<PlanExercise> exercises;
 
-  /// Ejercicios que el usuario ha quitado de este día: no vuelven al
-  /// actualizar el plan.
+  /// No vuelven al actualizar el plan.
   final List<String> removedExerciseIds;
 
-  /// Nombre para mostrar, por ejemplo "Empuje".
   String get name => type.label;
 
-  /// "Martes". Si un documento trae un día fuera de 1–7, se acota para no
-  /// salirse de la lista.
   String get weekdayName =>
       ProfileOptions.weekdayNames[weekday.clamp(1, 7) - 1];
 
-  /// "Martes · Empuje", para los títulos.
   String get title => '$weekdayName · $name';
 
-  /// True si el ejercicio está en el día.
   bool contains(String exerciseId) =>
       exercises.any((e) => e.exercise.id == exerciseId);
 
-  // Los cambios del usuario devuelven un día nuevo en lugar de modificar
-  // este (es inmutable, como un String en Java).
+  // PlanDay es inmutable: los cambios devuelven un día nuevo.
 
-  /// El día con [added] al final. Si lo había quitado antes, deja de
-  /// estar en [removedExerciseIds].
+  /// Si lo había quitado antes, deja de estar quitado.
   PlanDay withExercise(PlanExercise added) => _copy(
     exercises: [...exercises, added],
     removed: removedExerciseIds.where((id) => id != added.exercise.id),
   );
 
-  /// El día sin ese ejercicio. Su id se guarda en [removedExerciseIds]
-  /// para que no vuelva al actualizar el plan.
   PlanDay withoutExercise(String exerciseId) => _copy(
     exercises: exercises.where((e) => e.exercise.id != exerciseId),
     removed: {...removedExerciseIds, exerciseId},
   );
 
-  /// El día con [replacement] en el lugar de [oldId]. El antiguo cuenta
-  /// como quitado.
+  /// El antiguo cuenta como quitado.
   PlanDay replacing(String oldId, PlanExercise replacement) => _copy(
     exercises: [
       for (final e in exercises) e.exercise.id == oldId ? replacement : e,
@@ -868,21 +817,18 @@ class PlanDay {
   };
 }
 
-/// Plan semanal generado a partir del perfil. Se guarda entero en un solo
-/// documento: `users/{uid}/plan/current`.
+/// Se guarda entero en `users/{uid}/plan/current`.
 class TrainingPlan {
   const TrainingPlan({required this.generatedAt, required this.days});
 
   final DateTime generatedAt;
 
-  /// Días de entreno, ordenados de lunes a domingo.
+  /// Ordenados de lunes a domingo.
   final List<PlanDay> days;
 
-  /// Estructura de la semana (por ejemplo Empuje · Pierna · Tirón). Sale de
-  /// los días, así que nunca puede quedar desincronizada.
   List<PlanDayType> get structure => [for (final d in days) d.type];
 
-  /// Entreno de ese día de la semana, o null si es de descanso.
+  /// Null si es de descanso.
   PlanDay? dayFor(int weekday) {
     for (final day in days) {
       if (day.weekday == weekday) return day;
@@ -890,7 +836,6 @@ class TrainingPlan {
     return null;
   }
 
-  /// El plan con [day] en lugar del día de la misma fecha de la semana.
   TrainingPlan withDay(PlanDay day) => TrainingPlan(
     generatedAt: generatedAt,
     days: [for (final d in days) d.weekday == day.weekday ? day : d],

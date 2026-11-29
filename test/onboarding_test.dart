@@ -97,7 +97,6 @@ void main() {
     expect(TrainingGoal.fromName('Pérdida de grasa'), TrainingGoal.fatLoss);
     expect(TrainingGoal.fromName('Fuerza'), TrainingGoal.strength);
     expect(TrainingGoal.fromName('Salud general'), TrainingGoal.generalHealth);
-    // Nombres actuales del enum.
     expect(TrainingGoal.fromName('fatLoss'), TrainingGoal.fatLoss);
     expect(
       TrainingGoal.fromName('bodyRecomposition'),
@@ -117,7 +116,6 @@ void main() {
     expect(bornOn(today).age, 30);
     // Su cumpleaños es mañana: todavía tiene 29.
     expect(bornOn(today.add(const Duration(days: 1))).age, 29);
-    // Sin fecha de nacimiento no hay edad.
     expect(profile().age, isNull);
   });
 
@@ -160,7 +158,6 @@ void main() {
 
       expect(find.text('Paso 1 de 8'), findsOneWidget);
       expect(find.text('¿Cómo te llamas?'), findsOneWidget);
-      // El nombre viene rellenado del perfil.
       expect(find.widgetWithText(TextField, 'Ana'), findsOneWidget);
 
       await tester.enterText(find.widgetWithText(TextField, 'Ana'), '   ');
@@ -170,7 +167,6 @@ void main() {
       expect(find.text('Escribe tu nombre.'), findsOneWidget);
       expect(find.text('Paso 1 de 8'), findsOneWidget);
 
-      // Con nombre sí avanza.
       await tester.enterText(find.byType(TextField).first, 'Ana');
       await tester.tap(find.text('Siguiente'));
       await tester.pump();

@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'app_store.dart';
 import 'stats.dart';
 
-/// Insignia que se consigue al llegar a [target] en algún dato del usuario.
 /// Se calculan al vuelo a partir de los entrenos, comidas y agua.
 class Achievement {
   const Achievement({
@@ -21,7 +20,7 @@ class Achievement {
   final num current;
   final num target;
 
-  /// Unidad para mostrar el progreso (p. ej. "entrenos", "días").
+  /// "entrenos", "días"…
   final String unit;
 
   bool get unlocked => current >= target;

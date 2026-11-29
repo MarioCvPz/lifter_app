@@ -3,8 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../models/models.dart';
 import '../onboarding_widgets.dart';
 
-/// Pregunta 6: qué días de la semana puede entrenar y cuánto dura cada
-/// sesión.
+/// Pregunta 6: días y duración de la sesión.
 class AvailabilityStep extends StatelessWidget {
   const AvailabilityStep({
     super.key,
@@ -15,7 +14,6 @@ class AvailabilityStep extends StatelessWidget {
   final UserProfile profile;
   final VoidCallback onChanged;
 
-  /// Mensaje de error, o null si hay entre 2 y 6 días elegidos.
   static String? validate(UserProfile profile) {
     final days = profile.trainingDays.length;
     if (days < ProfileOptions.minTrainingDays ||
@@ -41,8 +39,7 @@ class AvailabilityStep extends StatelessWidget {
           selected: profile.trainingDays,
           onChanged: (days) {
             profile.trainingDays = days;
-            // Se mantiene a la par para que "Tu plan" recomiende la rutina
-            // con los días nuevos antes de guardar.
+            // Para que "Tu plan" use los días nuevos antes de guardar.
             profile.daysPerWeek = days.length;
             onChanged();
           },
@@ -71,9 +68,7 @@ class AvailabilityStep extends StatelessWidget {
   }
 }
 
-/// Siete botones (L M X J V S D) que se marcan y desmarcan. Los días se
-/// guardan como números: 1 = lunes … 7 = domingo. Se usa también en
-/// "Editar perfil".
+/// 1 = lunes … 7 = domingo. Se usa también en "Editar perfil".
 class WeekdayPicker extends StatelessWidget {
   const WeekdayPicker({
     super.key,
@@ -83,7 +78,6 @@ class WeekdayPicker extends StatelessWidget {
 
   final List<int> selected;
 
-  /// Recibe la lista nueva de días, ordenada.
   final ValueChanged<List<int>> onChanged;
 
   void _toggle(int day) {
@@ -94,7 +88,6 @@ class WeekdayPicker extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Wrap en vez de Row: si no caben los siete, pasan a otra línea.
     return Wrap(
       alignment: WrapAlignment.spaceBetween,
       spacing: 4,
@@ -104,7 +97,6 @@ class WeekdayPicker extends StatelessWidget {
           FilterChip(
             label: Text(ProfileOptions.weekdayLabels[day - 1]),
             showCheckmark: false,
-            // Compactos para que quepan los siete en un móvil estrecho.
             visualDensity: VisualDensity.compact,
             labelPadding: const EdgeInsets.symmetric(horizontal: 2),
             selected: selected.contains(day),

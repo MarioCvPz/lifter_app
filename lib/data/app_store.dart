@@ -10,27 +10,16 @@ import 'auth_service.dart';
 import 'catalog.dart';
 import 'routine_generator.dart';
 
-/// Estado de la app. La sesión va con Firebase Auth y los datos de cada
-/// usuario se guardan en Firestore bajo `users/{uid}`:
-///   - `users/{uid}`             → perfil
-///   - `users/{uid}/workouts`    → entrenamientos
-///   - `users/{uid}/routines`    → rutinas propias
-///   - `users/{uid}/nutrition`   → registros de comidas
-///   - `users/{uid}/plan/current` → plan de entrenamiento generado
-/// El catálogo es común a todos y también está en Firestore:
-///   - `exercises`, `foods`, `routineTemplates` (solo los admins lo editan)
-/// Los datos calculados (rachas, macros…) están en stats.dart.
+/// Estado de la app: la sesión (Firebase Auth) y los datos del usuario en
+/// Firestore (`users/{uid}` y sus subcolecciones), más el catálogo común.
 class AppStore extends ChangeNotifier {
-  /// Entrar, registrarse y salir.
   final AuthService auth = AuthService();
 
   /// True mientras se comprueba si hay una sesión guardada.
   bool loading = false;
   UserProfile? user;
-  bool get isLoggedIn => user != null;
 
-  /// True cuando ya se sabe cómo es el perfil en Firestore. Hasta entonces
-  /// [user] es un perfil provisional y no se puede decidir si mostrar el
+  /// Hasta que es true, [user] es provisional y no se sabe si mostrar el
   /// cuestionario inicial.
   bool profileLoaded = false;
 
@@ -38,33 +27,26 @@ class AppStore extends ChangeNotifier {
   final List<Workout> workouts = [];
   final List<NutritionEntry> nutritionLogs = [];
 
-  /// Catálogo común (colecciones `exercises`, `foods` y `routineTemplates`).
   final List<Exercise> exercises = [];
   final List<Food> foods = [];
   final List<Routine> templates = [];
 
-  /// Grupos musculares que aparecen en el catálogo de ejercicios.
   List<String> get muscleGroups =>
       {for (final e in exercises) e.muscleGroup}.toList()..sort();
 
   List<Routine> get routines => [...templates, ..._myRoutines];
 
-  /// Rutinas que me han asignado mis entrenadores.
   final List<AssignedRoutine> assignedToMe = [];
 
-  /// Rutinas que he asignado yo (solo entrenadores y admins).
   final List<AssignedRoutine> assignedByMe = [];
 
-  /// Plan de entrenamiento semanal (users/{uid}/plan/current), o null si
-  /// todavía no hay ninguno.
   TrainingPlan? plan;
 
-  /// Agua bebida hoy, en ml (users/{uid}/water/{aaaa-mm-dd}).
+  /// En ml.
   int waterMl = 0;
 
   String? get currentUid => _auth.currentUser?.uid;
 
-  /// Foto de la cuenta de Google, si entró con Google.
   String? get photoUrl => _auth.currentUser?.photoURL;
   UserRole get role => user?.role ?? UserRole.user;
   bool get isAdmin => role == UserRole.admin;
@@ -77,8 +59,7 @@ class AppStore extends ChangeNotifier {
   FirebaseAuth get _auth => FirebaseAuth.instance;
   FirebaseFirestore get _db => FirebaseFirestore.instance;
 
-  /// Empieza a escuchar la sesión de Firebase Auth. Se llama una vez al
-  /// arrancar la app (los tests crean el store sin llamarlo).
+  /// Se llama una vez al arrancar (los tests no lo llaman).
   void start() {
     loading = true;
     _authSub = _auth.authStateChanges().listen(_onAuthChanged);
@@ -228,7 +209,6 @@ class AppStore extends ChangeNotifier {
     ]);
   }
 
-  /// Escucha las rutinas asignadas por mí solo mientras sea entrenador.
   void _updateTrainerSub(String uid) {
     if (!isTrainer) {
       _trainerSub?.cancel();
@@ -267,13 +247,7 @@ class AppStore extends ChangeNotifier {
     super.dispose();
   }
 
-  /// Guarda las respuestas del cuestionario inicial, lo marca como hecho y
-  /// guarda [newPlan], el plan que se le ha enseñado en "Tu plan".
-  /// `daysPerWeek` se rellena con los días elegidos porque lo usan la
-  /// recomendación de rutina y las estadísticas del entrenador.
-  /// Espera a Firestore para que la pantalla
-  /// pueda mostrar un indicador y avisar si falla. Devuelve el mensaje de
-  /// error, o null si se guardó bien.
+  /// Guarda el cuestionario inicial y [newPlan]. Devuelve el error, o null.
   Future<String?> completeOnboarding(
     UserProfile profile,
     TrainingPlan newPlan,
@@ -289,12 +263,8 @@ class AppStore extends ChangeNotifier {
     return null;
   }
 
-  /// El único método para guardar cambios de días, minutos, material,
-  /// lesiones, objetivo o experiencia (lo usarán "Editar perfil" y
-  /// "Ajustes de entrenamiento"). Guarda el perfil y, si cambia algo de lo
-  /// que depende el plan, lo actualiza con [RoutineGenerator.update], que
-  /// respeta los cambios que hizo el usuario.
-  /// Devuelve un record con el error (o null) y los avisos del plan.
+  /// Guarda el perfil y, si cambia algo que afecta al plan, lo actualiza con
+  /// [RoutineGenerator.update], que respeta los cambios del usuario.
   Future<({String? error, List<String> warnings})> saveTrainingProfile(
     UserProfile next,
   ) async {
@@ -313,10 +283,7 @@ class AppStore extends ChangeNotifier {
     return (error: null, warnings: update?.warnings ?? const <String>[]);
   }
 
-  /// Plan que corresponde a [next], o null si no hace falta tocarlo porque
-  /// no cambia nada de lo que lo afecta y el plan está generado con las
-  /// reglas actuales ([RoutineGenerator.isOutdated]). Si aún no había plan
-  /// (cuentas de antes del generador), se crea uno.
+  /// Plan nuevo para [next], o null si no hace falta tocarlo.
   PlanUpdate? _planUpdateFor(UserProfile next) {
     final current = plan;
     if (current == null) {
@@ -331,8 +298,7 @@ class AppStore extends ChangeNotifier {
     return RoutineGenerator.update(current, next, exercises);
   }
 
-  /// Guarda el perfil y el plan (si no es null) a la vez, en un WriteBatch:
-  /// o se guardan los dos o ninguno. Devuelve el error de Firebase, o null.
+  /// En un WriteBatch: se guardan los dos o ninguno.
   Future<String?> _saveProfileAndPlan(
     UserProfile profile,
     TrainingPlan? newPlan,
@@ -349,52 +315,8 @@ class AppStore extends ChangeNotifier {
     }
   }
 
-  // --- Cambios del usuario en un día del plan ---
-  // Los usará la pantalla de entrenamiento (prompt 5). Devuelven el mensaje
-  // de error, o null si se hizo el cambio.
-
-  static const _notTrainingDay = 'Ese día no es de entreno.';
-  static const _alreadyInDay = 'Ese ejercicio ya está en el entreno del día.';
-
-  /// Añade [exercise] al día [weekday] (1 = lunes) como ejercicio del
-  /// usuario (`isCustom`), con las series y repeticiones de su perfil.
-  String? addPlanExercise(int weekday, Exercise exercise) {
-    final day = plan?.dayFor(weekday);
-    final profile = user;
-    if (day == null || profile == null) return _notTrainingDay;
-    if (day.contains(exercise.id)) return _alreadyInDay;
-    _savePlanDay(day.withExercise(_customExercise(exercise, profile)));
-    return null;
-  }
-
-  /// Quita el ejercicio del día. No vuelve aunque se actualice el plan.
-  String? removePlanExercise(int weekday, String exerciseId) {
-    final day = plan?.dayFor(weekday);
-    if (day == null) return _notTrainingDay;
-    _savePlanDay(day.withoutExercise(exerciseId));
-    return null;
-  }
-
-  /// Cambia el ejercicio [oldId] por [replacement] en el mismo lugar. El
-  /// nuevo queda como del usuario y el antiguo, como quitado.
-  String? replacePlanExercise(int weekday, String oldId, Exercise replacement) {
-    final day = plan?.dayFor(weekday);
-    final profile = user;
-    if (day == null || profile == null) return _notTrainingDay;
-    if (day.contains(replacement.id)) return _alreadyInDay;
-    _savePlanDay(day.replacing(oldId, _customExercise(replacement, profile)));
-    return null;
-  }
-
-  /// Guarda [day] en el plan de una sola vez (con todos los cambios del
-  /// entreno en directo). Ver `WorkoutDraft.applyToPlanDay`.
   void updatePlanDay(PlanDay day) => _savePlanDay(day);
 
-  PlanExercise _customExercise(Exercise exercise, UserProfile profile) =>
-      RoutineGenerator.prescribe(exercise, profile, isCustom: true);
-
-  /// Pone [day] en el plan y lo sube a Firestore sin esperar, como el resto
-  /// de escrituras.
   void _savePlanDay(PlanDay day) {
     final current = plan;
     if (current == null) return;
@@ -439,8 +361,7 @@ class AppStore extends ChangeNotifier {
 
   // --- Entrenadores y admins ---
 
-  /// Lista de usuarios registrados. Las reglas de Firestore solo lo permiten
-  /// a entrenadores y admins.
+  /// Solo entrenadores y admins (lo exigen las reglas de Firestore).
   Future<List<AppUser>> fetchUsers() async {
     final snap = await _db.collection('users').get();
     final users = [
@@ -454,9 +375,12 @@ class AppStore extends ChangeNotifier {
     return users;
   }
 
-  /// Cambia el rol de otro usuario. Solo admins (lo comprueban las reglas).
+  /// Solo admins (lo exigen las reglas).
   Future<String?> setRole(String uid, UserRole role) async {
     if (!isAdmin) return 'Solo un admin puede cambiar roles.';
+    if (!UserRole.assignable.contains(role)) {
+      return 'El rol de admin no se puede dar desde la app.';
+    }
     if (uid == _uid) return 'No puedes cambiar tu propio rol.';
     try {
       await _userDoc(uid).update({'role': role.name});
@@ -512,15 +436,13 @@ class AppStore extends ChangeNotifier {
 
   // --- Catálogo (solo admins; lo comprueban las reglas) ---
 
-  /// True si todavía no hay nada en el catálogo de Firestore.
   bool get catalogEmpty =>
       exercises.isEmpty && foods.isEmpty && templates.isEmpty;
 
   CollectionReference<Map<String, dynamic>> _catalog(String name) =>
       _db.collection(name);
 
-  /// Sube a Firestore los datos de assets/seed/catalog.json. No borra nada:
-  /// si un documento ya existe con el mismo id, lo sobrescribe.
+  /// Sube assets/seed/catalog.json. Sobrescribe los documentos con el mismo id.
   Future<String?> seedCatalog() async {
     if (!isAdmin) return 'Solo un admin puede cargar el catálogo.';
     try {
@@ -542,9 +464,7 @@ class AppStore extends ChangeNotifier {
     }
   }
 
-  /// Plantillas del archivo cuyo id aún no está en Firestore. Compara con
-  /// [templates], que ya se mantiene al día con la escucha de
-  /// `routineTemplates`, así que no hace lecturas extra.
+  /// Plantillas del archivo que aún no están en Firestore.
   List<Routine> missingSeedTemplates(CatalogSeed seed) {
     final existing = {for (final t in templates) t.id};
     return [
@@ -553,24 +473,14 @@ class AppStore extends ChangeNotifier {
     ];
   }
 
-  /// Sube a Firestore los ejercicios de assets/seed/catalog.json y crea
-  /// las plantillas del archivo que todavía no existen:
-  /// - ejercicios: crea los nuevos y sobrescribe los que ya existen
-  ///   (ex1–ex10) con sus campos nuevos;
-  /// - plantillas que ya existen: solo se actualizan las copias de esos
-  ///   ejercicios, como en [saveExercise];
-  /// - plantillas que faltan ([missingSeedTemplates]): se crean.
-  /// No toca los alimentos ni el resto de lo que haya editado el admin.
-  /// [seed] permite pasar el archivo ya leído (la pantalla lo lee antes
-  /// para decir cuánto se sube). Devuelve el mensaje de error, o null si
-  /// fue bien.
+  /// Sube los ejercicios del archivo, actualiza sus copias en las plantillas
+  /// y crea las plantillas que faltan. No toca los alimentos.
   Future<String?> updateExercisesFromSeed([CatalogSeed? seed]) async {
     if (!isAdmin) return 'Solo un admin puede actualizar los ejercicios.';
     try {
       final data = seed ?? await CatalogSeed.load();
       final byId = {for (final e in data.exercises) e.id: e};
-      // Todo en un WriteBatch: o se guarda todo o nada. Admite hasta 500
-      // operaciones y aquí hay 85 ejercicios más unas pocas plantillas.
+      // En un WriteBatch: todo o nada (máximo 500 operaciones).
       final batch = _db.batch();
       for (final e in data.exercises) {
         batch.set(_catalog(CatalogCollections.exercises).doc(e.id), e.toMap());
@@ -591,11 +501,9 @@ class AppStore extends ChangeNotifier {
     }
   }
 
-  /// Id nuevo para un documento del catálogo.
   String newCatalogId(String collection) => _catalog(collection).doc().id;
 
-  /// Crea o actualiza un ejercicio. Las plantillas guardan una copia de sus
-  /// ejercicios, así que también se actualizan las que lo usan.
+  /// Las plantillas guardan copias de sus ejercicios: también se actualizan.
   Future<String?> saveExercise(Exercise exercise) {
     final batch = _db.batch();
     batch.set(
@@ -652,7 +560,6 @@ class AppStore extends ChangeNotifier {
 
   // --- Lecturas para los paneles de entrenador y admin ---
 
-  /// Entrenos de otro usuario. Las reglas lo permiten a entrenadores y admins.
   Future<List<Workout>> fetchWorkoutsOf(String uid) async {
     final snap = await _userDoc(
       uid,
@@ -660,7 +567,6 @@ class AppStore extends ChangeNotifier {
     return [for (final d in snap.docs) Workout.fromMap(d.id, d.data())];
   }
 
-  /// Entrenos de todos los usuarios, agrupados por uid (solo admins).
   Future<Map<String, List<Workout>>> fetchAllWorkouts() async {
     final snap = await _db.collectionGroup('workouts').get();
     final byUser = <String, List<Workout>>{};
@@ -672,7 +578,7 @@ class AppStore extends ChangeNotifier {
     return byUser;
   }
 
-  /// Usuarios a los que he asignado alguna rutina (mis clientes).
+  /// Mis clientes: usuarios a los que he asignado alguna rutina.
   Set<String> get myClientIds => {for (final a in assignedByMe) a.userId};
 
   DocumentReference<Map<String, dynamic>> _waterDoc(String uid, DateTime day) {
@@ -687,8 +593,7 @@ class AppStore extends ChangeNotifier {
 
   String get _uid => _auth.currentUser!.uid;
 
-  /// Uid de la sesión, o null si no hay sesión o Firebase no está iniciado
-  /// (por ejemplo, en los tests).
+  /// También es null en los tests, sin Firebase.
   String? get _sessionUid =>
       Firebase.apps.isEmpty ? null : _auth.currentUser?.uid;
 

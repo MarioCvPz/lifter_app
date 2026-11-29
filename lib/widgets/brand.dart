@@ -5,14 +5,13 @@ import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
 import 'help.dart';
 
-/// Barra superior con la marca pequeña encima del título de la sección.
 class BrandAppBar extends StatelessWidget implements PreferredSizeWidget {
   const BrandAppBar({super.key, required this.title, this.actions, this.help});
 
   final String title;
   final List<Widget>? actions;
 
-  /// Si se indica, aparece el botón ⓘ con la ayuda de la pantalla.
+  /// Si se indica, aparece el botón ⓘ.
   final HelpTopic? help;
 
   @override
@@ -62,7 +61,6 @@ class BrandAppBar extends StatelessWidget implements PreferredSizeWidget {
   }
 }
 
-/// Título de sección con acción opcional a la derecha.
 class SectionHeader extends StatelessWidget {
   const SectionHeader(this.title, {super.key, this.trailing, this.leading});
 
@@ -87,7 +85,6 @@ class SectionHeader extends StatelessWidget {
   }
 }
 
-/// Píldora pequeña de estado (fondo translúcido del color dado).
 class StatusPill extends StatelessWidget {
   const StatusPill({
     super.key,
@@ -136,7 +133,6 @@ class StatusPill extends StatelessWidget {
   }
 }
 
-/// Anillo de progreso con el porcentaje en el centro.
 class ProgressRing extends StatelessWidget {
   const ProgressRing({
     super.key,
@@ -207,7 +203,6 @@ class _RingPainter extends CustomPainter {
       old.progress != progress || old.color != color;
 }
 
-/// Barra de progreso fina y redondeada.
 class ThinProgress extends StatelessWidget {
   const ThinProgress({super.key, required this.value, this.color});
 

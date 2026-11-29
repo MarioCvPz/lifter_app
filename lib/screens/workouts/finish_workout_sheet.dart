@@ -3,9 +3,7 @@ import 'package:flutter/services.dart';
 
 import '../../data/workout_draft.dart';
 
-/// Abre el resumen de "Terminar entrenamiento". Devuelve los minutos que
-/// hay que guardar si el usuario pulsa "Guardar", o null si sigue
-/// entrenando.
+/// Devuelve los minutos a guardar, o null si sigue entrenando.
 Future<int?> showFinishWorkoutSheet(
   BuildContext context, {
   required WorkoutDraft draft,
@@ -20,9 +18,7 @@ Future<int?> showFinishWorkoutSheet(
   );
 }
 
-/// Después de guardar un entreno con ejercicios añadidos, quitados o
-/// sustituidos, pregunta si esos cambios pasan a [target] ("tu plan" o
-/// "tu rutina"). True con "Sí"; false con "Solo hoy" o al cerrarlo.
+/// True con "Sí"; false con "Solo hoy" o al cerrarlo.
 Future<bool> askSaveChanges(
   BuildContext context, {
   required String target,
@@ -49,7 +45,6 @@ Future<bool> askSaveChanges(
   return save ?? false;
 }
 
-/// Pregunta si se quiere descartar el entrenamiento. Devuelve true si sí.
 Future<bool> confirmDiscardWorkout(BuildContext context) async {
   final discard = await showDialog<bool>(
     context: context,
@@ -68,12 +63,11 @@ Future<bool> confirmDiscardWorkout(BuildContext context) async {
       ],
     ),
   );
-  // Si se cierra el diálogo tocando fuera, devuelve null: no se descarta.
+  // Tocando fuera devuelve null: no se descarta.
   return discard ?? false;
 }
 
-/// Resumen: duración (editable, por si se empezó a apuntar tarde), series
-/// hechas, volumen y ejercicios.
+/// La duración es editable, por si se empezó a apuntar tarde.
 class _FinishWorkoutSheet extends StatefulWidget {
   const _FinishWorkoutSheet({required this.draft, required this.durationMin});
 
@@ -116,7 +110,6 @@ class _FinishWorkoutSheetState extends State<_FinishWorkoutSheet> {
   Widget build(BuildContext context) {
     final draft = widget.draft;
     return Padding(
-      // Deja sitio al teclado cuando está abierto.
       padding: EdgeInsets.fromLTRB(
         24,
         0,
@@ -158,7 +151,6 @@ class _FinishWorkoutSheetState extends State<_FinishWorkoutSheet> {
   }
 }
 
-/// Una línea del resumen: texto a la izquierda y valor a la derecha.
 class _SummaryLine extends StatelessWidget {
   const _SummaryLine(this.label, this.value);
 

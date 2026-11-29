@@ -3,9 +3,8 @@ import 'package:flutter/material.dart';
 import '../../models/models.dart';
 import '../../theme/app_theme.dart';
 
-/// Semana actual de lunes a domingo: siete botones con el número del día.
-/// Los días de entreno del plan llevan un punto, hoy tiene borde coral y el
-/// día seleccionado va relleno de coral.
+/// Los días de entreno llevan un punto, hoy tiene borde coral y el
+/// seleccionado va relleno.
 class WeekStrip extends StatelessWidget {
   const WeekStrip({
     super.key,
@@ -14,7 +13,7 @@ class WeekStrip extends StatelessWidget {
     required this.onSelected,
   });
 
-  /// Días de entreno del plan (1 = lunes).
+  /// 1 = lunes.
   final Set<int> trainingWeekdays;
   final int selectedWeekday;
   final ValueChanged<int> onSelected;
@@ -41,7 +40,6 @@ class WeekStrip extends StatelessWidget {
   }
 }
 
-/// Un día de la semana: letra, número y punto si es de entreno.
 class _DayButton extends StatelessWidget {
   const _DayButton({
     required this.letter,
@@ -63,7 +61,6 @@ class _DayButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     final text = Theme.of(context).textTheme;
-    // Sobre el relleno coral, el texto va en blanco.
     final textColor = isSelected ? Colors.white : scheme.onSurface;
     final shape = RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(AppTheme.radius),

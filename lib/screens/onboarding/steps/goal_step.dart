@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../models/models.dart';
 import '../onboarding_widgets.dart';
 
-/// Pregunta 2: objetivo de entrenamiento.
+/// Pregunta 2: objetivo.
 class GoalStep extends StatelessWidget {
   const GoalStep({super.key, required this.profile, required this.onChanged});
 

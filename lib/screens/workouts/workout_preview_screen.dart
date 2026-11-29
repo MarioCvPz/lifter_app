@@ -4,10 +4,7 @@ import '../../data/stats.dart';
 import '../../data/workout_draft.dart';
 import 'live_workout_screen.dart';
 
-/// Vista previa del entreno de un día, antes de empezar: el nombre y los
-/// ejercicios con sus series, repeticiones y descanso ("Press de banca ·
-/// 4 × 8–12 · 1:30"), y abajo el botón "Comenzar entrenamiento". Es solo
-/// para ver: los ejercicios se cambian dentro del entrenamiento.
+/// Solo para ver: los ejercicios se cambian dentro del entrenamiento.
 class WorkoutPreviewScreen extends StatelessWidget {
   const WorkoutPreviewScreen({super.key, required this.workout});
 
@@ -37,7 +34,6 @@ class WorkoutPreviewScreen extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.all(16),
           child: FilledButton.icon(
-            // Sin ejercicios no hay nada que empezar.
             onPressed: exercises.isEmpty
                 ? null
                 : () => startDayWorkout(context, workout, replace: true),
@@ -50,7 +46,6 @@ class WorkoutPreviewScreen extends StatelessWidget {
   }
 }
 
-/// Un ejercicio de la vista previa: número, nombre y objetivo.
 class _PreviewTile extends StatelessWidget {
   const _PreviewTile({required this.number, required this.item});
 

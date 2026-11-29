@@ -139,7 +139,7 @@ class ProfileScreen extends StatelessWidget {
   }
 }
 
-/// Foto de Google si la hay; si no, la inicial sobre un degradado coral.
+/// Foto de Google o la inicial sobre un degradado coral.
 class _Avatar extends StatelessWidget {
   const _Avatar({required this.name, required this.photoUrl});
 
@@ -188,7 +188,6 @@ class _Avatar extends StatelessWidget {
   }
 }
 
-/// Datos rápidos del perfil: altura, peso, objetivo y días.
 class _InfoRow extends StatelessWidget {
   const _InfoRow({required this.user});
 
@@ -342,7 +341,7 @@ class _BadgeTile extends StatelessWidget {
   }
 
   static String _fmt(num n) {
-    // Separador de miles con punto: 10000 → 10.000.
+    // 10000 → 10.000.
     final s = n.round().toString();
     return s.replaceAllMapped(RegExp(r'\B(?=(\d{3})+(?!\d))'), (_) => '.');
   }
@@ -514,7 +513,6 @@ class _StatsGrid extends StatelessWidget {
   }
 }
 
-/// Barras con los entrenos de las últimas 8 semanas.
 class _WeeklyChart extends StatelessWidget {
   const _WeeklyChart({required this.counts});
 
