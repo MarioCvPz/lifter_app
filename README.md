@@ -40,15 +40,7 @@ flutter build apk --release  # Generar el APK
 
 La configuración de Firebase ya está incluida (`lib/firebase_options.dart` para web y `android/app/google-services.json` para Android), así que no hace falta crear un proyecto propio.
 
-### Cuentas de prueba
-
-| Rol | Correo | Contraseña |
-|---|---|---|
-| Usuario | _pendiente_ | _pendiente_ |
-| Entrenador | _pendiente_ | _pendiente_ |
-| Admin | _pendiente_ | _pendiente_ |
-
-También se puede crear una cuenta nueva desde la pantalla de login; empieza con el rol de usuario.
+Para probar la app basta con crear una cuenta desde la pantalla de login; empieza con el rol de usuario.
 
 ## Tecnologías
 
