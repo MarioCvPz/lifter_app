@@ -3,8 +3,11 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:lifter_app/data/app_store.dart';
 import 'package:lifter_app/data/stats.dart';
+import 'package:lifter_app/data/workout_draft.dart';
 import 'package:lifter_app/models/models.dart';
 import 'package:lifter_app/screens/home/home_screen.dart';
+import 'package:lifter_app/screens/workouts/workout_summary_screen.dart';
+import 'package:lifter_app/screens/workouts/workouts_screen.dart';
 import 'package:lifter_app/theme/app_theme.dart';
 
 import 'helpers.dart';
@@ -141,6 +144,118 @@ void main() {
     await tester.pump();
     expect(find.text('Entreno de hoy'), findsNothing);
     expect(find.text('Empezar entrenamiento'), findsNothing);
+  });
+
+  test('El entreno hecho se encuentra solo en su fecha', () {
+    final store = AppStore()..user = profile();
+    final monday = DateTime(2026, 11, 23, 18, 30);
+    expect(store.doneWorkoutOn(monday), isNull);
+
+    store.workouts.add(workoutOn(monday));
+    // Cuenta todo el día, no solo la hora exacta.
+    expect(store.doneWorkoutOn(DateTime(2026, 11, 23))?.name, 'Sesión');
+    expect(store.doneWorkoutOn(DateTime(2026, 11, 24)), isNull);
+    // El mismo lunes de la semana siguiente no.
+    expect(store.doneWorkoutOn(DateTime(2026, 11, 30)), isNull);
+  });
+
+  testWidgets('Inicio: el entreno hecho sale completado y sin botón', (
+    tester,
+  ) async {
+    final store = AppStore()
+      ..user = profile()
+      ..plan = planForToday();
+    store.workouts.add(
+      workoutOn(
+        DateTime.now(),
+        exercises: const [
+          WorkoutExercise(
+            exercise: bench,
+            sets: [WorkoutSet(reps: 8, weightKg: 60)],
+          ),
+          WorkoutExercise(
+            exercise: squat,
+            sets: [WorkoutSet(reps: 8, weightKg: 80)],
+          ),
+        ],
+      ),
+    );
+    await pumpScreen(tester, store, const HomeScreen());
+
+    expect(find.text('Completado'), findsOneWidget);
+    // Los ejercicios que hizo (2), no los del plan (1).
+    expect(find.text('2 ejercicios'), findsOneWidget);
+    expect(find.text('Empezar entrenamiento'), findsNothing);
+  });
+
+  testWidgets('Entrenamientos: semana, resumen del hecho y "No hecho"', (
+    tester,
+  ) async {
+    final store = AppStore()
+      ..user = profile()
+      ..plan = planForToday();
+    store.workouts.add(workoutOn(DateTime.now()));
+    await pumpScreen(tester, store, const WorkoutsScreen());
+
+    // Hoy está hecho: la tarjeta sale completada y abre el resumen.
+    expect(find.text('Completado'), findsOneWidget);
+    await tester.tap(find.text('Completado'));
+    await tester.pumpAndSettle();
+    expect(find.byType(WorkoutSummaryScreen), findsOneWidget);
+    expect(find.text('Press de banca'), findsOneWidget);
+    expect(find.text('Serie'), findsOneWidget);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+
+    // El mismo día de la semana pasada tocaba y no entrenó.
+    await tester.tap(find.text('‹ Semana anterior'));
+    await tester.pumpAndSettle();
+    expect(find.text('No hecho'), findsOneWidget);
+    expect(find.text('Empezar entrenamiento'), findsNothing);
+    // Se puede completar, y la vista previa no dice "Hoy".
+    expect(find.text('Completar entrenamiento'), findsOneWidget);
+    await tester.tap(find.text('No hecho'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Hoy'), findsNothing);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+
+    // "Hoy" vuelve a esta semana.
+    await tester.tap(find.text('Hoy'));
+    await tester.pumpAndSettle();
+    expect(find.text('Completado'), findsOneWidget);
+  });
+
+  test('Completar un día pasado lo guarda con su fecha, no con la de hoy', () {
+    final now = DateTime(2026, 12, 1, 18, 45); // martes
+    final lastTuesday = DateTime(2026, 11, 24);
+
+    // Día pasado: ese día, con la hora de ahora.
+    expect(
+      WorkoutDraft.savedDate(lastTuesday, now),
+      DateTime(2026, 11, 24, 18, 45),
+    );
+    // Hoy o sin día: ahora.
+    expect(WorkoutDraft.savedDate(DateTime(2026, 12, 1), now), now);
+    expect(WorkoutDraft.savedDate(null, now), now);
+    // Adelantar el entreno de un día futuro: se hace hoy, cuenta para hoy.
+    expect(WorkoutDraft.savedDate(DateTime(2026, 12, 3), now), now);
+  });
+
+  test('El título del día solo dice "Hoy" si es hoy', () {
+    final today = DateTime(2026, 12, 1);
+    expect(dayLabelFor(DateTime(2026, 12, 1), today), 'Hoy · Martes');
+    expect(dayLabelFor(DateTime(2026, 11, 24), today), 'Martes · 24 nov');
+  });
+
+  test('El historial de un ejercicio lleva el nombre de la sesión', () {
+    final store = AppStore()..user = profile();
+    store.workouts.add(workoutOn(DateTime(2026, 11, 25)));
+
+    final history = store.historyOf(bench.id);
+    expect(history, hasLength(1));
+    expect(history.first.sessionName, 'Sesión');
+    expect(history.first.date, DateTime(2026, 11, 25));
   });
 
   testWidgets('Agua: el aviso solo sale al cumplir el objetivo', (

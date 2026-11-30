@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../models/models.dart';
 import 'app_store.dart';
+import 'formatters.dart' show shortDate;
 import 'nutrition_calculator.dart';
 import 'routine_generator.dart';
 import 'week_summary.dart';
@@ -156,17 +157,28 @@ extension AppStoreStats on AppStore {
   }
 
   /// Veces que ha hecho el ejercicio, de la más reciente a la más antigua
-  /// (como mucho [limit]). Cada una con la fecha del entreno, lo que hizo
-  /// y la respuesta de su entrenador a su comentario (si la hay).
-  List<({DateTime date, WorkoutExercise entry, String? coachReply})> historyOf(
-    String exerciseId, {
-    int limit = 10,
-  }) {
+  /// (como mucho [limit]). Cada una con el nombre de la sesión ("Push"), la
+  /// fecha del entreno, lo que hizo y la respuesta de su entrenador a su
+  /// comentario (si la hay).
+  List<
+    ({
+      String sessionName,
+      DateTime date,
+      WorkoutExercise entry,
+      String? coachReply,
+    })
+  >
+  historyOf(String exerciseId, {int limit = 10}) {
     final history = [
       for (final w in workouts)
         for (final (i, e) in w.exercises.indexed)
           if (e.exercise.id == exerciseId)
-            (date: w.date, entry: e, coachReply: coachReplyFor(w.id, i)),
+            (
+              sessionName: w.name,
+              date: w.date,
+              entry: e,
+              coachReply: coachReplyFor(w.id, i),
+            ),
     ]..sort((a, b) => b.date.compareTo(a.date));
     return history.take(limit).toList();
   }
@@ -233,6 +245,17 @@ extension AppStoreStats on AppStore {
       final weekday = (now.weekday - 1 + offset) % 7 + 1;
       final workout = workoutFor(weekday);
       if (workout != null) return workout;
+    }
+    return null;
+  }
+
+  /// Entreno registrado el día [day], o null si ese día no entrenó. Sirve
+  /// para marcar el entreno del día como completado y abrir su resumen. Si
+  /// entrenó dos veces, el último.
+  Workout? doneWorkoutOn(DateTime day) {
+    // `workouts` va del más reciente al más antiguo.
+    for (final w in workouts) {
+      if (DateUtils.isSameDay(w.date, day)) return w;
     }
     return null;
   }
@@ -383,6 +406,14 @@ extension AppStoreStats on AppStore {
   }
 }
 
+/// Título del entreno de un día: "Hoy · Martes" si [date] es [today]; si
+/// no, el día con su fecha ("Martes · 24 nov"), para no confundirlo con hoy.
+String dayLabelFor(DateTime date, DateTime today) {
+  final name = ProfileOptions.weekdayNames[date.weekday - 1];
+  if (DateUtils.isSameDay(date, today)) return 'Hoy · $name';
+  return '$name · ${shortDate(date)}';
+}
+
 /// "Entreno de hoy" en Inicio.
 class DayWorkout {
   const DayWorkout({
@@ -400,12 +431,6 @@ class DayWorkout {
   /// Null si es la rutina del entrenador.
   final PlanDay? planDay;
   final bool fromTrainer;
-
-  /// "Hoy · Martes" o "Jueves".
-  String dayLabel(int todayWeekday) {
-    final dayName = ProfileOptions.weekdayNames[weekday.clamp(1, 7) - 1];
-    return weekday == todayWeekday ? 'Hoy · $dayName' : dayName;
-  }
 
   String get exerciseCountLabel {
     final count = routine.exercises.length;

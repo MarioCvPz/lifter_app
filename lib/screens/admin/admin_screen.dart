@@ -5,8 +5,10 @@ import '../../data/catalog.dart';
 import '../../models/models.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/brand.dart';
+import '../../widgets/confirm_dialog.dart';
 import '../../widgets/help.dart';
 import 'catalog_screens.dart';
+import 'role_menu.dart';
 
 class AdminScreen extends StatefulWidget {
   const AdminScreen({super.key});
@@ -51,29 +53,23 @@ class _AdminScreenState extends State<AdminScreen> {
     }
   }
 
+  /// Pide confirmación y cambia el rol. El texto depende de si se da o se
+  /// quita el rol de entrenador.
   Future<void> _changeRole(AppUser u, UserRole role) async {
     if (role == u.profile.role) return;
-    final ok = await showDialog<bool>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: const Text('¿Cambiar rol?'),
-        content: Text(
-          '${u.profile.name} pasará de ${u.profile.role.label} '
-          'a ${role.label}.',
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx, false),
-            child: const Text('Cancelar'),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(ctx, true),
-            child: const Text('Cambiar'),
-          ),
-        ],
-      ),
+    final makeTrainer = role == UserRole.trainer;
+    final name = u.profile.name;
+    final ok = await confirmAction(
+      context,
+      title: makeTrainer
+          ? '¿Hacer entrenador a $name?'
+          : '¿Quitar el rol de entrenador a $name?',
+      message: makeTrainer
+          ? 'Podrá vincular clientes con su código.'
+          : 'Volverá a ser un usuario normal.',
+      confirmLabel: 'Aceptar',
     );
-    if (ok != true || !mounted) return;
+    if (!ok || !mounted) return;
 
     final error = await SessionScope.of(context).setRole(u.uid, role);
     if (!mounted) return;
@@ -242,6 +238,8 @@ class _AdminScreenState extends State<AdminScreen> {
 
   // --- Usuarios ---
 
+  static String _workoutsText(int n) => n == 1 ? '1 entreno' : '$n entrenos';
+
   Widget _usersTab() {
     final myUid = SessionScope.of(context).currentUid;
     final q = _query.text.trim().toLowerCase();
@@ -279,7 +277,7 @@ class _AdminScreenState extends State<AdminScreen> {
               title: Text(u.profile.name),
               subtitle: Text(
                 '${u.profile.email}\n'
-                '${(_workouts?[u.uid] ?? const []).length} entrenos',
+                '${_workoutsText((_workouts?[u.uid] ?? const []).length)}',
               ),
               isThreeLine: true,
               // A otro admin no se le puede cambiar el rol.
@@ -287,16 +285,9 @@ class _AdminScreenState extends State<AdminScreen> {
                   ? Chip(label: Text('${u.profile.role.label} (tú)'))
                   : !UserRole.assignable.contains(u.profile.role)
                   ? Chip(label: Text(u.profile.role.label))
-                  : DropdownButton<UserRole>(
-                      value: u.profile.role,
-                      underline: const SizedBox.shrink(),
-                      items: [
-                        for (final r in UserRole.assignable)
-                          DropdownMenuItem(value: r, child: Text(r.label)),
-                      ],
-                      onChanged: (r) {
-                        if (r != null) _changeRole(u, r);
-                      },
+                  : RoleMenu(
+                      role: u.profile.role,
+                      onChanged: (r) => _changeRole(u, r),
                     ),
             ),
           ),

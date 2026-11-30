@@ -27,7 +27,14 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     final store = SessionScope.of(context);
     final workout = store.workoutFor(_selectedWeekday);
-    final isToday = _selectedWeekday == DateTime.now().weekday;
+    final now = DateTime.now();
+    final isToday = _selectedWeekday == now.weekday;
+    // Fecha del día elegido en esta semana.
+    final selectedDate = DateTime(
+      now.year,
+      now.month,
+      now.day - now.weekday + _selectedWeekday,
+    );
 
     return Scaffold(
       appBar: const BrandAppBar(title: 'Inicio', help: HelpTopic.home),
@@ -58,7 +65,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   ? 'Entreno de hoy'
                   : ProfileOptions.weekdayNames[_selectedWeekday - 1],
             ),
-            DayWorkoutCard(workout: workout),
+            DayWorkoutCard(workout: workout, date: selectedDate),
           ],
         ],
       ),

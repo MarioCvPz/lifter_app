@@ -15,18 +15,20 @@ import 'finish_workout_sheet.dart';
 import 'live_workout_header.dart';
 import 'rest_timer.dart';
 
-/// Con [replace], sustituye a la pantalla actual (la vista previa), así al
-/// terminar no se vuelve a ella.
+/// Empieza el entreno de [workout] para el día [date] (hoy o un día pasado
+/// que no se hizo). Con [replace], sustituye a la pantalla actual (la vista
+/// previa), así al terminar no se vuelve a ella.
 void startDayWorkout(
   BuildContext context,
   DayWorkout workout, {
+  required DateTime date,
   bool replace = false,
 }) {
   final planDay = workout.planDay;
   final route = MaterialPageRoute<void>(
     builder: (_) => planDay != null
-        ? LiveWorkoutScreen(planDay: planDay)
-        : LiveWorkoutScreen(routine: workout.routine),
+        ? LiveWorkoutScreen(planDay: planDay, date: date)
+        : LiveWorkoutScreen(routine: workout.routine, date: date),
   );
   final navigator = Navigator.of(context);
   if (replace) {
@@ -39,10 +41,14 @@ void startDayWorkout(
 /// Se abre desde un día del plan ([planDay]), desde una rutina ([routine])
 /// o vacía.
 class LiveWorkoutScreen extends StatefulWidget {
-  const LiveWorkoutScreen({super.key, this.planDay, this.routine});
+  const LiveWorkoutScreen({super.key, this.planDay, this.routine, this.date});
 
   final PlanDay? planDay;
   final Routine? routine;
+
+  /// Día al que se apunta el entreno. Null = hoy. Si es un día pasado, se
+  /// guarda con esa fecha (ver [WorkoutDraft.savedDate]).
+  final DateTime? date;
 
   @override
   State<LiveWorkoutScreen> createState() => _LiveWorkoutScreenState();
@@ -149,7 +155,7 @@ class _LiveWorkoutScreenState extends State<LiveWorkoutScreen> {
     final now = DateTime.now();
     final workout = _draft.toWorkout(
       id: now.millisecondsSinceEpoch.toString(),
-      date: now,
+      date: WorkoutDraft.savedDate(widget.date, now),
       durationMin: minutes,
     );
     final store = SessionScope.of(context);

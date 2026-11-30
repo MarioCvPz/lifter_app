@@ -218,6 +218,16 @@ class WorkoutDraft {
   /// 10 horas.
   static const maxDurationMin = 600;
 
+  /// Fecha con la que se guarda el entreno al terminarlo. Normalmente
+  /// [now]. Si se está completando un día pasado ([day]), ese día con la
+  /// hora de ahora: así cuenta para ese día y no para hoy. Si se adelanta
+  /// el entreno de un día futuro, se guarda con [now], porque se hace hoy.
+  static DateTime savedDate(DateTime? day, DateTime now) {
+    final today = DateTime(now.year, now.month, now.day);
+    if (day == null || !day.isBefore(today)) return now;
+    return DateTime(day.year, day.month, day.day, now.hour, now.minute);
+  }
+
   /// Como mínimo 1.
   int durationMin(DateTime now) {
     final minutes = (elapsed(now).inSeconds / 60).round();

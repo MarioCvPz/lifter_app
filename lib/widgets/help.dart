@@ -66,10 +66,19 @@ enum HelpTopic {
 
   workouts('Cómo funcionan los entrenos', [
     (
-      Icons.history,
-      'Historial',
-      'Aquí están todos tus entrenos, el más reciente arriba. Toca uno para '
-          'ver sus ejercicios y series.',
+      Icons.calendar_view_week,
+      'Tu semana',
+      'Cada día lleva un círculo: relleno coral si entrenaste, gris si '
+          'tocaba y no entrenaste, discontinuo si aún te toca y sin borde si '
+          'es de descanso. Cambia de semana con "Semana anterior" y '
+          '"Semana siguiente"; "Hoy" te devuelve a hoy.',
+    ),
+    (
+      Icons.check_circle_outline,
+      'Entreno del día',
+      'Toca un día para ver su entreno. Si está "Completado", tócalo para '
+          'ver el resumen de todo lo que registraste; desde ahí también lo '
+          'puedes borrar.',
     ),
     (
       Icons.add,
@@ -78,16 +87,11 @@ enum HelpTopic {
           'hacer el entreno de tu plan, usa la tarjeta de arriba o Inicio.',
     ),
     (
-      Icons.swipe_left,
-      'Borrar',
-      'Desliza un entreno hacia la izquierda para borrarlo. Si te equivocas, '
-          'pulsa "Deshacer" en el aviso de abajo.',
-    ),
-    (
-      Icons.bar_chart,
-      'Volumen',
-      'Los kg de cada entreno son la suma de repeticiones × peso de todas '
-          'sus series.',
+      Icons.history,
+      'Historial',
+      'Tus entrenos quedan guardados. Para ver lo que hiciste en un '
+          'ejercicio, pulsa "Historial" en él: salen tus sesiones con la '
+          'fecha y las series.',
     ),
   ]),
 

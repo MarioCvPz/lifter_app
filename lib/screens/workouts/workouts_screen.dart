@@ -2,19 +2,66 @@ import 'package:flutter/material.dart';
 
 import '../../data/app_store.dart';
 import '../../data/stats.dart';
-import '../../models/models.dart';
+import '../../data/week_summary.dart';
 import '../../widgets/brand.dart';
 import '../../widgets/help.dart';
 import '../home/day_workout_card.dart';
 import 'live_workout_screen.dart';
+import 'week_days_strip.dart';
 
-class WorkoutsScreen extends StatelessWidget {
+/// Pestaña Entrenamientos: la semana con el estado de cada día (hecho, no
+/// hecho, pendiente o descanso) y la tarjeta del día elegido. Un día hecho
+/// abre el resumen de lo que se registró.
+class WorkoutsScreen extends StatefulWidget {
   const WorkoutsScreen({super.key});
+
+  /// Semanas hacia delante que se pueden ver (para mirar lo que toca).
+  static const maxWeeksAhead = 4;
+
+  @override
+  State<WorkoutsScreen> createState() => _WorkoutsScreenState();
+}
+
+class _WorkoutsScreenState extends State<WorkoutsScreen> {
+  /// Semana que se ve: 0 = esta, -1 = la pasada, 1 = la siguiente…
+  int _weekOffset = 0;
+
+  /// Día elegido. Empieza en hoy.
+  DateTime _selected = DateUtils.dateOnly(DateTime.now());
+
+  /// Cambia de semana y elige el mismo día de la semana en la nueva.
+  void _moveWeek(int weeks) {
+    setState(() {
+      _weekOffset += weeks;
+      _selected = DateTime(
+        _selected.year,
+        _selected.month,
+        _selected.day + 7 * weeks,
+      );
+    });
+  }
+
+  void _goToToday() {
+    setState(() {
+      _weekOffset = 0;
+      _selected = DateUtils.dateOnly(DateTime.now());
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
     final store = SessionScope.of(context);
-    final next = store.nextWorkout(DateTime.now());
+    final now = DateTime.now();
+    final thisMonday = WeekSummary.mondayOf(now);
+    final summary = store.weekSummary(
+      DateTime(
+        thisMonday.year,
+        thisMonday.month,
+        thisMonday.day + 7 * _weekOffset,
+      ),
+      today: now,
+    );
+    final weeksBack = WeekSummary.weeksBackAllowed(store.accountCreatedAt, now);
 
     return Scaffold(
       appBar: const BrandAppBar(
@@ -31,91 +78,107 @@ class WorkoutsScreen extends StatelessWidget {
         label: const Text('Registrar'),
       ),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 16, 16, 88),
+        padding: const EdgeInsets.fromLTRB(16, 8, 16, 88),
         children: [
-          if (next != null) ...[
-            DayWorkoutCard(workout: next),
-            const SizedBox(height: 16),
-          ],
-          if (store.workouts.isEmpty)
-            const Padding(
-              padding: EdgeInsets.all(32),
-              child: Text(
-                'Todavía no hay entrenamientos.\n'
-                'Pulsa "Registrar" para apuntar el primero.',
-                textAlign: TextAlign.center,
-              ),
-            ),
-          for (final w in store.workouts)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 8),
-              child: _workoutTile(context, store, w),
-            ),
+          WeekDaysStrip(
+            summary: summary,
+            selected: _selected,
+            onSelected: (day) => setState(() => _selected = day),
+          ),
+          _WeekNav(
+            onPrevious: -_weekOffset < weeksBack ? () => _moveWeek(-1) : null,
+            onToday: DateUtils.isSameDay(_selected, now) ? null : _goToToday,
+            onNext: _weekOffset < WorkoutsScreen.maxWeeksAhead
+                ? () => _moveWeek(1)
+                : null,
+          ),
+          const SizedBox(height: 8),
+          _SelectedDay(store: store, date: _selected),
         ],
       ),
     );
   }
+}
 
-  Widget _workoutTile(BuildContext context, AppStore store, Workout w) {
-    return Dismissible(
-      key: ValueKey(w.id),
-      direction: DismissDirection.endToStart,
-      background: Container(
-        alignment: Alignment.centerRight,
-        padding: const EdgeInsets.only(right: 24),
-        decoration: BoxDecoration(
-          color: Theme.of(context).colorScheme.errorContainer,
-          borderRadius: BorderRadius.circular(12),
-        ),
-        child: Icon(
-          Icons.delete_outline,
-          color: Theme.of(context).colorScheme.onErrorContainer,
-        ),
-      ),
-      onDismissed: (_) => _delete(context, store, w),
-      child: Card(
-        margin: EdgeInsets.zero,
-        child: ExpansionTile(
-          leading: const Icon(Icons.fitness_center),
-          title: Text(w.name),
-          subtitle: Text(
-            '${_fmt(w.date)} · ${w.durationMin} min · '
-            '${w.exercises.length} ejercicios · '
-            '${w.volumeKg.toStringAsFixed(0)} kg',
+/// "‹ Semana anterior · Hoy · Semana siguiente ›". Un botón a null sale
+/// desactivado.
+class _WeekNav extends StatelessWidget {
+  const _WeekNav({
+    required this.onPrevious,
+    required this.onToday,
+    required this.onNext,
+  });
+
+  final VoidCallback? onPrevious;
+  final VoidCallback? onToday;
+  final VoidCallback? onNext;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        _NavButton('‹ Semana anterior', onPrevious, Alignment.centerLeft),
+        _NavButton('Hoy', onToday, Alignment.center),
+        _NavButton('Semana siguiente ›', onNext, Alignment.centerRight),
+      ],
+    );
+  }
+}
+
+/// Un botón de [_WeekNav]. Cada uno ocupa un tercio de la fila y, si en un
+/// móvil estrecho no cabe el texto, lo encoge (FittedBox) en vez de salirse.
+class _NavButton extends StatelessWidget {
+  const _NavButton(this.label, this.onPressed, this.alignment);
+
+  final String label;
+  final VoidCallback? onPressed;
+  final Alignment alignment;
+
+  @override
+  Widget build(BuildContext context) {
+    return Expanded(
+      child: Align(
+        alignment: alignment,
+        child: TextButton(
+          style: TextButton.styleFrom(
+            padding: const EdgeInsets.symmetric(horizontal: 4),
+            textStyle: Theme.of(context).textTheme.labelMedium,
           ),
-          children: [
-            for (final ex in w.exercises)
-              ListTile(
-                title: Text(ex.exercise.name),
-                subtitle: Text(_setsLabel(ex)),
-              ),
-          ],
+          onPressed: onPressed,
+          child: FittedBox(fit: BoxFit.scaleDown, child: Text(label)),
         ),
       ),
     );
   }
+}
 
-  void _delete(BuildContext context, AppStore store, Workout w) {
-    store.deleteWorkout(w.id);
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(
-          content: Text('"${w.name}" eliminado.'),
-          action: SnackBarAction(
-            label: 'Deshacer',
-            onPressed: () => store.addWorkout(w),
-          ),
+/// La tarjeta del día elegido: el entreno del plan (hecho, no hecho o
+/// pendiente), un entreno libre si lo hizo en un día de descanso, o el
+/// aviso de descanso.
+class _SelectedDay extends StatelessWidget {
+  const _SelectedDay({required this.store, required this.date});
+
+  final AppStore store;
+  final DateTime date;
+
+  @override
+  Widget build(BuildContext context) {
+    final planned = store.workoutFor(date.weekday);
+    if (planned != null) return DayWorkoutCard(workout: planned, date: date);
+
+    final done = store.doneWorkoutOn(date);
+    if (done != null) return CompletedWorkoutCard(workout: done, date: date);
+
+    return const Card(
+      margin: EdgeInsets.zero,
+      child: Padding(
+        padding: EdgeInsets.all(24),
+        child: Text(
+          'Día de descanso.\n'
+          'Si quieres entrenar igualmente, pulsa "Registrar".',
+          textAlign: TextAlign.center,
         ),
-      );
-  }
-
-  String _fmt(DateTime d) =>
-      '${d.day.toString().padLeft(2, '0')}/${d.month.toString().padLeft(2, '0')}/${d.year}';
-
-  String _setsLabel(WorkoutExercise ex) {
-    return ex.sets
-        .map((s) => '${s.reps}×${s.weightKg.toStringAsFixed(1)} kg')
-        .join('  ·  ');
+      ),
+    );
   }
 }

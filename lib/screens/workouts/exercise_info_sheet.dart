@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 
 import '../../data/app_store.dart';
-import '../../data/client_report.dart';
+import '../../data/formatters.dart';
 import '../../data/stats.dart';
-import '../../data/workout_draft.dart';
 import '../../models/models.dart';
 import 'exercise_card.dart';
+import 'sets_table.dart';
 
 /// [showHistory] abre directamente la pestaña "Historial".
 Future<void> showExerciseInfoSheet(
@@ -96,6 +96,8 @@ class _InfoTile extends StatelessWidget {
   }
 }
 
+/// Una tarjeta por sesión en la que hizo el ejercicio, de la más reciente a
+/// la más antigua.
 class _History extends StatelessWidget {
   const _History(this.exercise);
 
@@ -111,28 +113,70 @@ class _History extends StatelessWidget {
       padding: const EdgeInsets.all(16),
       children: [
         for (final item in history)
-          ListTile(
-            contentPadding: EdgeInsets.zero,
-            title: Text(longDate(item.date)),
-            subtitle: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(_describe(item.entry)),
-                if (item.coachReply case final reply?)
-                  TrainerNoteBox(reply, prefix: 'Tu entrenador: '),
-              ],
-            ),
+          _SessionCard(
+            sessionName: item.sessionName,
+            date: item.date,
+            entry: item.entry,
+            coachReply: item.coachReply,
           ),
       ],
     );
   }
+}
 
-  /// "10 × 60 kg · 8 × 65 kg", y el comentario debajo si lo hay.
-  String _describe(WorkoutExercise entry) {
-    final sets = entry.sets
-        .map((s) => '${s.reps} × ${formatKg(s.weightKg)} kg')
-        .join(' · ');
-    final comment = entry.comment;
-    return comment == null ? sets : '$sets\n"$comment"';
+/// Nombre de la sesión y fecha arriba, y una tabla con Serie, Peso y Reps.
+/// Debajo, el comentario del usuario y la respuesta de su entrenador si
+/// los hay.
+class _SessionCard extends StatelessWidget {
+  const _SessionCard({
+    required this.sessionName,
+    required this.date,
+    required this.entry,
+    required this.coachReply,
+  });
+
+  final String sessionName;
+  final DateTime date;
+  final WorkoutExercise entry;
+  final String? coachReply;
+
+  @override
+  Widget build(BuildContext context) {
+    final text = Theme.of(context).textTheme;
+    final muted = text.bodySmall?.copyWith(
+      color: Theme.of(context).colorScheme.onSurfaceVariant,
+    );
+    return Card(
+      margin: const EdgeInsets.only(bottom: 12),
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    sessionName.toUpperCase(),
+                    style: text.titleSmall?.copyWith(
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ),
+                Text(dateWithYear(date), style: muted),
+              ],
+            ),
+            const SizedBox(height: 8),
+            SetsTable(sets: entry.sets),
+            if (entry.comment case final comment?) ...[
+              const SizedBox(height: 8),
+              Text('"$comment"', style: muted),
+            ],
+            if (coachReply case final reply?)
+              TrainerNoteBox(reply, prefix: 'Tu entrenador: '),
+          ],
+        ),
+      ),
+    );
   }
 }

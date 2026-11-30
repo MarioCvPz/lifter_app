@@ -5,17 +5,23 @@ import '../../data/workout_draft.dart';
 import 'live_workout_screen.dart';
 
 /// Solo para ver: los ejercicios se cambian dentro del entrenamiento.
+/// [date] es el día que se va a hacer (hoy o uno pasado sin hacer).
 class WorkoutPreviewScreen extends StatelessWidget {
-  const WorkoutPreviewScreen({super.key, required this.workout});
+  const WorkoutPreviewScreen({
+    super.key,
+    required this.workout,
+    required this.date,
+  });
 
   final DayWorkout workout;
+  final DateTime date;
 
   @override
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
     final exercises = workout.plannedExercises;
     return Scaffold(
-      appBar: AppBar(title: Text(workout.dayLabel(DateTime.now().weekday))),
+      appBar: AppBar(title: Text(dayLabelFor(date, DateTime.now()))),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
         children: [
@@ -36,7 +42,12 @@ class WorkoutPreviewScreen extends StatelessWidget {
           child: FilledButton.icon(
             onPressed: exercises.isEmpty
                 ? null
-                : () => startDayWorkout(context, workout, replace: true),
+                : () => startDayWorkout(
+                    context,
+                    workout,
+                    date: date,
+                    replace: true,
+                  ),
             icon: const Icon(Icons.play_arrow_rounded),
             label: const Text('Comenzar entrenamiento'),
           ),

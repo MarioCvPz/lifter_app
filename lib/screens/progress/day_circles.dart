@@ -2,7 +2,9 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../../data/week_summary.dart';
 import '../../models/models.dart';
+import '../../theme/app_theme.dart';
 
 /// Tamaño de cada círculo de día.
 const dayCircleSize = 32.0;
@@ -147,6 +149,57 @@ class _DashedCirclePainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_DashedCirclePainter old) => old.color != color;
+}
+
+/// Círculo del estado de entreno de un día. Es el único sitio que decide
+/// sus colores, para que Progreso y Entrenamientos se vean igual:
+/// hecho = relleno coral; pendiente = borde coral discontinuo;
+/// no hecho = borde apagado; descanso = punto gris.
+///
+/// Sin [label] lleva ✓ (hecho) o "–" (no hecho). Con [label] (el número
+/// del día en Entrenamientos) lleva ese texto, y el descanso sale sin borde.
+class WorkoutStatusCircle extends StatelessWidget {
+  const WorkoutStatusCircle({super.key, required this.status, this.label});
+
+  final WorkoutDayStatus status;
+  final String? label;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final text = label;
+    // Texto dentro del círculo, del color que toque.
+    Widget? inside(Color color) => text == null
+        ? null
+        : Text(
+            text,
+            style: TextStyle(color: color, fontWeight: FontWeight.w700),
+          );
+
+    return switch (status) {
+      WorkoutDayStatus.done => DayCircle(
+        fill: AppTheme.coral,
+        child:
+            inside(Colors.white) ??
+            const Icon(Icons.check, size: 18, color: Colors.white),
+      ),
+      WorkoutDayStatus.pending => DayCircle(
+        border: AppTheme.coral,
+        dashed: true,
+        child: inside(scheme.onSurface),
+      ),
+      WorkoutDayStatus.missed => DayCircle(
+        border: scheme.outlineVariant,
+        child:
+            inside(scheme.onSurfaceVariant) ??
+            Text('–', style: TextStyle(color: scheme.onSurfaceVariant)),
+      ),
+      WorkoutDayStatus.rest =>
+        text == null
+            ? const RestDot()
+            : DayCircle(child: inside(scheme.onSurfaceVariant)),
+    };
+  }
 }
 
 /// Punto gris pequeño (día de descanso).

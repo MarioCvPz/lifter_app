@@ -54,6 +54,9 @@ class _LifterAppState extends State<LifterApp> {
               GlobalWidgetsLocalizations.delegate,
               GlobalCupertinoLocalizations.delegate,
             ],
+            // Envuelve todas las pantallas (también diálogos y hojas).
+            builder: (context, child) =>
+                _MaxWidth(child: child ?? const SizedBox.shrink()),
             home: _homeScreen(),
           );
         },
@@ -71,6 +74,31 @@ class _LifterAppState extends State<LifterApp> {
     if (!user.onboardingCompleted) return const OnboardingScreen();
     // Los entrenadores eligen el modo con el selector "Usuario | Entrenador".
     return _store.inTrainerMode ? const TrainerShell() : const MainShell();
+  }
+}
+
+/// Limita el ancho de la app y la centra. En el móvil no cambia nada; en
+/// una ventana ancha del navegador evita que las tarjetas se estiren.
+class _MaxWidth extends StatelessWidget {
+  const _MaxWidth({required this.child});
+
+  static const maxWidth = 600.0;
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    // Los lados usan el fondo más oscuro del tema para que se note dónde
+    // empieza la app.
+    return ColoredBox(
+      color: Theme.of(context).colorScheme.surfaceContainerLowest,
+      child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: maxWidth),
+          child: child,
+        ),
+      ),
+    );
   }
 }
 

@@ -32,6 +32,9 @@ String formatKg(double kg) => kg.toStringAsFixed(1).replaceAll('.', ',');
 String shortDate(DateTime date) =>
     '${date.day} ${monthAbbreviations[date.month - 1]}';
 
+/// Fecha con año: "25 nov 2026".
+String dateWithYear(DateTime date) => '${shortDate(date)} ${date.year}';
+
 /// "Hoy", "Ayer" o la fecha corta ("10 nov") de [day] respecto a [today].
 String relativeDayLabel(DateTime day, DateTime today) {
   final date = DateTime(day.year, day.month, day.day);
