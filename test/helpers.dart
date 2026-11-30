@@ -9,11 +9,10 @@ import 'package:lifter_app/data/catalog.dart';
 import 'package:lifter_app/models/models.dart';
 import 'package:lifter_app/theme/app_theme.dart';
 
-// Utilidades comunes de los tests. El AppStore se crea sin start(), así que
-// no conecta con Firebase: los datos se meten a mano en sus listas.
+// El AppStore se crea sin start(), así que no conecta con Firebase: los
+// datos se meten a mano en sus listas.
 
-/// Lee assets/seed/catalog.json directamente del disco (en los tests no
-/// hace falta rootBundle).
+/// En los tests no hace falta rootBundle.
 CatalogSeed readSeed() {
   final json = File('assets/seed/catalog.json').readAsStringSync();
   return CatalogSeed.fromJson(jsonDecode(json) as Map<String, dynamic>);
@@ -97,7 +96,6 @@ UserProfile profile({
   role: role,
 );
 
-/// Monta [child] con el tema de la app y el store, en pantalla de móvil.
 Future<void> pumpScreen(
   WidgetTester tester,
   AppStore store,

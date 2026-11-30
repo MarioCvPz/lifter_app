@@ -23,10 +23,9 @@ class WorkoutsScreen extends StatelessWidget {
       ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () {
-          Navigator.of(context).push(
-            // Sin rutina: empieza vacío, con "Añadir ejercicio".
-            MaterialPageRoute(builder: (_) => const LiveWorkoutScreen()),
-          );
+          Navigator.of(
+            context,
+          ).push(MaterialPageRoute(builder: (_) => const LiveWorkoutScreen()));
         },
         icon: const Icon(Icons.add),
         label: const Text('Registrar'),
@@ -34,7 +33,6 @@ class WorkoutsScreen extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 16, 16, 88),
         children: [
-          // Arriba, el entreno de hoy o el próximo (si tiene plan).
           if (next != null) ...[
             DayWorkoutCard(workout: next),
             const SizedBox(height: 16),
@@ -58,7 +56,6 @@ class WorkoutsScreen extends StatelessWidget {
     );
   }
 
-  /// Un entreno del historial (se borra deslizándolo).
   Widget _workoutTile(BuildContext context, AppStore store, Workout w) {
     return Dismissible(
       key: ValueKey(w.id),

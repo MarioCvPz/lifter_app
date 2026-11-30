@@ -18,10 +18,10 @@ class RoutinesScreen extends StatefulWidget {
 class _RoutinesScreenState extends State<RoutinesScreen> {
   final _query = TextEditingController();
 
-  /// Grupo muscular elegido (null = todos).
+  /// null = todos.
   String? _group;
 
-  /// Nivel elegido (null = todos).
+  /// null = todos.
   String? _level;
 
   @override
@@ -262,7 +262,6 @@ class _LevelTabs extends StatelessWidget {
   }
 }
 
-/// La rutina que estás siguiendo: sesiones de esta semana y botón de seguir.
 class _ActiveRoutine extends StatelessWidget {
   const _ActiveRoutine({
     required this.routine,
@@ -381,7 +380,6 @@ class _ActiveRoutine extends StatelessWidget {
   }
 }
 
-/// Botón ancho con degradado coral para crear una rutina.
 class _CreateButton extends StatelessWidget {
   const _CreateButton({required this.onTap});
 

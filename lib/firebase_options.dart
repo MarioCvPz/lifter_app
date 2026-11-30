@@ -1,11 +1,8 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
 
-/// Configuración de Firebase por plataforma (proyecto lifter-63e9e).
-///
-/// En Android no hace falta: se lee de android/app/google-services.json.
-/// En web se usan los datos de la app web registrada en la consola de
-/// Firebase (no son secretos; acaban dentro de la propia web).
+/// Solo web. En Android se lee de android/app/google-services.json. Estos
+/// datos no son secretos: acaban dentro de la propia web.
 class DefaultFirebaseOptions {
   static FirebaseOptions? get currentPlatform => kIsWeb ? web : null;
 

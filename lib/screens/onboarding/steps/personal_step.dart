@@ -3,8 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../models/models.dart';
 import '../onboarding_widgets.dart';
 
-/// Pregunta 1: nombre y apellidos. El correo no se pide: ya lo tenemos de
-/// la cuenta.
+/// Pregunta 1: nombre y apellidos (el correo ya viene de la cuenta).
 class PersonalStep extends StatefulWidget {
   const PersonalStep({
     super.key,
@@ -12,11 +11,9 @@ class PersonalStep extends StatefulWidget {
     required this.onChanged,
   });
 
-  /// Perfil en edición: el paso escribe aquí las respuestas.
   final UserProfile profile;
   final VoidCallback onChanged;
 
-  /// Mensaje de error, o null si se puede pasar al siguiente paso.
   static String? validate(UserProfile profile) {
     if (profile.name.trim().isEmpty) return 'Escribe tu nombre.';
     return null;
@@ -27,8 +24,7 @@ class PersonalStep extends StatefulWidget {
 }
 
 class _PersonalStepState extends State<PersonalStep> {
-  // Empiezan con lo que ya haya en el perfil (por ejemplo, el nombre de
-  // Google).
+  // Empiezan con lo que ya haya (por ejemplo, el nombre de Google).
   late final _name = TextEditingController(text: widget.profile.name);
   late final _surname = TextEditingController(text: widget.profile.surname);
 

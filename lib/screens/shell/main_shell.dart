@@ -17,13 +17,10 @@ class MainShell extends StatefulWidget {
 class _MainShellState extends State<MainShell> {
   int _index = 0;
 
-  /// Posición de Nutrición en [_items]; Inicio abre esta pestaña al tocar
-  /// las calorías.
+  /// Inicio abre esta pestaña al tocar las calorías.
   static const _nutritionIndex = 3;
 
-  // `late`: se crea la primera vez que se usa, cuando ya existe `this` y se
-  // puede pasar un método del State (en Java sería inicializarlo en el
-  // constructor).
+  // `late` para poder pasar un método del State.
   late final _pages = [
     HomeScreen(onOpenNutrition: () => _select(_nutritionIndex)),
     const WorkoutsScreen(),

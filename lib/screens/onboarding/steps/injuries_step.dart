@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../models/models.dart';
 import '../onboarding_widgets.dart';
 
-/// Pregunta 8 (opcional): lesiones o zonas que conviene evitar.
+/// Pregunta 8 (opcional): lesiones.
 class InjuriesStep extends StatelessWidget {
   const InjuriesStep({
     super.key,
@@ -35,9 +35,8 @@ class InjuriesStep extends StatelessWidget {
   }
 }
 
-/// Chips de zonas lesionadas con la opción "Ninguna", que aparece marcada
-/// cuando la lista está vacía y, al pulsarla, desmarca las demás. Se usa
-/// también en "Editar perfil".
+/// "Ninguna" aparece marcada con la lista vacía y, al pulsarla, desmarca
+/// las demás.
 class InjuryPicker extends StatelessWidget {
   const InjuryPicker({
     super.key,
@@ -47,7 +46,6 @@ class InjuryPicker extends StatelessWidget {
 
   final List<String> selected;
 
-  /// Recibe la lista nueva, en el orden de [ProfileOptions.injuries].
   final ValueChanged<List<String>> onChanged;
 
   void _toggle(String zone) {

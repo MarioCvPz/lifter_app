@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 
-/// Opciones del menú ⋯ de cada ejercicio. Es el único sitio de la app
-/// donde se añaden, sustituyen o quitan ejercicios del entreno.
 enum ExerciseMenuAction {
   addAfter('Añadir ejercicio', Icons.add),
   info('Cómo hacerlo / Historial', Icons.info_outline),
@@ -16,8 +14,7 @@ enum ExerciseMenuAction {
   final IconData icon;
 }
 
-/// Pide el comentario de hoy del ejercicio. Devuelve el texto nuevo (vacío
-/// para borrarlo) o null si se cancela.
+/// Vacío para borrarlo, null si se cancela.
 Future<String?> askExerciseComment(
   BuildContext context, {
   required String exerciseName,
@@ -30,7 +27,6 @@ Future<String?> askExerciseComment(
   );
 }
 
-/// Pregunta antes de quitar un ejercicio del entreno. True si se confirma.
 Future<bool> confirmRemoveExercise(
   BuildContext context,
   String exerciseName,
@@ -66,7 +62,7 @@ class _CommentDialog extends StatefulWidget {
 }
 
 class _CommentDialogState extends State<_CommentDialog> {
-  /// Largo máximo del comentario (cabe en una tarjeta del entrenador).
+  /// Cabe en una tarjeta del entrenador.
   static const maxLength = 200;
 
   late final TextEditingController _text = TextEditingController(

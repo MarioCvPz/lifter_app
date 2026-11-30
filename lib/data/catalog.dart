@@ -4,15 +4,9 @@ import 'package:flutter/services.dart';
 
 import '../models/models.dart';
 
-// El catálogo (ejercicios, alimentos y plantillas de rutina) vive en Firestore,
-// en las colecciones `exercises`, `foods` y `routineTemplates`. La app lo lee
-// desde AppStore y los admins lo editan desde su panel.
-//
-// Este archivo solo sirve para la carga inicial: lee los datos de
-// assets/seed/catalog.json para que un admin los suba con un botón cuando la
-// base de datos está vacía.
+// El catálogo vive en Firestore. Este archivo solo sirve para la carga
+// inicial desde assets/seed/catalog.json.
 
-/// Nombres de las colecciones del catálogo en Firestore.
 abstract final class CatalogCollections {
   static const exercises = 'exercises';
   static const foods = 'foods';
@@ -67,8 +61,7 @@ class CatalogSeed {
   }
 }
 
-/// Grupos musculares del catálogo, en el orden en que se muestran en las
-/// listas de ejercicios.
+/// En el orden en que se muestran.
 const muscleGroups = [
   'Pecho',
   'Espalda',
@@ -78,10 +71,8 @@ const muscleGroups = [
   'Core',
 ];
 
-/// Ejercicios agrupados por músculo: los grupos en el orden de
-/// [muscleGroups] (y al final cualquier otro que haya en Firestore), y
-/// dentro de cada uno por orden alfabético. Un `Map` de Dart recuerda el
-/// orden en que se añaden las claves (como un `LinkedHashMap` de Java).
+/// Grupos en el orden de [muscleGroups] (y al final los demás) y, dentro
+/// de cada uno, por orden alfabético.
 Map<String, List<Exercise>> exercisesByMuscle(List<Exercise> exercises) {
   final others = {
     for (final e in exercises)

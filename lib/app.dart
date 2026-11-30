@@ -61,13 +61,12 @@ class _LifterAppState extends State<LifterApp> {
     );
   }
 
-  /// Pantalla inicial según el estado de la sesión y del perfil.
   Widget _homeScreen() {
     if (_store.loading) return const _LoadingScreen();
     final user = _store.user;
     if (user == null) return const LoginScreen();
-    // Con sesión, pero aún con el perfil provisional: si decidiéramos ya,
-    // el cuestionario aparecería un instante a quien ya lo completó.
+    // Con el perfil provisional, el cuestionario aparecería un instante a
+    // quien ya lo completó.
     if (!_store.profileLoaded) return const _LoadingScreen();
     if (!user.onboardingCompleted) return const OnboardingScreen();
     // Los entrenadores eligen el modo con el selector "Usuario | Entrenador".

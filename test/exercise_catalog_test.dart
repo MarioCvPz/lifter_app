@@ -58,7 +58,6 @@ void main() {
       expect(old.isCompound, isFalse);
       expect(old.stressedZones, isEmpty);
 
-      // Al guardarlo y volver a leerlo, los campos nuevos se conservan.
       final again = Exercise.fromMap(readSeed().exercises.first.toMap());
       expect(again.pattern, MovementPattern.horizontalPush);
       expect(again.isCompound, isTrue);
@@ -80,10 +79,8 @@ void main() {
     final seed = readSeed();
     final store = AppStore();
 
-    // Sin plantillas en Firestore faltan todas.
     expect(store.missingSeedTemplates(seed), hasLength(seed.templates.length));
 
-    // Si una ya existe, no se vuelve a crear.
     store.templates.add(seed.templates.first);
     expect(store.missingSeedTemplates(seed).map((t) => t.id), [
       for (final t in seed.templates.skip(1)) t.id,

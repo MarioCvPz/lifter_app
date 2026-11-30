@@ -3,8 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:lifter_app/data/nutrition_calculator.dart';
 import 'package:lifter_app/models/models.dart';
 
-/// Perfil de prueba con la edad indicada (la fecha de nacimiento se calcula
-/// desde hoy, para que la edad no cambie con el paso del tiempo).
+/// La fecha de nacimiento se calcula desde hoy para que la edad no cambie.
 UserProfile person({
   required String sex,
   required int age,

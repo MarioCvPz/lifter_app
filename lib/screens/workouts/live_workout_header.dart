@@ -3,8 +3,7 @@ import 'package:flutter/material.dart';
 import '../../data/workout_draft.dart';
 import '../../widgets/help.dart';
 
-/// Opciones del menú ⋯ de la cabecera. "Terminar entrenamiento" no está
-/// aquí: es el botón grande del final de la lista.
+/// "Terminar entrenamiento" no está aquí: es el botón del final de la lista.
 enum WorkoutMenuAction {
   addExercise('Añadir ejercicio', Icons.add),
   discard('Descartar entrenamiento', Icons.delete_outline);
@@ -14,10 +13,6 @@ enum WorkoutMenuAction {
   final IconData icon;
 }
 
-/// Cabecera del entrenamiento: a la izquierda el cronómetro, en el centro
-/// el título y a la derecha el temporizador de descanso y el menú ⋯.
-/// Implementa [PreferredSizeWidget] para poder usarse como `appBar`
-/// del `Scaffold` (como hace `AppBar`).
 class LiveWorkoutAppBar extends StatelessWidget implements PreferredSizeWidget {
   const LiveWorkoutAppBar({
     super.key,
@@ -26,11 +21,9 @@ class LiveWorkoutAppBar extends StatelessWidget implements PreferredSizeWidget {
     required this.onMenu,
   });
 
-  /// Tiempo total del entrenamiento.
   final Duration elapsed;
 
-  /// Abre el temporizador de descanso. Si es null, el botón sale
-  /// desactivado.
+  /// Si es null, el botón sale desactivado.
   final VoidCallback? onRestTimer;
 
   final ValueChanged<WorkoutMenuAction> onMenu;
@@ -41,8 +34,7 @@ class LiveWorkoutAppBar extends StatelessWidget implements PreferredSizeWidget {
   @override
   Widget build(BuildContext context) {
     return AppBar(
-      // Sin flecha de volver: para salir se usa el menú (o el botón atrás
-      // del móvil, que pregunta antes de descartar).
+      // Para salir se usa el menú o el botón atrás, que pregunta antes.
       automaticallyImplyLeading: false,
       leadingWidth: 96,
       leading: Center(child: _Clock(elapsed)),
@@ -75,8 +67,7 @@ class LiveWorkoutAppBar extends StatelessWidget implements PreferredSizeWidget {
   }
 }
 
-/// El cronómetro ("12:34"). Usa cifras de ancho fijo para que el texto no
-/// "baile" al cambiar cada segundo.
+/// Cifras de ancho fijo para que el texto no "baile" cada segundo.
 class _Clock extends StatelessWidget {
   const _Clock(this.elapsed);
 
@@ -96,8 +87,6 @@ class _Clock extends StatelessWidget {
   }
 }
 
-/// Bloque bajo la cabecera: el nombre del entreno ("Empuje") y el resumen
-/// en vivo ("3 de 12 series · 1250 kg levantados").
 class WorkoutSummaryHeader extends StatelessWidget {
   const WorkoutSummaryHeader({
     super.key,

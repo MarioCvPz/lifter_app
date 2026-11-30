@@ -3,8 +3,8 @@ import 'package:flutter/material.dart';
 import '../../../models/models.dart';
 import '../onboarding_widgets.dart';
 
-/// Pregunta 7: dónde entrena y con qué material. Al elegir el lugar se
-/// marca su material típico, y debajo el usuario lo puede ajustar.
+/// Pregunta 7: lugar y material. Al elegir el lugar se marca su material
+/// típico.
 class EquipmentStep extends StatelessWidget {
   const EquipmentStep({
     super.key,
@@ -15,7 +15,6 @@ class EquipmentStep extends StatelessWidget {
   final UserProfile profile;
   final VoidCallback onChanged;
 
-  /// Mensaje de error, o null si hay al menos un material.
   static String? validate(UserProfile profile) {
     if (profile.equipment.isEmpty) return 'Marca al menos un material.';
     return null;
@@ -39,8 +38,7 @@ class EquipmentStep extends StatelessWidget {
           label: (place) => place.label,
           onSelected: (place) {
             profile.trainingPlace = place;
-            // Copia de la lista: la del enum es constante y no se puede
-            // modificar.
+            // Copia: la lista del enum es constante.
             profile.equipment = [...place.defaultEquipment];
             onChanged();
           },
@@ -60,8 +58,6 @@ class EquipmentStep extends StatelessWidget {
   }
 }
 
-/// Chips para marcar el material disponible. Se usa también en "Editar
-/// perfil".
 class EquipmentPicker extends StatelessWidget {
   const EquipmentPicker({
     super.key,
@@ -71,7 +67,6 @@ class EquipmentPicker extends StatelessWidget {
 
   final List<String> selected;
 
-  /// Recibe la lista nueva, en el orden de [ProfileOptions.equipment].
   final ValueChanged<List<String>> onChanged;
 
   void _toggle(String item) {

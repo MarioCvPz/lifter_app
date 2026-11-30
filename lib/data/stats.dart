@@ -7,8 +7,7 @@ import 'routine_generator.dart';
 import 'week_summary.dart';
 import 'workout_draft.dart';
 
-/// Datos calculados a partir de lo que hay en el store: rachas, volumen,
-/// macros, agua… No leen ni escriben en Firestore.
+/// Datos calculados a partir del store. No leen ni escriben en Firestore.
 extension AppStoreStats on AppStore {
   DailyMacros macrosFor(DateTime day) {
     final ofDay = nutritionFor(day);
@@ -50,17 +49,12 @@ extension AppStoreStats on AppStore {
   Iterable<Workout> get _thisWeek =>
       workouts.where((w) => !w.date.isBefore(_monday));
 
-  /// Entrenamientos desde el lunes de esta semana.
   int workoutsThisWeek() => _thisWeek.length;
-
-  /// Volumen (reps × kg) acumulado esta semana.
-  double volumeThisWeek() => _thisWeek.fold(0, (s, w) => s + w.volumeKg);
 
   bool trainedOn(DateTime day) =>
       workouts.any((w) => DateUtils.isSameDay(w.date, day));
 
-  /// Días seguidos entrenando, contando hasta hoy (o hasta ayer si hoy
-  /// todavía no has entrenado).
+  /// Hasta hoy, o hasta ayer si hoy todavía no ha entrenado.
   int streakDays() {
     final now = DateTime.now();
     var day = DateTime(now.year, now.month, now.day);
@@ -73,7 +67,6 @@ extension AppStoreStats on AppStore {
     return streak;
   }
 
-  /// Mayor número de días seguidos entrenando de todo el historial.
   int bestStreak() {
     final days = {
       for (final w in workouts) DateTime(w.date.year, w.date.month, w.date.day),
@@ -82,7 +75,7 @@ extension AppStoreStats on AppStore {
     var current = 0;
     DateTime? prev;
     for (final d in days) {
-      // Se compara por fecha de calendario para no fallar con el cambio de hora.
+      // Por fecha de calendario, para no fallar con el cambio de hora.
       final next = prev == null
           ? null
           : DateTime(prev.year, prev.month, prev.day + 1);
@@ -102,7 +95,6 @@ extension AppStoreStats on AppStore {
     (s, w) => s + w.exercises.fold(0, (t, e) => t + e.sets.length),
   );
 
-  /// Ejercicio que más veces aparece en tus entrenos.
   String? favoriteExercise() {
     final counts = <String, int>{};
     for (final w in workouts) {
@@ -114,14 +106,12 @@ extension AppStoreStats on AppStore {
     return counts.entries.reduce((a, b) => a.value >= b.value ? a : b).key;
   }
 
-  /// Días distintos con alguna comida registrada.
   int nutritionDaysLogged() => {
     for (final n in nutritionLogs)
       DateTime(n.date.year, n.date.month, n.date.day),
   }.length;
 
-  /// Entrenos de cada una de las últimas [weeks] semanas (la última es la
-  /// actual).
+  /// La última es la actual.
   List<int> workoutsPerWeek({int weeks = 8}) {
     final counts = List.filled(weeks, 0);
     for (final w in workouts) {
@@ -134,7 +124,6 @@ extension AppStoreStats on AppStore {
     return counts;
   }
 
-  /// La rutina del último entreno que salió de una rutina.
   Routine? activeRoutine() {
     final all = [...routines, for (final a in assignedToMe) a.routine];
     for (final w in workouts) {
@@ -149,9 +138,8 @@ extension AppStoreStats on AppStore {
   int sessionsThisWeek(String routineId) =>
       _thisWeek.where((w) => w.routineId == routineId).length;
 
-  /// Series de la última vez que hizo ese ejercicio (del entreno más
-  /// reciente que lo tenga), o una lista vacía si nunca lo ha hecho. Son
-  /// las pistas de los campos vacíos del entrenamiento en directo.
+  /// Del entreno más reciente que lo tenga. Son las pistas de los campos
+  /// vacíos del entrenamiento en directo.
   List<WorkoutSet> lastSetsOf(String exerciseId) {
     Workout? latest;
     List<WorkoutSet> sets = const [];
@@ -228,27 +216,20 @@ extension AppStoreStats on AppStore {
     );
   }
 
-  /// True si [routineId] es una rutina creada por el usuario (no una
-  /// plantilla ni una rutina de su entrenador): solo esas se pueden
-  /// actualizar al terminar el entreno.
+  /// Solo las rutinas propias se pueden actualizar al terminar el entreno.
   bool isOwnRoutine(String routineId) =>
       routines.any((r) => r.id == routineId && !r.isTemplate);
 
-  /// "Sugeridos para este día" con el perfil y el catálogo de la sesión
-  /// (ver [RoutineGenerator.suggestionsFor]).
   List<Exercise> planSuggestions(PlanDay day) {
     final profile = user;
     if (profile == null) return const [];
     return RoutineGenerator.suggestionsFor(day, profile, exercises);
   }
 
-  /// Entreno de hoy o, si hoy no toca, el del próximo día de entreno
-  /// (para la tarjeta de la pestaña Entrenos). Null si no hay ninguno en
-  /// la semana (sin plan).
+  /// Hoy o, si no toca, el próximo día de entreno. Null sin plan.
   DayWorkout? nextWorkout(DateTime now) {
     for (var offset = 0; offset < 7; offset++) {
-      // Días de la semana a partir de hoy: con % 7, después del domingo
-      // (7) vuelve el lunes (1).
+      // Con % 7, después del domingo (7) vuelve el lunes (1).
       final weekday = (now.weekday - 1 + offset) % 7 + 1;
       final workout = workoutFor(weekday);
       if (workout != null) return workout;
@@ -307,21 +288,16 @@ extension AppStoreStats on AppStore {
     );
   }
 
-  /// Beber más de este número de veces el objetivo de agua es demasiado.
+  /// Beber más de este número de veces el objetivo es demasiado.
   static const waterExcessFactor = 2;
 
-  /// Texto de la píldora de Inicio para el día [now]:
-  /// - "Hoy: entreno hecho" si ya ha entrenado (aunque fuera de descanso);
-  /// - "Hoy: descanso" si en su plan no le toca entrenar;
-  /// - "Mar: hora de entrenar" en el resto de casos (también si aún no
-  ///   tiene plan).
+  /// "Hoy: entreno hecho", "Hoy: descanso" o "Mar: hora de entrenar".
   String todayStatus(DateTime now) {
     if (trainedOn(now)) return 'Hoy: entreno hecho';
     final currentPlan = plan;
     if (currentPlan != null && currentPlan.dayFor(now.weekday) == null) {
       return 'Hoy: descanso';
     }
-    // "Mar", "Mié"…: las tres primeras letras del nombre del día.
     final shortDay = ProfileOptions.weekdayNames[now.weekday - 1].substring(
       0,
       3,
@@ -329,9 +305,7 @@ extension AppStoreStats on AppStore {
     return '$shortDay: hora de entrenar';
   }
 
-  /// Mensaje al sumar agua, o null si no hay nada especial que decir.
-  /// Solo sale al cruzar un límite (pasar de [beforeMl] a [afterMl]), no
-  /// en cada vaso.
+  /// Solo sale al cruzar un límite, no en cada vaso.
   String? waterMessage(int beforeMl, int afterMl) {
     final goal = waterGoalMl;
     final tooMuch = goal * waterExcessFactor;
@@ -344,7 +318,6 @@ extension AppStoreStats on AppStore {
     return null;
   }
 
-  /// Objetivo de agua del perfil de la sesión (ver [waterGoalMlFor]).
   int get waterGoalMl => waterGoalMlFor(user);
 
   // --- Progreso: semana, peso y pasos ---
@@ -410,9 +383,7 @@ extension AppStoreStats on AppStore {
   }
 }
 
-/// Lo que muestra Inicio en "Entreno de hoy": el día, el nombre del entreno
-/// ("Empuje"), la rutina con los ejercicios (para contarlos y para empezar
-/// el entreno) y si es la que ha asignado el entrenador.
+/// "Entreno de hoy" en Inicio.
 class DayWorkout {
   const DayWorkout({
     required this.weekday,
@@ -422,31 +393,26 @@ class DayWorkout {
     this.fromTrainer = false,
   });
 
-  /// 1 = lunes … 7 = domingo.
   final int weekday;
   final String name;
   final Routine routine;
 
-  /// Día del plan del que sale, con sus series, repeticiones y descanso.
   /// Null si es la rutina del entrenador.
   final PlanDay? planDay;
   final bool fromTrainer;
 
-  /// "Hoy · Martes" si es [todayWeekday]; si no, solo "Jueves".
+  /// "Hoy · Martes" o "Jueves".
   String dayLabel(int todayWeekday) {
     final dayName = ProfileOptions.weekdayNames[weekday.clamp(1, 7) - 1];
     return weekday == todayWeekday ? 'Hoy · $dayName' : dayName;
   }
 
-  /// "6 ejercicios" (o "1 ejercicio").
   String get exerciseCountLabel {
     final count = routine.exercises.length;
     return '$count ${count == 1 ? 'ejercicio' : 'ejercicios'}';
   }
 
-  /// Los ejercicios con su objetivo (series, repeticiones y descanso), como
-  /// empezarán en el entrenamiento: los del plan o, si es la rutina del
-  /// entrenador, con los valores por defecto. Los usa la vista previa.
+  /// Como empezarán en el entrenamiento.
   List<DraftExercise> get plannedExercises {
     final day = planDay;
     if (day != null) {
@@ -456,12 +422,9 @@ class DayWorkout {
   }
 }
 
-/// Litros para mostrar a partir de mililitros: hasta dos decimales, sin
-/// ceros sobrantes al final y con coma decimal.
-/// 250 → "0,25"; 500 → "0,5"; 1000 → "1"; 1250 → "1,25".
+/// 250 → "0,25"; 500 → "0,5"; 1000 → "1".
 String formatLiters(int ml) {
   final fixed = (ml / 1000).toStringAsFixed(2); // 500 → "0.50"
-  // Quita los ceros finales y, si se queda sin decimales, también el punto.
   final trimmed = fixed.replaceFirst(RegExp(r'\.?0+$'), '');
   return trimmed.replaceAll('.', ',');
 }

@@ -12,13 +12,11 @@ import 'package:lifter_app/screens/workouts/live_workout_screen.dart';
 
 import 'helpers.dart';
 
-// Tests del entrenamiento en directo (prompt 5). La lógica está en
-// WorkoutDraft, que es Dart puro: se prueba sin Firebase ni pantallas.
+// La lógica está en WorkoutDraft, en Dart puro: se prueba sin Firebase ni
+// pantallas.
 
-/// Hora fija de inicio, para que las duraciones sean exactas.
 final start = DateTime(2026, 11, 11, 18);
 
-/// Rutina de dos ejercicios (3 series vacías cada uno).
 const pushRoutine = Routine(
   id: 'r1',
   name: 'Empuje',
@@ -27,7 +25,7 @@ const pushRoutine = Routine(
   exercises: [bench, squat],
 );
 
-/// Perfil para el plan: lunes y jueves, 45 minutos, gimnasio.
+/// Lunes y jueves, 45 minutos, gimnasio.
 UserProfile planUser({
   List<String> equipment = ProfileOptions.equipment,
   List<String> injuries = const [],
@@ -43,7 +41,6 @@ UserProfile planUser({
   trainingPlace: TrainingPlace.gym,
 );
 
-/// Escribe reps y kg en la serie y la marca con ✓.
 void markSet(DraftExercise item, int index, {required int reps, double? kg}) {
   item.sets[index]
     ..reps = reps
@@ -117,7 +114,6 @@ void main() {
     draft.exercises[0].comment = '  Molestia en el hombro  ';
 
     final saved = draft.toWorkout(id: 'w1', date: start, durationMin: 40);
-    // Ida y vuelta como si pasara por Firestore.
     final read = Workout.fromMap('w1', saved.toMap());
     expect(read.exercises.single.comment, 'Molestia en el hombro');
 
@@ -229,7 +225,6 @@ void main() {
         (e) => e.exercise.id == added.id,
       );
       expect(addedPlan.isCustom, isTrue);
-      // El resto del plan no cambia.
       expect(store.plan!.dayFor(4)!.exercises.length, greaterThan(0));
     });
 
@@ -292,7 +287,7 @@ void main() {
     await tester.pumpWidget(const SizedBox());
   });
 
-  // ---------------------------- Otros cálculos (sin caso de prueba) --
+  // --- Otros cálculos ---
 
   test('Al marcar una serie vacía se usan los valores de la última vez', () {
     final item = DraftExercise.basic(bench);
@@ -329,7 +324,6 @@ void main() {
     expect(rest.finishIfDue(start.add(const Duration(seconds: 89))), isFalse);
     expect(rest.finishIfDue(start.add(const Duration(seconds: 90))), isTrue);
     expect(rest.isRunning, isFalse);
-    // Solo avisa una vez.
     expect(rest.finishIfDue(start.add(const Duration(seconds: 91))), isFalse);
   });
 

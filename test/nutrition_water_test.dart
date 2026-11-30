@@ -19,7 +19,6 @@ void main() {
       ..nutritionLogs.addAll([
         NutritionEntry(id: '1', food: chicken, grams: 200, date: today),
         NutritionEntry(id: '2', food: rice, grams: 150, date: today),
-        // De ayer: no cuenta para hoy.
         NutritionEntry(
           id: '3',
           food: rice,

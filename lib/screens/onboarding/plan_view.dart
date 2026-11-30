@@ -5,8 +5,8 @@ import '../../data/stats.dart';
 import '../../models/models.dart';
 import 'onboarding_widgets.dart';
 
-/// Pantalla final del cuestionario, "Tu plan": resume lo que la app ha
-/// calculado con las respuestas ([profile]) antes de guardarlas.
+/// "Tu plan": lo que la app ha calculado con las respuestas, antes de
+/// guardarlas.
 class PlanView extends StatelessWidget {
   const PlanView({
     super.key,
@@ -20,13 +20,11 @@ class PlanView extends StatelessWidget {
 
   final UserProfile profile;
 
-  /// Plan generado con las respuestas; es el que se guarda al empezar.
+  /// Es el que se guarda al empezar.
   final TrainingPlan plan;
 
-  /// True mientras se guarda: el botón muestra un indicador.
   final bool saving;
 
-  /// Mensaje si no se pudo guardar.
   final String? error;
   final VoidCallback onStart;
   final VoidCallback onChangeAnswers;
@@ -90,8 +88,8 @@ class PlanView extends StatelessWidget {
     );
   }
 
-  /// "1. Press de banca", "2. …". Si el catálogo de Firestore aún no tiene
-  /// los ejercicios nuevos, el día sale vacío y se avisa.
+  /// Si el catálogo aún no tiene los ejercicios nuevos, el día sale vacío y
+  /// se avisa.
   static List<String> _exerciseLines(PlanDay day) {
     if (day.exercises.isEmpty) {
       return const ['Aún no hay ejercicios en el catálogo para este día.'];
@@ -102,13 +100,11 @@ class PlanView extends StatelessWidget {
     ];
   }
 
-  /// "L · X · V" a partir de los números de día (1 = lunes).
   static String _dayNames(List<int> days) => [
     for (final day in days) ProfileOptions.weekdayLabels[day - 1],
   ].join(' · ');
 }
 
-/// Tarjeta con un icono, un título y una o varias líneas de texto.
 class _PlanCard extends StatelessWidget {
   const _PlanCard({
     required this.icon,
@@ -156,8 +152,6 @@ class _PlanCard extends StatelessWidget {
   }
 }
 
-/// Mensaje de error (si lo hay) y los botones "Empezar" y "Cambiar
-/// respuestas".
 class _PlanButtons extends StatelessWidget {
   const _PlanButtons({
     required this.saving,
@@ -191,7 +185,6 @@ class _PlanButtons extends StatelessWidget {
               ),
             ),
           FilledButton(
-            // null desactiva el botón mientras se guarda.
             onPressed: saving ? null : onStart,
             child: saving
                 ? const SizedBox.square(

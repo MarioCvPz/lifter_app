@@ -3,18 +3,14 @@ import 'package:flutter/material.dart';
 import '../../data/app_store.dart';
 import '../../models/models.dart';
 
-/// Guarda [draft] con `AppStore.saveTrainingProfile` (lo usan "Editar
-/// perfil" y "Ajustes de entrenamiento"):
-/// - si falla, muestra el error y la pantalla sigue abierta;
-/// - si va bien y el plan ha cambiado algo, enseña los avisos en un
-///   diálogo; después muestra [successMessage] y cierra la pantalla.
-/// Devuelve true si se guardó.
+/// Si falla, muestra el error y la pantalla sigue abierta. Si va bien,
+/// enseña los avisos del plan y cierra. Devuelve true si se guardó.
 Future<bool> saveTrainingProfileAndClose(
   BuildContext context,
   UserProfile draft, {
   required String successMessage,
 }) async {
-  // Se cogen antes de los await: después, el context puede no ser válido.
+  // Antes de los await: después, el context puede no ser válido.
   final store = SessionScope.of(context);
   final messenger = ScaffoldMessenger.of(context);
   final navigator = Navigator.of(context);
@@ -36,9 +32,6 @@ Future<bool> saveTrainingProfileAndClose(
   return true;
 }
 
-/// Diálogo con los cambios que se han hecho en el plan al guardar (por
-/// ejemplo, "Hemos cambiado Sentadilla búlgara por Zancadas porque ya no
-/// tienes mancuernas.").
 class PlanWarningsDialog extends StatelessWidget {
   const PlanWarningsDialog({super.key, required this.warnings});
 

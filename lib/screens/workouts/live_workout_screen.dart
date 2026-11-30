@@ -15,11 +15,8 @@ import 'finish_workout_sheet.dart';
 import 'live_workout_header.dart';
 import 'rest_timer.dart';
 
-/// Abre el entrenamiento en directo del día [workout]: con el día del plan
-/// (sus series, repeticiones y descanso) o, si es la rutina del
-/// entrenador, con ella. Con [replace], la pantalla nueva sustituye a la
-/// actual (desde la vista previa), así al terminar se vuelve atrás del
-/// todo y no a la vista previa.
+/// Con [replace], sustituye a la pantalla actual (la vista previa), así al
+/// terminar no se vuelve a ella.
 void startDayWorkout(
   BuildContext context,
   DayWorkout workout, {
@@ -39,9 +36,8 @@ void startDayWorkout(
   }
 }
 
-/// Pantalla del entrenamiento en directo: cronómetro, ejercicios con sus
-/// series y resumen en vivo. Se abre desde un día del plan ([planDay]),
-/// desde una rutina ([routine]) o vacía (sin ninguno de los dos).
+/// Se abre desde un día del plan ([planDay]), desde una rutina ([routine])
+/// o vacía.
 class LiveWorkoutScreen extends StatefulWidget {
   const LiveWorkoutScreen({super.key, this.planDay, this.routine});
 
@@ -55,11 +51,11 @@ class LiveWorkoutScreen extends StatefulWidget {
 class _LiveWorkoutScreenState extends State<LiveWorkoutScreen> {
   late final WorkoutDraft _draft;
 
-  /// Repinta la pantalla cada segundo para que avance el cronómetro.
+  /// Repinta cada segundo para que avance el cronómetro.
   Timer? _ticker;
 
-  /// Hora del último repintado. El tiempo se calcula siempre como
-  /// [_now] − inicio, no sumando segundos, así que no se desajusta.
+  /// El tiempo es siempre [_now] − inicio, no una suma de segundos, así no
+  /// se desajusta.
   DateTime _now = DateTime.now();
 
   @override
@@ -77,14 +73,11 @@ class _LiveWorkoutScreenState extends State<LiveWorkoutScreen> {
     _ticker = Timer.periodic(const Duration(seconds: 1), (_) => _tick());
   }
 
-  /// Cuenta atrás del descanso (usa el mismo Timer que el cronómetro).
   final RestCountdown _rest = RestCountdown();
 
-  /// "Descanso automático": activado por defecto.
   bool _autoRest = true;
 
-  /// Cada segundo: avanza el reloj y, si el descanso acaba de terminar,
-  /// vibra (vibración corta del propio Flutter, sin paquetes) y quita la
+  /// Avanza el reloj y, si el descanso acaba de terminar, vibra y quita la
   /// barra.
   void _tick() {
     setState(() => _now = DateTime.now());
@@ -107,7 +100,6 @@ class _LiveWorkoutScreenState extends State<LiveWorkoutScreen> {
     if (seconds != null && mounted) _startRest(seconds);
   }
 
-  /// La barra de descanso, o null si no hay ninguno en marcha.
   Widget? _restBar() {
     if (!_rest.isRunning) return null;
     return RestTimerBar(
@@ -121,8 +113,7 @@ class _LiveWorkoutScreenState extends State<LiveWorkoutScreen> {
 
   @override
   void dispose() {
-    // Sin esto, el Timer seguiría llamando a setState con la pantalla ya
-    // cerrada (y daría error).
+    // Si no, el Timer seguiría llamando a setState con la pantalla cerrada.
     _ticker?.cancel();
     super.dispose();
   }
@@ -136,15 +127,12 @@ class _LiveWorkoutScreenState extends State<LiveWorkoutScreen> {
     }
   }
 
-  /// Pregunta y, si confirma, sale sin guardar. `Navigator.pop` sale
-  /// aunque el [PopScope] bloquee el botón atrás (ese solo para el gesto
-  /// del sistema).
+  /// `Navigator.pop` sale aunque el [PopScope] bloquee el botón atrás.
   Future<void> _discard() async {
     final discard = await confirmDiscardWorkout(context);
     if (discard && mounted) Navigator.of(context).pop();
   }
 
-  /// Comprueba las series, enseña el resumen y guarda el entreno.
   Future<void> _finish() async {
     final error = _draft.finishError();
     if (error != null) {
@@ -156,8 +144,7 @@ class _LiveWorkoutScreenState extends State<LiveWorkoutScreen> {
       draft: _draft,
       durationMin: _draft.durationMin(DateTime.now()),
     );
-    // null: ha pulsado "Seguir entrenando". mounted: la pantalla sigue
-    // abierta (después de un await siempre hay que comprobarlo).
+    // null: ha pulsado "Seguir entrenando".
     if (minutes == null || !mounted) return;
     final now = DateTime.now();
     final workout = _draft.toWorkout(
@@ -175,17 +162,15 @@ class _LiveWorkoutScreenState extends State<LiveWorkoutScreen> {
     Navigator.of(context).pop();
   }
 
-  /// Si ha añadido, quitado o sustituido ejercicios, pregunta si guarda
-  /// los cambios en el día del plan o en su rutina (solo si es suya, no
-  /// una plantilla ni la de su entrenador). Con "Solo hoy" no cambia nada.
+  /// Si ha cambiado ejercicios, pregunta si los guarda en el día del plan o
+  /// en su rutina (solo si es suya).
   Future<void> _offerSaveChanges(AppStore store) async {
     if (!_draft.hasChanges) return;
     final planDay = widget.planDay;
     final routine = widget.routine;
     final profile = store.user;
     if (planDay != null && profile != null) {
-      // El día como está ahora en el plan (por si ha cambiado mientras
-      // entrenaba).
+      // Por si el plan ha cambiado mientras entrenaba.
       final current = store.plan?.dayFor(planDay.weekday);
       if (current == null) return;
       if (await askSaveChanges(context, target: 'tu plan')) {
@@ -198,9 +183,8 @@ class _LiveWorkoutScreenState extends State<LiveWorkoutScreen> {
     }
   }
 
-  // ------------------------------------------ Añadir y menú ⋯ --
+  // --- Añadir y menú ⋯ ---
 
-  /// "Sugeridos para este día" si el entreno sale del plan.
   List<Exercise> _planSuggestions(AppStore store) {
     final planDay = widget.planDay;
     if (planDay == null) return const [];
@@ -209,8 +193,6 @@ class _LiveWorkoutScreenState extends State<LiveWorkoutScreen> {
     );
   }
 
-  /// Abre la lista y añade el ejercicio elegido en [index] (al final si
-  /// es null).
   Future<void> _addExercise({int? index}) async {
     final store = SessionScope.of(context);
     final chosen = await showExercisePicker(
@@ -224,7 +206,7 @@ class _LiveWorkoutScreenState extends State<LiveWorkoutScreen> {
     setState(() => _draft.insert(chosen, index: index));
   }
 
-  /// Abre la lista con los del mismo patrón arriba y sustituye.
+  /// Con los del mismo patrón arriba.
   Future<void> _replaceExercise(int index) async {
     final store = SessionScope.of(context);
     final old = _draft.exercises[index].exercise;
@@ -277,8 +259,7 @@ class _LiveWorkoutScreenState extends State<LiveWorkoutScreen> {
     }
   }
 
-  /// Series de la última vez de cada ejercicio, guardadas por id para no
-  /// recalcularlas cada segundo al repintar el cronómetro.
+  /// Por id, para no recalcularlas cada segundo al repintar.
   final Map<String, List<WorkoutSet>> _lastSets = {};
 
   List<WorkoutSet> _lastSetsOf(Exercise exercise) => _lastSets.putIfAbsent(
@@ -286,7 +267,6 @@ class _LiveWorkoutScreenState extends State<LiveWorkoutScreen> {
     () => SessionScope.of(context).lastSetsOf(exercise.id),
   );
 
-  /// Muestra [error] abajo, si hay alguno.
   void _showError(String? error) {
     if (error == null) return;
     ScaffoldMessenger.of(context)
@@ -299,7 +279,7 @@ class _LiveWorkoutScreenState extends State<LiveWorkoutScreen> {
     String? error;
     setState(() => error = item.toggleSet(index, hint));
     _showError(error);
-    // Descanso automático: solo al marcarla (no al desmarcarla).
+    // Solo al marcarla, no al desmarcarla.
     if (_autoRest && item.sets[index].done) _startRest(item.restSeconds);
   }
 
@@ -342,7 +322,7 @@ class _LiveWorkoutScreenState extends State<LiveWorkoutScreen> {
   @override
   Widget build(BuildContext context) {
     return PopScope(
-      // El botón atrás no sale directamente: pregunta si se descarta.
+      // El botón atrás pregunta antes si se descarta.
       canPop: false,
       onPopInvokedWithResult: (didPop, _) {
         if (!didPop) _discard();

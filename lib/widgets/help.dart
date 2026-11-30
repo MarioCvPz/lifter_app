@@ -2,8 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_theme.dart';
 
-/// Ayuda de cada pantalla. Si cambia cómo funciona una pantalla, actualiza
-/// aquí su texto.
+/// Si cambia cómo funciona una pantalla, actualiza aquí su texto.
 enum HelpTopic {
   login('Cómo entrar', [
     (
@@ -365,13 +364,14 @@ enum HelpTopic {
       Icons.manage_accounts,
       'Cambiar rol',
       'Elige el nuevo rol en el desplegable de cada usuario y confirma. Así '
-          'se nombran entrenadores u otros admins.',
+          'se nombran entrenadores. El rol de admin no se puede dar ni quitar '
+          'desde la app.',
     ),
     (
       Icons.lock_outline,
       'Tu propio rol',
-      'No puedes cambiarte el rol a ti mismo. El primer admin se pone desde '
-          'la consola de Firebase.',
+      'No puedes cambiarte el rol a ti mismo. Un admin nuevo solo se puede '
+          'poner desde la consola de Firebase.',
     ),
     (
       Icons.restaurant_menu,
@@ -388,7 +388,6 @@ enum HelpTopic {
   final List<(IconData, String, String)> items;
 }
 
-/// Botón ⓘ que abre la ayuda de la pantalla.
 class HelpButton extends StatelessWidget {
   const HelpButton(this.topic, {super.key});
 

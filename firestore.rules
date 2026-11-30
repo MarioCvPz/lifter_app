@@ -66,10 +66,12 @@ service cloud.firestore {
       allow update: if signedIn() && (
         // El propio usuario edita su perfil, pero nunca el rol.
         (request.auth.uid == uid && !changedKeys().hasAny(['role']))
-        // Un admin solo puede cambiar el rol de otro usuario.
+        // Un admin cambia el rol de otro usuario que no sea admin, y nunca
+        // a admin.
         || (isAdmin() && request.auth.uid != uid
             && changedKeys().hasOnly(['role'])
-            && request.resource.data.role in ['user', 'trainer', 'admin'])
+            && resource.data.get('role', 'user') != 'admin'
+            && request.resource.data.role in ['user', 'trainer'])
       );
 
       allow delete: if false;

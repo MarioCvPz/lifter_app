@@ -26,7 +26,6 @@ void main() {
       findsOneWidget,
     );
     expect(store.workouts, isEmpty);
-    // Sigue en la pantalla del entrenamiento.
     expect(find.text('Entrenamiento'), findsWidgets);
     // Se quita la pantalla para que se cancele el Timer del cronómetro.
     await tester.pumpWidget(const SizedBox());

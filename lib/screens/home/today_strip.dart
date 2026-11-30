@@ -6,21 +6,18 @@ import '../../theme/app_theme.dart';
 import '../../widgets/brand.dart';
 import '../../widgets/coach_badge.dart';
 
-/// Franja de hoy: calorías y agua en dos columnas iguales (título con
-/// icono, cifra y barra), para que las dos barras queden alineadas.
+/// Calorías y agua en dos columnas iguales, para que las barras queden
+/// alineadas.
 class TodayStrip extends StatelessWidget {
   const TodayStrip({super.key, required this.store, this.onOpenNutrition});
 
   final AppStore store;
 
-  /// Se llama al tocar las calorías (abre la pestaña Nutrición).
   final VoidCallback? onOpenNutrition;
 
   static const _glassMl = 250;
 
-  /// Suma un vaso. El cambio se ve en la cifra y en la barra (para
-  /// deshacerlo está el botón −). Solo sale un aviso abajo si este vaso
-  /// cruza un límite ("¡Objetivo de agua cumplido!").
+  /// Solo sale un aviso si este vaso cruza un límite.
   void _addGlass(BuildContext context) {
     final before = store.waterMl;
     store.addWater(_glassMl);
@@ -89,7 +86,6 @@ class TodayStrip extends StatelessWidget {
                   waterGoal.toDouble(),
                 ),
                 trailing: _WaterButtons(
-                  // En 0 se desactiva: nunca puede salir un número negativo.
                   onRemove: store.waterMl == 0
                       ? null
                       : () => store.addWater(-_glassMl),
@@ -103,13 +99,10 @@ class TodayStrip extends StatelessWidget {
     );
   }
 
-  /// Parte de la barra que se llena (entre 0 y 1).
   static double _ratio(double value, double goal) =>
       goal <= 0 ? 0 : (value / goal).clamp(0.0, 1.0);
 }
 
-/// Una columna de la franja. Las dos usan este mismo widget, así que tienen
-/// la misma estructura y altura.
 class _TodayStat extends StatelessWidget {
   const _TodayStat({
     required this.icon,
@@ -122,8 +115,8 @@ class _TodayStat extends StatelessWidget {
     this.onTap,
   });
 
-  /// Alto fijo del título: con o sin botones, las cifras y las barras
-  /// empiezan a la misma altura en las dos columnas.
+  /// Alto fijo: con o sin botones, las cifras y las barras empiezan a la misma
+  /// altura en las dos columnas.
   static const _headerHeight = 36.0;
 
   final IconData icon;
@@ -159,8 +152,6 @@ class _TodayStat extends StatelessWidget {
                     style: text.labelLarge,
                   ),
                 ),
-                // `?extra`: se añade a la lista solo si no es null (es lo
-                // mismo que `if (extra != null) extra`).
                 ?extra,
               ],
             ),
@@ -192,14 +183,13 @@ class _TodayStat extends StatelessWidget {
   }
 }
 
-/// Botones − y + del agua (un vaso de 250 ml).
+/// Un vaso de 250 ml.
 class _WaterButtons extends StatelessWidget {
   const _WaterButtons({required this.onRemove, required this.onAdd});
 
   final VoidCallback? onRemove;
   final VoidCallback onAdd;
 
-  // Más pequeños de lo normal para que quepan junto al título.
   static const _density = VisualDensity(horizontal: -4, vertical: -4);
 
   @override

@@ -28,7 +28,6 @@ class EditProfileScreen extends StatefulWidget {
 class _EditProfileScreenState extends State<EditProfileScreen> {
   final _username = TextEditingController();
 
-  /// Copia del perfil que se va editando; se guarda al pulsar "Guardar".
   late UserProfile _draft;
   bool _loaded = false;
 
@@ -39,7 +38,6 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
   void didChangeDependencies() {
     super.didChangeDependencies();
     if (_loaded) return;
-    // Solo se llega aquí desde el Perfil, con sesión iniciada.
     _draft = SessionScope.of(context).user!.copy();
     _username.text = _draft.username;
     _loaded = true;
@@ -51,8 +49,6 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     super.dispose();
   }
 
-  /// Primer error de cualquier sección, o null si todo es válido. Son las
-  /// mismas validaciones que en el cuestionario.
   String? _validate() =>
       PersonalStep.validate(_draft) ??
       PhysicalStep.validate(_draft) ??
@@ -60,9 +56,8 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
       EquipmentStep.validate(_draft) ??
       StepsGoalStep.validate(_draft);
 
-  /// Guarda con el mismo método que "Ajustes de entrenamiento": si cambian
-  /// días, minutos, material, lesiones, objetivo o experiencia, también se
-  /// actualiza el plan y se avisan los cambios.
+  /// Si cambia algo que afecta al plan, también se actualiza y se avisan
+  /// los cambios.
   Future<void> _save() async {
     final error = _validate();
     if (error != null) {

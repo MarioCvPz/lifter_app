@@ -25,7 +25,6 @@ enum TrainingSetting {
   final String label;
   final IconData icon;
 
-  /// Resumen de lo que tiene elegido, para la lista del Perfil.
   String summary(UserProfile profile) => switch (this) {
     TrainingSetting.days =>
       '${profile.trainingDays.length} días · '
@@ -37,7 +36,6 @@ enum TrainingSetting {
       '${formatThousands(profile.stepsGoal)} pasos al día',
   };
 
-  /// Las mismas validaciones que en el cuestionario.
   String? validate(UserProfile profile) => switch (this) {
     TrainingSetting.days => AvailabilityStep.validate(profile),
     TrainingSetting.equipment => EquipmentStep.validate(profile),
@@ -46,7 +44,6 @@ enum TrainingSetting {
   };
 }
 
-/// Sección "Ajustes de entrenamiento" del Perfil.
 class TrainingSettingsSection extends StatelessWidget {
   const TrainingSettingsSection({super.key, required this.profile});
 
@@ -92,8 +89,6 @@ class TrainingSettingsSection extends StatelessWidget {
   }
 }
 
-/// Pantalla de un ajuste: el paso del cuestionario correspondiente y el
-/// botón "Guardar". Al guardar se actualiza el plan y se avisan los cambios.
 class TrainingSettingScreen extends StatefulWidget {
   const TrainingSettingScreen({super.key, required this.setting});
 
@@ -104,7 +99,6 @@ class TrainingSettingScreen extends StatefulWidget {
 }
 
 class _TrainingSettingScreenState extends State<TrainingSettingScreen> {
-  /// Copia del perfil: el del store no cambia hasta guardar.
   late UserProfile _draft;
   bool _loaded = false;
   bool _saving = false;
@@ -114,12 +108,10 @@ class _TrainingSettingScreenState extends State<TrainingSettingScreen> {
   void didChangeDependencies() {
     super.didChangeDependencies();
     if (_loaded) return;
-    // Solo se llega aquí desde el Perfil, con sesión iniciada.
     _draft = SessionScope.of(context).user!.copy();
     _loaded = true;
   }
 
-  /// Redibuja cuando el paso cambia una respuesta y quita el error.
   void _onChanged() => setState(() => _error = null);
 
   Future<void> _save() async {
@@ -179,7 +171,6 @@ class _TrainingSettingScreenState extends State<TrainingSettingScreen> {
                 ),
               ),
             FilledButton(
-              // null desactiva el botón mientras se guarda.
               onPressed: _saving ? null : _save,
               child: _saving
                   ? const SizedBox.square(

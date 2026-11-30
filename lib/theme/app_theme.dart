@@ -8,7 +8,6 @@ import 'package:flutter/material.dart';
 class AppTheme {
   static const font = 'PlusJakartaSans';
 
-  /// Coral intenso de botones y elementos activos (texto blanco encima).
   static const coral = Color(0xFFFF6B4A);
   static const coralLight = Color(0xFFFF8C6B);
 

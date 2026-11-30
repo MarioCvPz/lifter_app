@@ -6,9 +6,6 @@ import '../../models/models.dart';
 import '../onboarding/steps/injuries_step.dart';
 import '../routines/routine_widgets.dart';
 
-/// Pantallas del admin para editar el catálogo de Firestore: alimentos,
-/// ejercicios y plantillas de rutina. Los cambios los ven todos al momento.
-
 void _snack(BuildContext context, String? error, String ok) {
   ScaffoldMessenger.of(
     context,
@@ -38,7 +35,6 @@ Future<bool> _confirmDelete(BuildContext context, String name) async {
   return ok == true;
 }
 
-/// Lista con buscador, botón de añadir y acciones de editar y borrar.
 class _CatalogList<T> extends StatefulWidget {
   const _CatalogList({
     required this.title,
@@ -114,7 +110,7 @@ class _CatalogListState<T> extends State<_CatalogList<T>> {
   }
 }
 
-// -------------------------------------------------------------- Alimentos --
+// --- Alimentos ---
 
 class FoodsAdminScreen extends StatelessWidget {
   const FoodsAdminScreen({super.key});
@@ -266,7 +262,7 @@ class _FoodDialogState extends State<_FoodDialog> {
   }
 }
 
-// ------------------------------------------------------------- Ejercicios --
+// --- Ejercicios ---
 
 class ExercisesAdminScreen extends StatelessWidget {
   const ExercisesAdminScreen({super.key});
@@ -295,9 +291,8 @@ class ExercisesAdminScreen extends StatelessWidget {
     if (context.mounted) _snack(context, error, 'Ejercicio borrado.');
   }
 
-  /// "Pecho · Barra · Intermedio", y debajo el patrón y el tipo. Si el
-  /// ejercicio aún no tiene patrón (copia antigua), lo avisa para que el
-  /// admin lo complete.
+  /// Si aún no tiene patrón (copia antigua), lo avisa para que el admin lo
+  /// complete.
   static String _subtitle(Exercise e) {
     final type = e.isCompound ? 'Multiarticular' : 'Aislamiento';
     final generator = e.pattern == MovementPattern.other
@@ -347,8 +342,8 @@ class _ExerciseDialogState extends State<_ExerciseDialog> {
   );
   late String _level = widget.exercise?.level ?? Routine.levels.first;
 
-  // Datos para el generador de rutinas. Un ejercicio antiguo tiene el
-  // patrón "otro": se deja sin elegir para obligar a escoger uno.
+  // Un ejercicio antiguo tiene el patrón "otro": se deja sin elegir para
+  // obligar a escoger uno.
   late MovementPattern? _pattern =
       widget.exercise?.pattern == MovementPattern.other
       ? null
@@ -382,14 +377,13 @@ class _ExerciseDialogState extends State<_ExerciseDialog> {
     );
   }
 
-  /// Patrón, tipo y zonas: los datos que usa el generador de rutinas.
+  /// Los datos que usa el generador de rutinas.
   Widget _generatorFields() {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         DropdownButtonFormField<MovementPattern>(
           initialValue: _pattern,
-          // Ocupa el ancho del diálogo y recorta los textos largos.
           isExpanded: true,
           decoration: const InputDecoration(labelText: 'Patrón de movimiento'),
           items: [
@@ -413,7 +407,6 @@ class _ExerciseDialogState extends State<_ExerciseDialog> {
         ),
         const Text('Zonas que carga'),
         const SizedBox(height: 4),
-        // Los mismos chips que las lesiones del cuestionario.
         InjuryPicker(
           selected: _zones,
           onChanged: (zones) => setState(() => _zones = zones),
@@ -422,7 +415,6 @@ class _ExerciseDialogState extends State<_ExerciseDialog> {
     );
   }
 
-  /// Campo de texto con sugerencias de los valores que ya existen.
   Widget _withSuggestions(
     TextEditingController c,
     String label,
@@ -505,7 +497,7 @@ class _ExerciseDialogState extends State<_ExerciseDialog> {
   }
 }
 
-// ------------------------------------------------------------- Plantillas --
+// --- Plantillas ---
 
 class TemplatesAdminScreen extends StatelessWidget {
   const TemplatesAdminScreen({super.key});
@@ -559,8 +551,6 @@ class TemplatesAdminScreen extends StatelessWidget {
     );
   }
 }
-
-// ------------------------------------------------------------------ Util --
 
 double? _parse(String v) => double.tryParse(v.trim().replaceAll(',', '.'));
 

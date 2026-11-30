@@ -3,13 +3,8 @@ import 'package:flutter/material.dart';
 import '../../data/catalog.dart';
 import '../../models/models.dart';
 
-/// Abre la lista para elegir un ejercicio. Es la misma para "Añadir
-/// ejercicio" y para "Sustituir":
-/// - arriba, el buscador y chips para ver un solo grupo muscular;
-/// - después, si hay, la sección [suggestedTitle] con [suggested];
-/// - debajo, el catálogo dividido por grupo muscular y en orden alfabético.
-/// No muestra los ejercicios de [excludeIds] (los que ya están en el
-/// entreno). Devuelve el ejercicio elegido, o null si se cierra.
+/// La misma para "Añadir ejercicio" y "Sustituir". No muestra
+/// [excludeIds]. Devuelve null si se cierra.
 Future<Exercise?> showExercisePicker(
   BuildContext context, {
   required String title,
@@ -54,10 +49,9 @@ class _ExercisePicker extends StatefulWidget {
 class _ExercisePickerState extends State<_ExercisePicker> {
   String _query = '';
 
-  /// Grupo elegido en los chips; null = todos.
+  /// null = todos.
   String? _group;
 
-  /// Lista visible según el buscador y el chip, sin los excluidos.
   List<Exercise> _visible(List<Exercise> list) => filterExercises(
     [
       for (final e in list)
@@ -71,7 +65,7 @@ class _ExercisePickerState extends State<_ExercisePicker> {
   Widget build(BuildContext context) {
     final suggested = _visible(widget.suggested);
     final suggestedIds = {for (final e in suggested) e.id};
-    // Los sugeridos no se repiten abajo, en el catálogo.
+    // Los sugeridos no se repiten abajo.
     final rest = _visible([
       for (final e in widget.catalog)
         if (!suggestedIds.contains(e.id)) e,
@@ -118,7 +112,6 @@ class _ExercisePickerState extends State<_ExercisePicker> {
   }
 }
 
-/// Chips "Todos", "Pecho", "Espalda"… en una fila que se desliza.
 class _GroupChips extends StatelessWidget {
   const _GroupChips({required this.selected, required this.onSelected});
 
@@ -166,7 +159,6 @@ class _SectionTitle extends StatelessWidget {
   }
 }
 
-/// Un ejercicio de la lista. Al pulsarlo, se cierra la hoja con él.
 class _ExerciseTile extends StatelessWidget {
   const _ExerciseTile(this.exercise);
 

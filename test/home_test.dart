@@ -9,7 +9,6 @@ import 'package:lifter_app/theme/app_theme.dart';
 
 import 'helpers.dart';
 
-/// Plan con un solo día de entreno: hoy, con el press de banca.
 TrainingPlan planForToday() => TrainingPlan(
   generatedAt: DateTime(2026, 11, 10),
   days: [
@@ -74,7 +73,6 @@ void main() {
   test('La píldora de hoy: hecho, descanso u hora de entrenar', () {
     final now = DateTime.now();
     final store = AppStore()..user = profile();
-    // Sin plan: como antes.
     expect(store.todayStatus(now), endsWith(': hora de entrenar'));
 
     store.plan = planForToday();
@@ -129,7 +127,6 @@ void main() {
     expect(find.text('De tu entrenador'), findsOneWidget);
     expect(find.text('Rutina de Marta'), findsOneWidget);
     expect(find.text('1 ejercicio'), findsOneWidget);
-    // Ya no se listan los ejercicios, solo cuántos son.
     expect(find.text('Sentadilla'), findsNothing);
     expect(
       find.text('Hoy · ${ProfileOptions.weekdayNames[today - 1]}'),
@@ -137,7 +134,6 @@ void main() {
     );
     expect(find.text('Empezar entrenamiento'), findsOneWidget);
 
-    // Al tocar un día de descanso, la sección desaparece.
     final restDayNumber = DateTime.now()
         .add(Duration(days: restDay - today))
         .day;

@@ -6,16 +6,11 @@ import '../../widgets/brand.dart';
 import '../workouts/live_workout_screen.dart';
 import '../workouts/workout_preview_screen.dart';
 
-/// Resumen del entreno de un día: el día ("Hoy · Martes"), el nombre del
-/// entreno, cuántos ejercicios tiene y el botón "Empezar entrenamiento".
-/// Al pulsar la tarjeta se abre la vista previa con los ejercicios; se
-/// cambian dentro del entrenamiento.
 class DayWorkoutCard extends StatelessWidget {
   const DayWorkoutCard({super.key, required this.workout});
 
   final DayWorkout workout;
 
-  /// Al pulsar la tarjeta: la vista previa con los ejercicios.
   void _openPreview(BuildContext context) {
     Navigator.of(context).push(
       MaterialPageRoute(builder: (_) => WorkoutPreviewScreen(workout: workout)),
@@ -70,7 +65,6 @@ class DayWorkoutCard extends StatelessWidget {
               ),
               const SizedBox(height: 16),
               FilledButton.icon(
-                // Sin ejercicios no hay nada que empezar.
                 // El botón abre directamente el entreno, sin vista previa.
                 onPressed: isEmpty
                     ? null

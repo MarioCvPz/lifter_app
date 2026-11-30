@@ -1,8 +1,7 @@
 import '../models/models.dart';
 
-/// Resultado de actualizar el plan: el plan nuevo y los avisos para el
-/// usuario (por ejemplo, "Hemos cambiado Zancadas por Sentadilla goblet
-/// porque ya no tienes mancuernas.").
+/// El plan nuevo y los avisos para el usuario ("Hemos cambiado Zancadas por
+/// Sentadilla goblet porque ya no tienes mancuernas.").
 class PlanUpdate {
   const PlanUpdate({required this.plan, required this.warnings});
 
@@ -10,18 +9,14 @@ class PlanUpdate {
   final List<String> warnings;
 }
 
-/// Genera el plan semanal de entrenamiento a partir del perfil y del
-/// catálogo de ejercicios. Cada regla está en su propio método:
-/// estructura → huecos → elegir ejercicio → series y repeticiones → días.
-///
-/// Es Dart puro (sin Flutter ni Firebase) y no usa nada aleatorio: con el
-/// mismo perfil y el mismo catálogo devuelve siempre el mismo plan.
+/// Genera el plan semanal a partir del perfil y el catálogo. Cada regla
+/// está en su propio método. No usa nada aleatorio: con el mismo perfil y
+/// catálogo devuelve siempre el mismo plan.
 class RoutineGenerator {
   RoutineGenerator._();
 
-  // ------------------------------------------------------------ Tablas --
+  // --- Tablas ---
 
-  /// Tipos de día según cuántos días entrena a la semana.
   static const structures = <int, List<PlanDayType>>{
     2: [PlanDayType.fullBodyA, PlanDayType.fullBodyB],
     3: [PlanDayType.push, PlanDayType.legs, PlanDayType.pull],
@@ -50,8 +45,7 @@ class RoutineGenerator {
     PlanDayType.fullBodyC,
   ];
 
-  /// Patrones de cada tipo de día, por orden de prioridad. Se usan los
-  /// primeros según los minutos de la sesión ([slotsByMinutes]).
+  /// Por orden de prioridad: se usan los primeros según [slotsByMinutes].
   static const dayPatterns = <PlanDayType, List<MovementPattern>>{
     PlanDayType.fullBodyA: [
       MovementPattern.squat,
@@ -145,12 +139,9 @@ class RoutineGenerator {
     ],
   };
 
-  /// Ejercicios por día según los minutos de la sesión.
   static const slotsByMinutes = <int, int>{45: 5, 60: 6, 90: 8};
 
-  // Repeticiones (mínimo y máximo). Un record `(min: 4, max: 6)` es como
-  // un pequeño objeto inmutable con dos campos, parecido a un record de
-  // Java.
+  // Repeticiones (mínimo y máximo).
   static const strengthReps = (min: 4, max: 6);
   static const hypertrophyReps = (min: 8, max: 12);
   static const enduranceReps = (min: 10, max: 15);
@@ -160,12 +151,10 @@ class RoutineGenerator {
   static const hypertrophyRest = 90;
   static const enduranceRest = 60;
 
-  // Series.
   static const beginnerSets = 3;
   static const compoundSets = 4;
   static const isolationSets = 3;
 
-  /// Palabra del nombre que distingue un press inclinado de uno plano.
   static const inclineWord = 'inclinado';
 
   // Material en el gimnasio: solo el de gimnasio. El peso corporal solo
@@ -187,13 +176,11 @@ class RoutineGenerator {
   /// reglas anteriores. Si se cambian las reglas, hay que mover esta fecha.
   static final rulesDate = DateTime(2026, 11, 18);
 
-  /// True si [plan] se generó con una versión anterior de las reglas.
   static bool isOutdated(TrainingPlan plan) =>
       plan.generatedAt.isBefore(rulesDate);
 
-  // -------------------------------------------------------- Generador --
+  // --- Generador ---
 
-  /// Plan completo para [profile] con los ejercicios de [catalog].
   /// [now] permite fijar la fecha en los tests.
   static TrainingPlan generate(
     UserProfile profile,
@@ -202,8 +189,7 @@ class RoutineGenerator {
   }) {
     final types = structure(profile);
     final weekdays = trainingWeekdays(profile);
-    // Ejercicios ya usados en cada tipo de día, para no repetirlos si ese
-    // tipo sale dos veces en la semana.
+    // Para no repetir ejercicios si un tipo de día sale dos veces.
     final usedByType = <PlanDayType, Set<String>>{};
     final days = <PlanDay>[];
 
@@ -223,9 +209,9 @@ class RoutineGenerator {
     return TrainingPlan(generatedAt: now ?? DateTime.now(), days: days);
   }
 
-  // ----------------------------------------------------------- Reglas --
+  // --- Reglas ---
 
-  /// Regla 1: tipos de día según el número de días elegidos (de 2 a 6).
+  /// Regla 1: tipos de día según los días elegidos (de 2 a 6).
   static List<PlanDayType> structure(UserProfile profile) {
     final days = profile.trainingDays.length.clamp(2, 6);
     if (days == 3 && profile.experience == Routine.levels.first) {
@@ -235,14 +221,13 @@ class RoutineGenerator {
     return structures[days] ?? const [];
   }
 
-  /// Regla 5: días de la semana del usuario, de lunes a domingo. El primer
-  /// tipo de día va al primero de estos días, y así sucesivamente.
+  /// Regla 5: el primer tipo de día va al primer día elegido, y así.
   static List<int> trainingWeekdays(UserProfile profile) {
     return {...profile.trainingDays}.toList()..sort();
   }
 
-  /// Regla 2: cuántos ejercicios caben según los minutos. Se usa la fila
-  /// más alta que no pase de los minutos (30 min cuenta como 45).
+  /// Regla 2: usa la fila más alta que no pase de los minutos (30 cuenta
+  /// como 45).
   static int slotCount(int minutes) {
     var count = slotsByMinutes.values.first;
     for (final entry in slotsByMinutes.entries) {
@@ -251,14 +236,13 @@ class RoutineGenerator {
     return count;
   }
 
-  /// Regla 2: patrones de un día, recortados según los minutos.
   static List<MovementPattern> slots(PlanDayType type, int minutes) {
     final patterns = dayPatterns[type] ?? const <MovementPattern>[];
     return patterns.take(slotCount(minutes)).toList();
   }
 
-  /// Ejercicios de un día: rellena cada hueco y pone los multiarticulares
-  /// antes que los de aislamiento.
+  /// Rellena cada hueco y pone los multiarticulares antes que los de
+  /// aislamiento.
   static List<Exercise> buildDay(
     PlanDayType type,
     UserProfile profile,
@@ -344,11 +328,7 @@ class RoutineGenerator {
         options.first;
   }
 
-  /// Ejercicios del catálogo de ese patrón que el usuario puede hacer, sin
-  /// los de [exclude], ordenados por preferencia:
-  /// 1. filtros obligatorios: material, lesiones y (si no se ignora) nivel;
-  /// 2. material propio del lugar ([preferPlaceEquipment]);
-  /// 3. orden por tipo y nivel ([byPreference]).
+  /// Los que el usuario puede hacer, sin [exclude], ordenados por preferencia.
   static List<Exercise> candidates(
     MovementPattern pattern,
     UserProfile profile,
@@ -432,10 +412,7 @@ class RoutineGenerator {
     ];
   }
 
-  /// Ordena los candidatos: primero los multiarticulares y después los de
-  /// aislamiento. Dentro de cada grupo, por nivel ([byLevel]). Así, en un
-  /// hueco con multiarticulares, un avanzado recibe primero un
-  /// multiarticular de avanzado.
+  /// Multiarticulares primero y, dentro de cada grupo, por nivel ([byLevel]).
   static List<Exercise> byPreference(
     List<Exercise> exercises,
     UserProfile profile,
@@ -444,10 +421,9 @@ class RoutineGenerator {
     ...byLevel(exercises.where((e) => !e.isCompound), profile),
   ];
 
-  /// Primero los del mismo nivel que el usuario, luego los de nivel
-  /// inferior (y, solo si se ignoró el nivel, los de nivel superior).
-  /// Dentro de cada nivel, en el orden del catálogo. Se agrupa a mano en
-  /// vez de usar `sort` porque `sort` no garantiza mantener ese orden.
+  /// Primero el nivel del usuario, luego los inferiores (y los superiores
+  /// solo si se ignoró el nivel). Se agrupa a mano porque `sort` no es
+  /// estable.
   static List<Exercise> byLevel(
     Iterable<Exercise> exercises,
     UserProfile profile,
@@ -461,21 +437,17 @@ class RoutineGenerator {
     ];
   }
 
-  /// Cuánto se aleja el nivel del ejercicio del del usuario: 0 = el mismo,
-  /// 1 = un nivel por debajo, 2 = dos por debajo. Los de nivel superior van
-  /// después de todos los inferiores.
+  /// 0 = mismo nivel, 1 = uno por debajo... Los superiores van al final.
   static int levelRank(Exercise exercise, UserProfile profile) {
     final below = _userLevel(profile) - Routine.levels.indexOf(exercise.level);
     return below >= 0 ? below : Routine.levels.length - below;
   }
 
-  /// True si el usuario tiene el material y el ejercicio no carga ninguna
-  /// de sus zonas lesionadas. Estas dos condiciones nunca se ignoran.
+  /// Material y lesiones: estas condiciones nunca se ignoran.
   static bool isDoable(Exercise exercise, UserProfile profile) =>
       whyNotDoable(exercise, profile) == null;
 
-  /// Motivo por el que el usuario no puede hacer el ejercicio, para los
-  /// avisos ("porque ya no tienes mancuernas"), o null si sí puede.
+  /// Para los avisos ("porque ya no tienes mancuernas"), o null si puede.
   static String? whyNotDoable(Exercise exercise, UserProfile profile) {
     if (!profile.equipment.contains(exercise.equipment)) {
       return 'porque ya no tienes ${exercise.equipment.toLowerCase()}';
@@ -488,25 +460,18 @@ class RoutineGenerator {
     return null;
   }
 
-  /// True si el nivel del ejercicio no supera el del usuario
-  /// (principiante → solo principiante; avanzado → todos).
   static bool levelAllowed(Exercise exercise, UserProfile profile) =>
       Routine.levels.indexOf(exercise.level) <= _userLevel(profile);
 
-  /// Posición del nivel del usuario en [Routine.levels] (0 = principiante).
-  /// Si la experiencia es desconocida, intermedio, el valor por defecto del
-  /// perfil.
+  /// 0 = principiante. Si no se sabe, intermedio.
   static int _userLevel(UserProfile profile) {
     final index = Routine.levels.indexOf(profile.experience);
     return index < 0 ? 1 : index;
   }
 
-  /// True si es un press inclinado (lo dice su nombre).
   static bool isIncline(Exercise exercise) =>
       exercise.name.toLowerCase().contains(inclineWord);
 
-  /// Los multiarticulares delante, sin cambiar el orden dentro de cada
-  /// grupo.
   static List<Exercise> compoundsFirst(List<Exercise> exercises) => [
     ...exercises.where((e) => e.isCompound),
     ...exercises.where((e) => !e.isCompound),
@@ -529,8 +494,7 @@ class RoutineGenerator {
     );
   }
 
-  /// Repeticiones según el objetivo. En fuerza, los de aislamiento usan el
-  /// rango de hipertrofia.
+  /// En fuerza, los de aislamiento usan el rango de hipertrofia.
   static ({int min, int max}) repRange(TrainingGoal goal, bool isCompound) {
     return switch (goal) {
       TrainingGoal.strength => isCompound ? strengthReps : hypertrophyReps,
@@ -540,7 +504,6 @@ class RoutineGenerator {
     };
   }
 
-  /// Descanso entre series según el objetivo.
   static int restFor(TrainingGoal goal) {
     return switch (goal) {
       TrainingGoal.strength => strengthRest,
@@ -550,26 +513,19 @@ class RoutineGenerator {
     };
   }
 
-  /// Series: 3 para principiante; si no, 4 en multiarticulares y 3 en
-  /// aislamiento.
+  /// 3 para principiante; si no, 4 en multiarticulares y 3 en aislamiento.
   static int setsFor(Exercise exercise, UserProfile profile) {
     if (profile.experience == Routine.levels.first) return beginnerSets;
     return exercise.isCompound ? compoundSets : isolationSets;
   }
 
-  // ---------------------------------------- Actualizar el plan (paso 3) --
+  // --- Actualizar el plan ---
 
-  /// Plan nuevo para [profile] que respeta los cambios que el usuario hizo
-  /// en [current]:
-  /// 1. Se genera el plan base con el perfil nuevo.
-  /// 2. Cada día antiguo pasa sus cambios al día nuevo del mismo tipo
-  ///    (Empuje → Empuje): se quitan los ejercicios que había quitado y se
-  ///    vuelven a poner los que había añadido o sustituido (`isCustom`).
-  /// 3. Excepción 1: si un ejercicio del usuario ya no se puede hacer, se
-  ///    cambia por otro del mismo patrón (o se quita si no hay ninguno).
-  /// 4. Excepción 2: si su tipo de día ya no existe, el ejercicio pasa al
-  ///    primer día de la semana que tenga su patrón.
-  /// Devuelve el plan y los avisos en español para el usuario.
+  /// Plan nuevo para [profile] que mantiene los cambios del usuario en
+  /// [current]: lo que quitó no vuelve y lo que añadió o sustituyó se pasa al
+  /// día del mismo tipo. Si un ejercicio suyo ya no se puede hacer, se cambia
+  /// por otro del mismo patrón; si su tipo de día ya no existe, va al primer
+  /// día con su patrón.
   static PlanUpdate update(
     TrainingPlan current,
     UserProfile profile,
@@ -577,7 +533,7 @@ class RoutineGenerator {
     DateTime? now,
   }) {
     final base = generate(profile, catalog, now: now);
-    // Copias que se pueden modificar: un PlanDay es inmutable.
+    // Copias modificables: PlanDay es inmutable.
     final exercisesByDay = [
       for (final d in base.days) [...d.exercises],
     ];
@@ -587,7 +543,6 @@ class RoutineGenerator {
     for (final (oldIndex, oldDay) in current.days.indexed) {
       final target = _sameTypeDay(base, current, oldIndex);
       if (target != null) {
-        // Lo que había quitado no vuelve.
         removedByDay[target].addAll(oldDay.removedExerciseIds);
         exercisesByDay[target].removeWhere(
           (e) => oldDay.removedExerciseIds.contains(e.exercise.id),
@@ -595,8 +550,7 @@ class RoutineGenerator {
       }
       for (final custom in oldDay.exercises.where((e) => e.isCustom)) {
         final exercise = custom.exercise;
-        // Su día del mismo tipo o, si ya no existe, el primero con su
-        // patrón (excepción 2).
+        // Si su tipo de día ya no existe, el primero con su patrón.
         final day = target ?? _dayWithPattern(base, exercise.pattern);
         if (day == null) {
           warnings.add(
@@ -643,10 +597,8 @@ class RoutineGenerator {
     );
   }
 
-  /// Índice del día de [base] que corresponde al día [oldIndex] de [old]:
-  /// el del mismo tipo y la misma vez en la semana (el segundo Empuje con
-  /// el segundo Empuje). Si ya no hay tantos, el primero de ese tipo. Null
-  /// si el tipo ha desaparecido.
+  /// El día del mismo tipo y la misma vez en la semana (segundo Empuje con
+  /// segundo Empuje), o el primero de ese tipo. Null si el tipo ha desaparecido.
   static int? _sameTypeDay(TrainingPlan base, TrainingPlan old, int oldIndex) {
     final type = old.days[oldIndex].type;
     final occurrence = old.days
@@ -661,8 +613,6 @@ class RoutineGenerator {
     return occurrence < sameType.length ? sameType[occurrence] : sameType.first;
   }
 
-  /// Índice del primer día de la semana cuya lista de patrones incluye
-  /// [pattern], o null si ninguno.
   static int? _dayWithPattern(TrainingPlan plan, MovementPattern pattern) {
     for (final (i, d) in plan.days.indexed) {
       final patterns = dayPatterns[d.type] ?? const <MovementPattern>[];
@@ -671,9 +621,8 @@ class RoutineGenerator {
     return null;
   }
 
-  /// El ejercicio del usuario si aún lo puede hacer (excepción 1). Si no,
-  /// otro del mismo patrón que sí pueda y no esté en [exclude] (con
-  /// aviso), o null si no hay ninguno (con aviso).
+  /// El ejercicio si aún lo puede hacer; si no, otro del mismo patrón (con
+  /// aviso), o null si no hay ninguno.
   static Exercise? _keepCustom(
     Exercise exercise,
     UserProfile profile,
@@ -725,14 +674,10 @@ class RoutineGenerator {
   static String _dayLabel(PlanDay day) =>
       'día de ${day.name} (${day.weekdayName.toLowerCase()})';
 
-  // ------------------------------------------ Sugeridos (paso 5) --
+  // --- Sugeridos ---
 
-  /// "Sugeridos para este día": los ejercicios de los patrones del día que
-  /// quedaron fuera por los minutos (por ejemplo, con 45 min un día de
-  /// Empuje usa 5 de sus 8 patrones; aquí salen los de los 3 restantes).
-  /// Se filtran por material, nivel y lesiones, y no incluyen los que ya
-  /// están en el día ni los que el usuario quitó. Con 90 min no queda
-  /// ningún patrón fuera y la lista está vacía.
+  /// Ejercicios de los patrones del día que quedaron fuera por los minutos,
+  /// sin los que ya están ni los que el usuario quitó.
   static List<Exercise> suggestionsFor(
     PlanDay day,
     UserProfile profile,
@@ -750,7 +695,6 @@ class RoutineGenerator {
     ];
   }
 
-  /// Primer elemento que cumple [test], o null si ninguno.
   static Exercise? _firstWhere(
     List<Exercise> list,
     bool Function(Exercise) test,
