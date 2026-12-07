@@ -140,5 +140,19 @@ void main() {
       final bytes = await report.buildPdf();
       expect(utf8.decode(bytes.sublist(0, 5), allowMalformed: true), '%PDF-');
     });
+
+    test('CP-10 El PDF de un solo cliente (sin entrenos) se genera', () async {
+      // El informe de la ficha del cliente lleva un solo usuario.
+      final single = TrainerReport(
+        trainerName: 'Entrenador',
+        weeks: 4,
+        createdAt: now,
+        clients: [
+          ClientReport(user: _user('Leo'), weeks: 4, now: now, workouts: []),
+        ],
+      );
+      final bytes = await single.buildPdf();
+      expect(utf8.decode(bytes.sublist(0, 5), allowMalformed: true), '%PDF-');
+    });
   });
 }

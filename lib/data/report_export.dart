@@ -208,27 +208,40 @@ class TrainerReport {
             style: const pw.TextStyle(fontSize: 8, color: _grey),
           ),
         ),
-        build: (ctx) => [
-          _kpis(),
-          pw.SizedBox(height: 16),
-          _summaryTable(),
-          if (clients.isNotEmpty) ...[
-            pw.SizedBox(height: 20),
-            _title('Sesiones por usuario frente a su objetivo'),
-            _sessionsVsGoalChart(),
-            pw.SizedBox(height: 20),
-            _title('Cumplimiento de cada usuario (%)'),
-            _adherenceChart(),
-            pw.SizedBox(height: 20),
-            _title('Evolución semanal del grupo'),
-            _groupTrendChart(),
-          ],
-          for (final c in clients) ..._clientSection(c),
-        ],
+        // Un solo cliente (el informe de su ficha): solo su página; el
+        // resumen de grupo diría "1 usuarios" y no aportaría nada.
+        build: (ctx) => _single
+            ? _clientSection(clients.first, newPage: false)
+            : _groupPages(),
       ),
     );
     return doc.save();
   }
+
+  /// True si el informe es de un solo cliente.
+  bool get _single => clients.length == 1;
+
+  /// Resumen del grupo (cifras, tabla y gráficas) y una página por usuario.
+  List<pw.Widget> _groupPages() => [
+    _kpis(),
+    pw.SizedBox(height: 16),
+    _summaryTable(),
+    // Las gráficas de grupo comparan usuarios: hacen falta dos o más.
+    // Con uno solo, la librería `pdf` no puede repartir un eje de una
+    // sola etiqueta (divide 0 entre 0 y falla con "!value.isNaN").
+    if (clients.length > 1) ...[
+      pw.SizedBox(height: 20),
+      _title('Sesiones por usuario frente a su objetivo'),
+      _sessionsVsGoalChart(),
+      pw.SizedBox(height: 20),
+      _title('Cumplimiento de cada usuario (%)'),
+      _adherenceChart(),
+      pw.SizedBox(height: 20),
+      _title('Evolución semanal del grupo'),
+      _groupTrendChart(),
+    ],
+    for (final c in clients) ..._clientSection(c),
+  ];
 
   Future<String> savePdf() async => FileSaver.instance.saveFile(
     name: _fileName,
@@ -251,7 +264,9 @@ class TrainerReport {
             crossAxisAlignment: pw.CrossAxisAlignment.start,
             children: [
               pw.Text(
-                'LiFTeR+ · Informe de usuarios',
+                _single
+                    ? 'LiFTeR+ · Informe de ${clients.first.name}'
+                    : 'LiFTeR+ · Informe de usuarios',
                 style: pw.TextStyle(
                   fontSize: 16,
                   fontWeight: pw.FontWeight.bold,
@@ -418,14 +433,16 @@ class TrainerReport {
     );
   }
 
-  List<pw.Widget> _clientSection(ClientReport c) {
+  /// Página de un usuario. Con [newPage] empieza en una hoja nueva (en el
+  /// informe de grupo); sin ella, va en la primera (informe de un cliente).
+  List<pw.Widget> _clientSection(ClientReport c, {bool newPage = true}) {
     final top = c.topExercises();
     final maxSessions = [
       ...c.sessionsByWeek,
       c.daysPerWeek,
     ].fold(1, (a, b) => a > b ? a : b);
     return [
-      pw.NewPage(),
+      if (newPage) pw.NewPage(),
       pw.Text(
         c.name,
         style: pw.TextStyle(fontSize: 15, fontWeight: pw.FontWeight.bold),
