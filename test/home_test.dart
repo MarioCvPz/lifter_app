@@ -188,6 +188,29 @@ void main() {
     expect(find.text('Empezar entrenamiento'), findsNothing);
   });
 
+  testWidgets('Inicio: un entreno en día de descanso también se ve', (
+    tester,
+  ) async {
+    // Plan sin el día de hoy: hoy es descanso.
+    final restToday = TrainingPlan(
+      generatedAt: DateTime(2026, 11, 10),
+      days: [
+        PlanDay(
+          weekday: DateTime.now().weekday % 7 + 1,
+          type: PlanDayType.push,
+          exercises: const [],
+        ),
+      ],
+    );
+    final store = AppStore()
+      ..user = profile()
+      ..plan = restToday;
+    store.workouts.add(workoutOn(DateTime.now()));
+    await pumpScreen(tester, store, const HomeScreen());
+
+    expect(find.text('Completado'), findsOneWidget);
+  });
+
   testWidgets('Entrenamientos: semana, resumen del hecho y "No hecho"', (
     tester,
   ) async {
@@ -240,6 +263,40 @@ void main() {
     expect(WorkoutDraft.savedDate(null, now), now);
     // Adelantar el entreno de un día futuro: se hace hoy, cuenta para hoy.
     expect(WorkoutDraft.savedDate(DateTime(2026, 12, 3), now), now);
+  });
+
+  test('Adelantar un entreno: cuenta hoy y sale completado su día', () {
+    final now = DateTime(2026, 12, 1, 18, 45); // martes
+    final thursday = DateTime(2026, 12, 3);
+
+    // Solo se apunta el día del plan si es futuro.
+    expect(WorkoutDraft.scheduledFor(thursday, now), thursday);
+    expect(WorkoutDraft.scheduledFor(DateTime(2026, 12, 1), now), isNull);
+    expect(WorkoutDraft.scheduledFor(DateTime(2026, 11, 24), now), isNull);
+    expect(WorkoutDraft.scheduledFor(null, now), isNull);
+
+    final base = workoutOn(now);
+    final early = Workout(
+      id: base.id,
+      name: base.name,
+      date: now,
+      durationMin: base.durationMin,
+      exercises: base.exercises,
+      scheduledFor: thursday,
+    );
+    final store = AppStore()..user = profile();
+    store.workouts.add(early);
+
+    // El jueves sale completado; el martes (hoy) no.
+    expect(store.doneWorkoutOn(thursday), isNotNull);
+    expect(store.doneWorkoutOn(DateTime(2026, 12, 1)), isNull);
+
+    // Se guarda y se lee igual en Firestore; los entrenos antiguos no lo
+    // llevan y su día del plan es su fecha.
+    final read = Workout.fromMap(early.id, early.toMap());
+    expect(read.scheduledFor, thursday);
+    expect(read.planDay, thursday);
+    expect(base.planDay, now);
   });
 
   test('El título del día solo dice "Hoy" si es hoy', () {

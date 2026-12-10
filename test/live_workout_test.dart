@@ -304,6 +304,28 @@ void main() {
     expect(item.sets[1].done, isFalse);
   });
 
+  test('Al terminar se guardan las series escritas aunque falte el ✓', () {
+    final item = DraftExercise.basic(bench);
+    const lastTime = [WorkoutSet(reps: 10, weightKg: 60)];
+    item.sets[0]
+      ..reps = 8
+      ..weightKg = 70; // escrita entera, sin ✓
+    item.sets[1].weightKg = 65; // solo kg: las reps salen de la última vez
+    // La tercera serie está vacía: no se sabe si la hizo, no se toca.
+
+    expect(item.markTypedSets(lastTime), isNull);
+    expect(item.sets[0].done, isTrue);
+    expect(item.sets[1].done, isTrue);
+    expect(item.sets[1].reps, 10);
+    expect(item.sets[2].done, isFalse);
+
+    // Una serie escrita mal no se guarda y devuelve el error.
+    final wrong = DraftExercise.basic(bench);
+    wrong.sets[0].reps = 500;
+    expect(wrong.markTypedSets(const []), isNotNull);
+    expect(wrong.sets[0].done, isFalse);
+  });
+
   test('Validación de las series', () {
     expect(DraftExercise.validateSet(10, 60), isNull);
     expect(DraftExercise.validateSet(10, 0), isNull); // peso corporal

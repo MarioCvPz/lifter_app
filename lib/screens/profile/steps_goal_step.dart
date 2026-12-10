@@ -19,7 +19,7 @@ class StepsGoalStep extends StatefulWidget {
   final UserProfile profile;
   final VoidCallback onChanged;
 
-  /// Mensaje de error, o null si el objetivo está entre 1.000 y 50.000.
+  /// Mensaje de error, o null si el objetivo está entre 1.000 y 25.000.
   static String? validate(UserProfile profile) =>
       UserProfile.validateStepsGoal(profile.stepsGoal);
 

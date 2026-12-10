@@ -36,6 +36,7 @@ class _HomeScreenState extends State<HomeScreen> {
       now.month,
       now.day - now.weekday + _selectedWeekday,
     );
+    final done = store.doneWorkoutOn(selectedDate);
 
     return Scaffold(
       appBar: const BrandAppBar(title: 'Inicio', help: HelpTopic.home),
@@ -53,23 +54,24 @@ class _HomeScreenState extends State<HomeScreen> {
           _StatusPills(store: store),
           const SizedBox(height: 12),
           WeekStrip(
-            trainingWeekdays: {
-              for (final day in store.plan?.days ?? const <PlanDay>[])
-                day.weekday,
-            },
+            trainingWeekdays: store.workoutWeekdays(now),
             selectedWeekday: _selectedWeekday,
             onSelected: (weekday) => setState(() => _selectedWeekday = weekday),
           ),
           const SizedBox(height: 16),
           TodayStrip(store: store, onOpenNutrition: widget.onOpenNutrition),
-          if (workout != null) ...[
+          if (workout != null || done != null) ...[
             const SizedBox(height: 24),
             SectionHeader(
               isToday
                   ? 'Entreno de hoy'
                   : ProfileOptions.weekdayNames[_selectedWeekday - 1],
             ),
-            DayWorkoutCard(workout: workout, date: selectedDate),
+            if (workout != null)
+              DayWorkoutCard(workout: workout, date: selectedDate)
+            // Día de descanso en el que entrenó igualmente.
+            else if (done != null)
+              CompletedWorkoutCard(workout: done, date: selectedDate),
           ],
         ],
       ),

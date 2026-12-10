@@ -108,7 +108,9 @@ class WeekSummary {
   ];
 
   WorkoutDayStatus _workoutStatusOn(DateTime day) {
-    if (workouts.any((w) => _sameDay(w.date, day))) {
+    // planDay: el día que el entreno deja completado (también si se
+    // adelantó el de un día futuro).
+    if (workouts.any((w) => _sameDay(w.planDay, day))) {
       return WorkoutDayStatus.done;
     }
     if (plan?.dayFor(day.weekday) == null) return WorkoutDayStatus.rest;

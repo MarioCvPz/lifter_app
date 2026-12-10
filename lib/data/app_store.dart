@@ -488,13 +488,6 @@ class AppStore extends ChangeNotifier {
     );
   }
 
-  void deleteWorkout(String id) {
-    // Se quita ya de la lista para que la UI no espere al listener.
-    workouts.removeWhere((w) => w.id == id);
-    notifyListeners();
-    _save(_userDoc(_uid).collection('workouts').doc(id).delete());
-  }
-
   void addRoutine(Routine routine) {
     _save(
       _userDoc(

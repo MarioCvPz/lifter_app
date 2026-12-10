@@ -1,21 +1,21 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 
 import '../../data/workout_draft.dart';
 
-/// Devuelve los minutos a guardar, o null si sigue entrenando.
-Future<int?> showFinishWorkoutSheet(
+/// Resumen antes de guardar. Devuelve true con "Guardar" y false si sigue
+/// entrenando (o la cierra). La duración no se escribe: la pone el
+/// cronómetro.
+Future<bool> showFinishWorkoutSheet(
   BuildContext context, {
   required WorkoutDraft draft,
   required int durationMin,
-}) {
-  return showModalBottomSheet<int>(
+}) async {
+  final save = await showModalBottomSheet<bool>(
     context: context,
     showDragHandle: true,
-    // Para que el teclado no tape el campo de la duración.
-    isScrollControlled: true,
     builder: (_) => _FinishWorkoutSheet(draft: draft, durationMin: durationMin),
   );
+  return save ?? false;
 }
 
 /// True con "Sí"; false con "Solo hoy" o al cerrarlo.
@@ -67,55 +67,16 @@ Future<bool> confirmDiscardWorkout(BuildContext context) async {
   return discard ?? false;
 }
 
-/// La duración es editable, por si se empezó a apuntar tarde.
-class _FinishWorkoutSheet extends StatefulWidget {
+class _FinishWorkoutSheet extends StatelessWidget {
   const _FinishWorkoutSheet({required this.draft, required this.durationMin});
 
   final WorkoutDraft draft;
   final int durationMin;
 
   @override
-  State<_FinishWorkoutSheet> createState() => _FinishWorkoutSheetState();
-}
-
-class _FinishWorkoutSheetState extends State<_FinishWorkoutSheet> {
-  late final TextEditingController _duration;
-  String? _error;
-
-  @override
-  void initState() {
-    super.initState();
-    _duration = TextEditingController(text: '${widget.durationMin}');
-  }
-
-  @override
-  void dispose() {
-    _duration.dispose();
-    super.dispose();
-  }
-
-  void _save() {
-    final minutes = int.tryParse(_duration.text) ?? 0;
-    if (minutes < 1 || minutes > WorkoutDraft.maxDurationMin) {
-      setState(
-        () => _error =
-            'Escribe entre 1 y ${WorkoutDraft.maxDurationMin} minutos.',
-      );
-      return;
-    }
-    Navigator.pop(context, minutes);
-  }
-
-  @override
   Widget build(BuildContext context) {
-    final draft = widget.draft;
     return Padding(
-      padding: EdgeInsets.fromLTRB(
-        24,
-        0,
-        24,
-        24 + MediaQuery.viewInsetsOf(context).bottom,
-      ),
+      padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -125,24 +86,17 @@ class _FinishWorkoutSheetState extends State<_FinishWorkoutSheet> {
             style: Theme.of(context).textTheme.titleLarge,
           ),
           const SizedBox(height: 16),
-          TextField(
-            controller: _duration,
-            keyboardType: TextInputType.number,
-            inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-            decoration: InputDecoration(
-              labelText: 'Duración (minutos)',
-              helperText: 'Puedes corregirla si empezaste a apuntar tarde.',
-              errorText: _error,
-            ),
-          ),
-          const SizedBox(height: 16),
+          _SummaryLine('Duración', '$durationMin min'),
           _SummaryLine('Series hechas', '${draft.doneSets}'),
           _SummaryLine('Volumen', '${formatKg(draft.liftedKg)} kg'),
           _SummaryLine('Ejercicios', '${draft.doneExercises}'),
           const SizedBox(height: 24),
-          FilledButton(onPressed: _save, child: const Text('Guardar')),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: const Text('Guardar'),
+          ),
           TextButton(
-            onPressed: () => Navigator.pop(context),
+            onPressed: () => Navigator.pop(context, false),
             child: const Text('Seguir entrenando'),
           ),
         ],

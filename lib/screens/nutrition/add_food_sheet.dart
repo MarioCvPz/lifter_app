@@ -33,8 +33,8 @@ class _AddFoodSheetState extends State<AddFoodSheet> {
   /// Cantidades típicas para no tener que escribir.
   static const _quickGrams = [50, 100, 150, 200];
 
-  /// Más de 5 kg de un alimento de una vez es casi seguro un error.
-  static const _maxGrams = 5000;
+  /// Más de 1 kg de un alimento de una vez es casi seguro un error.
+  static const _maxGrams = 1000;
 
   final _grams = TextEditingController(text: '100');
 

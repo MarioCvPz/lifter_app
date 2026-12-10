@@ -13,11 +13,11 @@ import 'helpers.dart';
 
 void main() {
   group('CP-16 Objetivo de pasos', () {
-    test('Validación: entre 1.000 y 50.000', () {
+    test('Validación: entre 1.000 y 25.000', () {
       expect(UserProfile.validateStepsGoal(999), isNotNull);
       expect(UserProfile.validateStepsGoal(1000), isNull);
-      expect(UserProfile.validateStepsGoal(50000), isNull);
-      expect(UserProfile.validateStepsGoal(50001), isNotNull);
+      expect(UserProfile.validateStepsGoal(25000), isNull);
+      expect(UserProfile.validateStepsGoal(25001), isNotNull);
       expect(UserProfile.validateStepsGoal(0), isNotNull); // campo vacío
     });
 
@@ -54,7 +54,7 @@ void main() {
       await tester.pump();
 
       expect(
-        find.text('El objetivo tiene que estar entre 1.000 y 50.000 pasos.'),
+        find.text('El objetivo tiene que estar entre 1.000 y 25.000 pasos.'),
         findsOneWidget,
       );
       // Se edita una copia: el perfil no cambia hasta guardar bien.

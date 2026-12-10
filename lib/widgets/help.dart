@@ -68,17 +68,17 @@ enum HelpTopic {
     (
       Icons.calendar_view_week,
       'Tu semana',
-      'Cada día lleva un círculo: relleno coral si entrenaste, gris si '
-          'tocaba y no entrenaste, discontinuo si aún te toca y sin borde si '
-          'es de descanso. Cambia de semana con "Semana anterior" y '
+      'Cada día lleva un círculo: relleno coral si entrenaste y con borde '
+          'gris si te toca y aún no está hecho. Los días de descanso no '
+          'llevan círculo. Cambia de semana con "Semana anterior" y '
           '"Semana siguiente"; "Hoy" te devuelve a hoy.',
     ),
     (
       Icons.check_circle_outline,
       'Entreno del día',
       'Toca un día para ver su entreno. Si está "Completado", tócalo para '
-          'ver el resumen de todo lo que registraste; desde ahí también lo '
-          'puedes borrar.',
+          'ver el resumen de todo lo que registraste. Si entrenas un día de '
+          'descanso, también sale ese día.',
     ),
     (
       Icons.add,
@@ -100,15 +100,16 @@ enum HelpTopic {
       Icons.timer_outlined,
       'Cronómetro',
       'Arriba a la izquierda va el tiempo total. Empieza solo al abrir el '
-          'entrenamiento; al terminar puedes corregirlo.',
+          'entrenamiento y es el que marca la duración que se guarda.',
     ),
     (
       Icons.check_circle_outline,
       'Series',
       'Escribe kg y repeticiones y pulsa ✓ al acabar cada serie. En gris '
           'ves lo que hiciste la última vez: si no escribes nada, se usa '
-          'eso. ✓✓ marca todas. Desliza una serie a la izquierda para '
-          'borrarla.',
+          'eso. ✓✓ marca todas. Si se te olvida marcarlas, al terminar se '
+          'guardan igual las series que tengan kg o repeticiones escritas. '
+          'Desliza una serie a la izquierda para borrarla.',
     ),
     (
       Icons.hourglass_bottom,
@@ -226,9 +227,8 @@ enum HelpTopic {
     (
       Icons.check_circle,
       'Círculos de entrenos',
-      'Coral con ✓: entreno hecho. Borde coral discontinuo: te toca y aún '
-          'no ha pasado el día. Gris con –: te tocaba y no entrenaste. Punto '
-          'gris: descanso.',
+      'Coral con ✓: entreno hecho. Borde gris: te toca y no está hecho. '
+          'Sin círculo: descanso.',
     ),
     (
       Icons.restaurant,

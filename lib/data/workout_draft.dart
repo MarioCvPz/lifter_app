@@ -11,7 +11,8 @@ class DraftSet {
   double? weightKg;
   int? reps;
 
-  /// Marcada con ✓. Solo se guardan estas.
+  /// Marcada con ✓. Solo se guardan estas (al terminar, las que tienen
+  /// algo escrito se marcan solas: ver [DraftExercise.markTypedSets]).
   bool done;
 
   /// Un peso vacío cuenta como 0 kg (peso corporal).
@@ -143,6 +144,20 @@ class DraftExercise {
     return firstError;
   }
 
+  /// Al terminar el entreno: marca las series en las que el usuario escribió
+  /// algo (reps o kg) pero se le olvidó pulsar ✓. Los campos vacíos se
+  /// rellenan con [lastSets], igual que al marcar. Las series vacías del
+  /// todo no se tocan (no se sabe si las hizo). Devuelve el primer error.
+  String? markTypedSets(List<WorkoutSet> lastSets) {
+    String? firstError;
+    for (var i = 0; i < sets.length; i++) {
+      final set = sets[i];
+      if (set.done || (set.reps == null && set.weightKg == null)) continue;
+      firstError ??= toggleSet(i, hintFor(lastSets, i));
+    }
+    return firstError;
+  }
+
   static String? validateSet(int? reps, double weightKg) {
     if (reps == null || reps <= 0) {
       return 'Escribe las repeticiones de la serie (más de 0).';
@@ -228,10 +243,20 @@ class WorkoutDraft {
     return DateTime(day.year, day.month, day.day, now.hour, now.minute);
   }
 
-  /// Como mínimo 1.
+  /// Día del plan al que corresponde el entreno si se adelanta el de un día
+  /// futuro ([day]); null si es de hoy o de un día pasado. Ese día sale como
+  /// completado aunque el entreno se guarde con la fecha de hoy.
+  static DateTime? scheduledFor(DateTime? day, DateTime now) {
+    final today = DateTime(now.year, now.month, now.day);
+    if (day == null || !day.isAfter(today)) return null;
+    return DateTime(day.year, day.month, day.day);
+  }
+
+  /// Como mínimo 1 y como mucho [maxDurationMin] (por si se deja la
+  /// pantalla abierta).
   int durationMin(DateTime now) {
     final minutes = (elapsed(now).inSeconds / 60).round();
-    return minutes < 1 ? 1 : minutes;
+    return minutes.clamp(1, maxDurationMin);
   }
 
   int get doneExercises => exercises.where((e) => e.doneSets > 0).length;
@@ -336,12 +361,14 @@ class WorkoutDraft {
     required String id,
     required DateTime date,
     required int durationMin,
+    DateTime? scheduledFor,
   }) => Workout(
     id: id,
     name: name,
     date: date,
     durationMin: durationMin,
     routineId: routine?.id,
+    scheduledFor: scheduledFor,
     exercises: [
       for (final item in exercises)
         if (item.doneSets > 0)

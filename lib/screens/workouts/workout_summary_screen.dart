@@ -1,47 +1,22 @@
 import 'package:flutter/material.dart';
 
-import '../../data/app_store.dart';
 import '../../data/formatters.dart';
 import '../../models/models.dart';
-import '../../widgets/confirm_dialog.dart';
 import 'sets_table.dart';
 import '../../widgets/responsive.dart';
 
 /// Resumen de un entreno hecho: fecha, duración y, por cada ejercicio, sus
-/// series y el comentario. Desde aquí también se puede borrar.
+/// series y el comentario. Solo se puede ver: un entreno hecho no se borra.
 class WorkoutSummaryScreen extends StatelessWidget {
   const WorkoutSummaryScreen({super.key, required this.workout});
 
   final Workout workout;
 
-  Future<void> _delete(BuildContext context) async {
-    final ok = await confirmAction(
-      context,
-      title: '¿Borrar este entreno?',
-      message:
-          'Se borrará "${workout.name}" del ${dateWithYear(workout.date)}.',
-      confirmLabel: 'Borrar',
-      danger: true,
-    );
-    if (!ok || !context.mounted) return;
-    SessionScope.of(context).deleteWorkout(workout.id);
-    Navigator.of(context).pop();
-  }
-
   @override
   Widget build(BuildContext context) {
     final count = workout.exercises.length;
     return Scaffold(
-      appBar: AppBar(
-        title: Text(workout.name),
-        actions: [
-          IconButton(
-            tooltip: 'Borrar entreno',
-            onPressed: () => _delete(context),
-            icon: const Icon(Icons.delete_outline),
-          ),
-        ],
-      ),
+      appBar: AppBar(title: Text(workout.name)),
       body: ListView(
         padding: Responsive.padding(context, const EdgeInsets.all(16)),
         children: [

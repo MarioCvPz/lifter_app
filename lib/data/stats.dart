@@ -249,13 +249,26 @@ extension AppStoreStats on AppStore {
     return null;
   }
 
-  /// Entreno registrado el día [day], o null si ese día no entrenó. Sirve
-  /// para marcar el entreno del día como completado y abrir su resumen. Si
-  /// entrenó dos veces, el último.
+  /// Días de la semana de [now] (1 = lunes) que llevan punto en Inicio: los
+  /// de entreno del plan y los de descanso en los que entrenó igualmente.
+  Set<int> workoutWeekdays(DateTime now) => {
+    for (final day in plan?.days ?? const <PlanDay>[]) day.weekday,
+    for (var weekday = 1; weekday <= 7; weekday++)
+      if (doneWorkoutOn(
+            DateTime(now.year, now.month, now.day - now.weekday + weekday),
+          ) !=
+          null)
+        weekday,
+  };
+
+  /// Entreno que deja completado el día [day] (ver [Workout.planDay]): el
+  /// que se hizo ese día o el que se adelantó a ese día. Null si no hay.
+  /// Sirve para marcar el día como completado y abrir su resumen. Si hay
+  /// dos, el último.
   Workout? doneWorkoutOn(DateTime day) {
     // `workouts` va del más reciente al más antiguo.
     for (final w in workouts) {
-      if (DateUtils.isSameDay(w.date, day)) return w;
+      if (DateUtils.isSameDay(w.planDay, day)) return w;
     }
     return null;
   }

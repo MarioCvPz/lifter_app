@@ -140,24 +140,41 @@ class _LiveWorkoutScreenState extends State<LiveWorkoutScreen> {
     if (discard && mounted) Navigator.of(context).pop();
   }
 
+  /// Marca las series escritas pero sin ✓ (por si se le olvidó). Devuelve
+  /// false si alguna no es válida, después de avisar.
+  bool _markTypedSets() {
+    for (final item in _draft.exercises) {
+      final error = item.markTypedSets(_lastSetsOf(item.exercise));
+      if (error != null) {
+        setState(() {});
+        _showError('${item.exercise.name}: $error');
+        return false;
+      }
+    }
+    setState(() {});
+    return true;
+  }
+
   Future<void> _finish() async {
+    if (!_markTypedSets()) return;
     final error = _draft.finishError();
     if (error != null) {
       _showError(error);
       return;
     }
-    final minutes = await showFinishWorkoutSheet(
+    final save = await showFinishWorkoutSheet(
       context,
       draft: _draft,
       durationMin: _draft.durationMin(DateTime.now()),
     );
-    // null: ha pulsado "Seguir entrenando".
-    if (minutes == null || !mounted) return;
+    if (!save || !mounted) return;
     final now = DateTime.now();
     final workout = _draft.toWorkout(
       id: now.millisecondsSinceEpoch.toString(),
       date: WorkoutDraft.savedDate(widget.date, now),
-      durationMin: minutes,
+      // La duración la pone siempre el cronómetro.
+      durationMin: _draft.durationMin(now),
+      scheduledFor: WorkoutDraft.scheduledFor(widget.date, now),
     );
     final store = SessionScope.of(context);
     store.addWorkout(workout);

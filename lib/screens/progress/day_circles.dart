@@ -1,5 +1,3 @@
-import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
 
 import '../../data/week_summary.dart';
@@ -83,81 +81,42 @@ class _WeekRow extends StatelessWidget {
 }
 
 /// Círculo de un día: relleno ([fill]) o solo con borde ([border]), y con
-/// un icono o un texto pequeño dentro.
+/// un icono o un texto pequeño dentro. Sin los dos, solo se ve [child].
 class DayCircle extends StatelessWidget {
-  const DayCircle({
-    super.key,
-    this.fill,
-    this.border,
-    this.dashed = false,
-    this.child,
-  });
+  const DayCircle({super.key, this.fill, this.border, this.child});
 
   final Color? fill;
   final Color? border;
-
-  /// Borde discontinuo (entreno pendiente).
-  final bool dashed;
   final Widget? child;
 
   @override
   Widget build(BuildContext context) {
     final borderColor = border;
-    final circle = Container(
+    return Container(
       width: dayCircleSize,
       height: dayCircleSize,
       alignment: Alignment.center,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
         color: fill,
-        border: borderColor == null || dashed
+        border: borderColor == null
             ? null
             : Border.all(color: borderColor, width: 2),
       ),
       child: child,
     );
-    if (!dashed || borderColor == null) return circle;
-    return CustomPaint(
-      painter: _DashedCirclePainter(color: borderColor),
-      child: circle,
-    );
   }
-}
-
-/// Dibuja un círculo discontinuo: pequeños arcos con huecos entre ellos.
-class _DashedCirclePainter extends CustomPainter {
-  _DashedCirclePainter({required this.color});
-
-  final Color color;
-
-  static const _dashes = 10;
-  static const _stroke = 2.0;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final paint = Paint()
-      ..color = color
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = _stroke;
-    final rect = (Offset.zero & size).deflate(_stroke / 2);
-    const step = math.pi * 2 / _dashes;
-    for (var i = 0; i < _dashes; i++) {
-      // Cada trozo ocupa la mitad de su parte: la otra mitad es hueco.
-      canvas.drawArc(rect, i * step, step / 2, false, paint);
-    }
-  }
-
-  @override
-  bool shouldRepaint(_DashedCirclePainter old) => old.color != color;
 }
 
 /// Círculo del estado de entreno de un día. Es el único sitio que decide
-/// sus colores, para que Progreso y Entrenamientos se vean igual:
-/// hecho = relleno coral; pendiente = borde coral discontinuo;
-/// no hecho = borde apagado; descanso = punto gris.
+/// cómo se ve, para que Progreso y Entrenamientos sean iguales. Hay tres
+/// tipos:
+/// - completo: relleno coral;
+/// - incompleto (pendiente o no hecho): borde gris;
+/// - descanso: sin círculo.
 ///
-/// Sin [label] lleva ✓ (hecho) o "–" (no hecho). Con [label] (el número
-/// del día en Entrenamientos) lleva ese texto, y el descanso sale sin borde.
+/// Sin [label] (Progreso), el completo lleva ✓. Con [label] (el número del
+/// día en Entrenamientos) llevan ese número, y el descanso solo el número.
 class WorkoutStatusCircle extends StatelessWidget {
   const WorkoutStatusCircle({super.key, required this.status, this.label});
 
@@ -183,44 +142,14 @@ class WorkoutStatusCircle extends StatelessWidget {
             inside(Colors.white) ??
             const Icon(Icons.check, size: 18, color: Colors.white),
       ),
-      WorkoutDayStatus.pending => DayCircle(
-        border: AppTheme.coral,
-        dashed: true,
+      WorkoutDayStatus.pending || WorkoutDayStatus.missed => DayCircle(
+        border: scheme.outlineVariant,
         child: inside(scheme.onSurface),
       ),
-      WorkoutDayStatus.missed => DayCircle(
-        border: scheme.outlineVariant,
-        child:
-            inside(scheme.onSurfaceVariant) ??
-            Text('–', style: TextStyle(color: scheme.onSurfaceVariant)),
+      WorkoutDayStatus.rest => DayCircle(
+        child: inside(scheme.onSurfaceVariant),
       ),
-      WorkoutDayStatus.rest =>
-        text == null
-            ? const RestDot()
-            : DayCircle(child: inside(scheme.onSurfaceVariant)),
     };
-  }
-}
-
-/// Punto gris pequeño (día de descanso).
-class RestDot extends StatelessWidget {
-  const RestDot({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return SizedBox.square(
-      dimension: dayCircleSize,
-      child: Center(
-        child: Container(
-          width: 6,
-          height: 6,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            color: Theme.of(context).colorScheme.outline,
-          ),
-        ),
-      ),
-    );
   }
 }
 

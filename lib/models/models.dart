@@ -150,15 +150,28 @@ class Workout {
     required this.durationMin,
     required this.exercises,
     this.routineId,
+    this.scheduledFor,
   });
 
   final String id;
   final String name;
+
+  /// Cuándo se hizo de verdad. Es la que cuenta para la racha y las
+  /// estadísticas.
   final DateTime date;
   final int durationMin;
   final List<WorkoutExercise> exercises;
 
   final String? routineId;
+
+  /// Si se adelantó el entreno de un día futuro del plan, ese día (por
+  /// ejemplo, el jueves). Null en los demás casos. Los entrenos antiguos no
+  /// lo tienen.
+  final DateTime? scheduledFor;
+
+  /// Día del plan que este entreno deja como completado: el día al que se
+  /// adelantó o, si no, el día en que se hizo.
+  DateTime get planDay => scheduledFor ?? date;
 
   double get volumeKg => exercises.fold(
     0,
@@ -176,6 +189,7 @@ class Workout {
       for (final e in m['exercises'] as List)
         WorkoutExercise.fromMap(Map<String, dynamic>.from(e)),
     ],
+    scheduledFor: (m['scheduledFor'] as Timestamp?)?.toDate(),
   );
 
   Map<String, dynamic> toMap() => {
@@ -184,6 +198,8 @@ class Workout {
     'durationMin': durationMin,
     'exercises': [for (final e in exercises) e.toMap()],
     'routineId': ?routineId,
+    // Como `routineId`: solo se guarda si lo hay.
+    if (scheduledFor case final day?) 'scheduledFor': Timestamp.fromDate(day),
   };
 }
 
@@ -616,12 +632,12 @@ class UserProfile {
 
   /// Límites del objetivo de pasos que puede poner el usuario.
   static const minStepsGoal = 1000;
-  static const maxStepsGoal = 50000;
+  static const maxStepsGoal = 25000;
 
   /// Mensaje de error si [goal] no es un objetivo de pasos válido, o null.
   static String? validateStepsGoal(int goal) {
     if (goal < minStepsGoal || goal > maxStepsGoal) {
-      return 'El objetivo tiene que estar entre 1.000 y 50.000 pasos.';
+      return 'El objetivo tiene que estar entre 1.000 y 25.000 pasos.';
     }
     return null;
   }
