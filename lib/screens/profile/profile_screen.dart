@@ -14,6 +14,7 @@ import 'body_weight_card.dart';
 import 'edit_profile_screen.dart';
 import 'my_trainer_card.dart';
 import 'training_settings.dart';
+import '../../widgets/responsive.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -58,7 +59,10 @@ class ProfileScreen extends StatelessWidget {
     return Scaffold(
       appBar: const BrandAppBar(title: 'Perfil', help: HelpTopic.profile),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
+        padding: Responsive.padding(
+          context,
+          const EdgeInsets.fromLTRB(16, 16, 16, 24),
+        ),
         children: [
           // Solo entrenadores y admins: pasar al modo entrenador.
           if (store.isTrainer) ...[

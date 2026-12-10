@@ -7,6 +7,7 @@ import '../../theme/app_theme.dart';
 import '../../widgets/brand.dart';
 import '../../widgets/help.dart';
 import 'routine_widgets.dart';
+import '../../widgets/responsive.dart';
 
 class RoutinesScreen extends StatefulWidget {
   const RoutinesScreen({super.key});
@@ -74,7 +75,10 @@ class _RoutinesScreenState extends State<RoutinesScreen> {
       floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
       floatingActionButton: _CreateButton(onTap: () => _createRoutine(store)),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 8, 16, 96),
+        padding: Responsive.padding(
+          context,
+          const EdgeInsets.fromLTRB(16, 8, 16, 96),
+        ),
         children: [
           TextField(
             controller: _query,

@@ -7,6 +7,7 @@ import '../../models/models.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/log_value_sheet.dart';
 import 'weight_chart.dart';
+import '../../widgets/responsive.dart';
 
 /// Historial de peso: gráfico grande, botón "+ Registrar peso" y la lista de
 /// registros (del más reciente al más antiguo). Un registro se borra
@@ -22,7 +23,10 @@ class WeightHistoryScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: const Text('Peso corporal')),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+        padding: Responsive.padding(
+          context,
+          const EdgeInsets.fromLTRB(16, 8, 16, 24),
+        ),
         children: [
           if (weights.isNotEmpty)
             Card(

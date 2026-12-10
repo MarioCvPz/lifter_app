@@ -12,6 +12,18 @@
 
 LiFTeR+ es una app para entrenar con un plan hecho a tu medida, registrar los entrenos en directo y controlar la nutrición. Hay tres roles: **usuarios**, **entrenadores** (asignan rutinas y siguen a sus usuarios) y **administradores** (gestionan roles y catálogo). Está hecha con Flutter, usa Firebase como backend y la interfaz va en español con tema oscuro.
 
+## Descargar
+
+<p align="center">
+  <a href="https://github.com/MarioCvPz/lifter_app/releases/latest/download/LiFTeR.apk"><img src="https://img.shields.io/badge/Descargar_APK-Android-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Descargar APK para Android"></a>
+  <a href="https://lifter-63e9e.web.app"><img src="https://img.shields.io/badge/Abrir_versión_web-Navegador-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Abrir la versión web"></a>
+</p>
+
+- **Android:** descarga [`LiFTeR.apk`](https://github.com/MarioCvPz/lifter_app/releases/latest/download/LiFTeR.apk) desde el móvil, ábrelo y pulsa **Instalar**. Necesita Android 7.0 o superior. Como la app no está en Google Play, Android pedirá permiso para instalar apps de origen desconocido.
+- **Web:** abre [lifter-63e9e.web.app](https://lifter-63e9e.web.app) en cualquier navegador, sin instalar nada.
+
+Todas las versiones están en [Releases](https://github.com/MarioCvPz/lifter_app/releases).
+
 ## Funcionalidades
 
 - **Login:** con correo y contraseña o con Google, y recuperación de contraseña.

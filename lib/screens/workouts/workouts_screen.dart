@@ -8,6 +8,7 @@ import '../../widgets/help.dart';
 import '../home/day_workout_card.dart';
 import 'live_workout_screen.dart';
 import 'week_days_strip.dart';
+import '../../widgets/responsive.dart';
 
 /// Pestaña Entrenamientos: la semana con el estado de cada día (hecho, no
 /// hecho, pendiente o descanso) y la tarjeta del día elegido. Un día hecho
@@ -68,6 +69,7 @@ class _WorkoutsScreenState extends State<WorkoutsScreen> {
         title: 'Entrenamientos',
         help: HelpTopic.workouts,
       ),
+      floatingActionButtonLocation: const ContentEndFabLocation(),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () {
           Navigator.of(
@@ -78,7 +80,10 @@ class _WorkoutsScreenState extends State<WorkoutsScreen> {
         label: const Text('Registrar'),
       ),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 8, 16, 88),
+        padding: Responsive.padding(
+          context,
+          const EdgeInsets.fromLTRB(16, 8, 16, 88),
+        ),
         children: [
           WeekDaysStrip(
             summary: summary,

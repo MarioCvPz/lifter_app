@@ -9,6 +9,7 @@ import '../../widgets/confirm_dialog.dart';
 import '../../widgets/help.dart';
 import 'catalog_screens.dart';
 import 'role_menu.dart';
+import '../../widgets/responsive.dart';
 
 class AdminScreen extends StatefulWidget {
   const AdminScreen({super.key});
@@ -102,12 +103,14 @@ class _AdminScreenState extends State<AdminScreen> {
             ],
           ),
         ),
-        body: TabBarView(
-          children: [
-            _loadingOr(_summaryTab),
-            _loadingOr(_usersTab),
-            const _CatalogTab(),
-          ],
+        body: ResponsiveBody(
+          child: TabBarView(
+            children: [
+              _loadingOr(_summaryTab),
+              _loadingOr(_usersTab),
+              const _CatalogTab(),
+            ],
+          ),
         ),
       ),
     );

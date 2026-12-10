@@ -13,6 +13,7 @@ import '../onboarding/steps/physical_step.dart';
 import 'save_training_profile.dart';
 import 'steps_goal_step.dart';
 import 'training_settings.dart';
+import '../../widgets/responsive.dart';
 
 /// Formulario para editar el perfil. Reutiliza las preguntas del
 /// cuestionario inicial, cada una dentro de una tarjeta plegable con su
@@ -123,7 +124,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
         ],
       ),
       body: ListView(
-        padding: const EdgeInsets.all(16),
+        padding: Responsive.padding(context, const EdgeInsets.all(16)),
         children: [
           _Header(profile: _draft),
           const SizedBox(height: 16),

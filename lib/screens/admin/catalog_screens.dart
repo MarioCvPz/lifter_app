@@ -5,6 +5,7 @@ import '../../data/catalog.dart';
 import '../../models/models.dart';
 import '../onboarding/steps/injuries_step.dart';
 import '../routines/routine_widgets.dart';
+import '../../widgets/responsive.dart';
 
 void _snack(BuildContext context, String? error, String ok) {
   ScaffoldMessenger.of(
@@ -70,13 +71,17 @@ class _CatalogListState<T> extends State<_CatalogList<T>> {
 
     return Scaffold(
       appBar: AppBar(title: Text(widget.title)),
+      floatingActionButtonLocation: const ContentEndFabLocation(),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: widget.onAdd,
         icon: const Icon(Icons.add),
         label: const Text('Añadir'),
       ),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 16, 16, 88),
+        padding: Responsive.padding(
+          context,
+          const EdgeInsets.fromLTRB(16, 16, 16, 88),
+        ),
         children: [
           TextField(
             onChanged: (v) => setState(() => _q = v),

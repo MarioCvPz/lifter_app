@@ -14,6 +14,7 @@ import 'exercise_picker.dart';
 import 'finish_workout_sheet.dart';
 import 'live_workout_header.dart';
 import 'rest_timer.dart';
+import '../../widgets/responsive.dart';
 
 /// Empieza el entreno de [workout] para el día [date] (hoy o un día pasado
 /// que no se hizo). Con [replace], sustituye a la pantalla actual (la vista
@@ -346,7 +347,10 @@ class _LiveWorkoutScreenState extends State<LiveWorkoutScreen> {
       ),
       bottomNavigationBar: _restBar(),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
+        padding: Responsive.padding(
+          context,
+          const EdgeInsets.fromLTRB(16, 16, 16, 32),
+        ),
         children: [
           WorkoutSummaryHeader(name: _draft.name, summary: _draft.summary),
           const SizedBox(height: 16),

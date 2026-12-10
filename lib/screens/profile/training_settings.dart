@@ -9,6 +9,7 @@ import '../onboarding/steps/equipment_step.dart';
 import '../onboarding/steps/injuries_step.dart';
 import 'save_training_profile.dart';
 import 'steps_goal_step.dart';
+import '../../widgets/responsive.dart';
 
 /// Opciones de "Ajustes de entrenamiento". Cada una abre la misma pantalla
 /// del cuestionario (su widget de paso) con un botón "Guardar". El
@@ -154,32 +155,39 @@ class _TrainingSettingScreenState extends State<TrainingSettingScreen> {
     final message = _error;
     return Scaffold(
       appBar: AppBar(title: Text(widget.setting.label)),
-      body: ListView(padding: const EdgeInsets.all(20), children: [_step()]),
-      bottomNavigationBar: SafeArea(
-        minimum: const EdgeInsets.fromLTRB(20, 8, 20, 16),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            if (message != null)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 8),
-                child: Text(
-                  message,
-                  textAlign: TextAlign.center,
-                  style: TextStyle(color: Theme.of(context).colorScheme.error),
+      body: ListView(
+        padding: Responsive.padding(context, const EdgeInsets.all(20)),
+        children: [_step()],
+      ),
+      bottomNavigationBar: ResponsiveBar(
+        child: SafeArea(
+          minimum: const EdgeInsets.fromLTRB(20, 8, 20, 16),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (message != null)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 8),
+                  child: Text(
+                    message,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      color: Theme.of(context).colorScheme.error,
+                    ),
+                  ),
                 ),
+              FilledButton(
+                onPressed: _saving ? null : _save,
+                child: _saving
+                    ? const SizedBox.square(
+                        dimension: 20,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    : const Text('Guardar'),
               ),
-            FilledButton(
-              onPressed: _saving ? null : _save,
-              child: _saving
-                  ? const SizedBox.square(
-                      dimension: 20,
-                      child: CircularProgressIndicator(strokeWidth: 2),
-                    )
-                  : const Text('Guardar'),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

@@ -7,6 +7,7 @@ import '../../widgets/help.dart';
 import '../../widgets/mode_switch.dart';
 import 'client_screen.dart';
 import 'client_widgets.dart';
+import '../../widgets/responsive.dart';
 
 /// Pestaña "Clientes" del modo entrenador: "Mis clientes" con el resumen,
 /// el aviso de solicitudes, el buscador, los filtros y un cliente por fila
@@ -42,7 +43,10 @@ class _ClientsScreenState extends State<ClientsScreen> {
         child: RefreshIndicator(
           onRefresh: store.loadClientOverviews,
           child: ListView(
-            padding: const EdgeInsets.fromLTRB(16, 12, 16, 96),
+            padding: Responsive.padding(
+              context,
+              const EdgeInsets.fromLTRB(16, 12, 16, 96),
+            ),
             children: [
               const ModeSwitch(),
               const SizedBox(height: 16),

@@ -9,6 +9,7 @@ import '../../widgets/help.dart';
 import 'day_workout_card.dart';
 import 'today_strip.dart';
 import 'week_strip.dart';
+import '../../widgets/responsive.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key, this.onOpenNutrition});
@@ -39,7 +40,10 @@ class _HomeScreenState extends State<HomeScreen> {
     return Scaffold(
       appBar: const BrandAppBar(title: 'Inicio', help: HelpTopic.home),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+        padding: Responsive.padding(
+          context,
+          const EdgeInsets.fromLTRB(16, 8, 16, 24),
+        ),
         children: [
           Text(
             'Hola, ${store.user?.name ?? 'atleta'}',

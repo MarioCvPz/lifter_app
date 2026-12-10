@@ -5,6 +5,7 @@ import '../../widgets/brand.dart';
 import '../../widgets/help.dart';
 import '../../widgets/mode_switch.dart';
 import 'trainer_code_card.dart';
+import '../../widgets/responsive.dart';
 
 /// "Mi perfil de entrenador": nombre, el código (copiar y generar otro) y
 /// el selector para volver al modo usuario.
@@ -23,7 +24,10 @@ class TrainerProfileScreen extends StatelessWidget {
         help: HelpTopic.trainer,
       ),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 16, 16, 96),
+        padding: Responsive.padding(
+          context,
+          const EdgeInsets.fromLTRB(16, 16, 16, 96),
+        ),
         children: [
           const ModeSwitch(),
           const SizedBox(height: 20),

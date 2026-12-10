@@ -5,6 +5,7 @@ import '../../data/formatters.dart';
 import '../../models/models.dart';
 import '../../widgets/confirm_dialog.dart';
 import 'sets_table.dart';
+import '../../widgets/responsive.dart';
 
 /// Resumen de un entreno hecho: fecha, duración y, por cada ejercicio, sus
 /// series y el comentario. Desde aquí también se puede borrar.
@@ -42,7 +43,7 @@ class WorkoutSummaryScreen extends StatelessWidget {
         ],
       ),
       body: ListView(
-        padding: const EdgeInsets.all(16),
+        padding: Responsive.padding(context, const EdgeInsets.all(16)),
         children: [
           Text(
             '${dateWithYear(workout.date)} · ${workout.durationMin} min · '

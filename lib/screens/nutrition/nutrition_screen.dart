@@ -9,6 +9,7 @@ import '../../widgets/help.dart';
 import 'food_catalog_screen.dart';
 import 'food_category_icon.dart';
 import 'macro_summary_card.dart';
+import '../../widgets/responsive.dart';
 
 /// Pantalla de Nutrición: día elegido, resumen de calorías y macros, y lo
 /// que se ha comido ese día. Los alimentos se añaden desde el catálogo
@@ -54,6 +55,7 @@ class _NutritionScreenState extends State<NutritionScreen> {
 
     return Scaffold(
       appBar: const BrandAppBar(title: 'Nutrición', help: HelpTopic.nutrition),
+      floatingActionButtonLocation: const ContentEndFabLocation(),
       floatingActionButton: FloatingActionButton.extended(
         // Sin animación Hero: las pestañas viven a la vez en un IndexedStack
         // y Entrenos ya tiene otro botón flotante con la etiqueta por defecto.
@@ -65,7 +67,10 @@ class _NutritionScreenState extends State<NutritionScreen> {
       ),
       body: ListView(
         // Abajo deja sitio para que el botón no tape el último registro.
-        padding: const EdgeInsets.fromLTRB(16, 16, 16, 88),
+        padding: Responsive.padding(
+          context,
+          const EdgeInsets.fromLTRB(16, 16, 16, 88),
+        ),
         children: [
           _DaySelector(
             label: _dayLabel(),

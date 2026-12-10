@@ -9,6 +9,7 @@ import 'client_summary_tab.dart';
 import 'client_targets_tab.dart';
 import 'client_widgets.dart';
 import 'trainer_actions.dart';
+import '../../widgets/responsive.dart';
 
 /// Pestañas de la ficha de un cliente, en orden.
 enum ClientTab {
@@ -153,21 +154,23 @@ class _ClientScreenState extends State<ClientScreen>
           ],
         ),
       ),
-      body: TabBarView(
-        controller: _tabs,
-        children: [
-          ClientSummaryTab(
-            client: client,
-            assigned: [
-              for (final a in store.assignedByMe)
-                if (a.userId == client.uid) a,
-            ],
-            onAssign: () => assignRoutineTo(context, client.user),
-          ),
-          ClientPlanTab(client: client.user),
-          ClientTargetsTab(client: client.user),
-          ClientNotesTab(client: client),
-        ],
+      body: ResponsiveBody(
+        child: TabBarView(
+          controller: _tabs,
+          children: [
+            ClientSummaryTab(
+              client: client,
+              assigned: [
+                for (final a in store.assignedByMe)
+                  if (a.userId == client.uid) a,
+              ],
+              onAssign: () => assignRoutineTo(context, client.user),
+            ),
+            ClientPlanTab(client: client.user),
+            ClientTargetsTab(client: client.user),
+            ClientNotesTab(client: client),
+          ],
+        ),
       ),
     );
   }

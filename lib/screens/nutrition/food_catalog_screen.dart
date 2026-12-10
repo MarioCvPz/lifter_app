@@ -5,6 +5,7 @@ import '../../data/catalog.dart';
 import '../../models/models.dart';
 import 'add_food_sheet.dart';
 import 'food_category_icon.dart';
+import '../../widgets/responsive.dart';
 
 /// Catálogo de alimentos: buscador, filtros por categoría y lista. Al tocar
 /// un alimento se eligen los gramos y se apunta en [day]. La pantalla sigue
@@ -79,39 +80,41 @@ class _FoodCatalogScreenState extends State<FoodCatalogScreen> {
 
     return Scaffold(
       appBar: AppBar(title: Text('Añadir alimento · ${widget.dayLabel}')),
-      body: Column(
-        children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
-            child: TextField(
-              controller: _query,
-              onChanged: (_) => setState(() {}),
-              decoration: InputDecoration(
-                hintText: 'Buscar alimento',
-                prefixIcon: const Icon(Icons.search),
-                suffixIcon: _query.text.isEmpty
-                    ? null
-                    : IconButton(
-                        tooltip: 'Borrar búsqueda',
-                        icon: const Icon(Icons.clear),
-                        onPressed: () => setState(() => _query.clear()),
-                      ),
+      body: ResponsiveBody(
+        child: Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+              child: TextField(
+                controller: _query,
+                onChanged: (_) => setState(() {}),
+                decoration: InputDecoration(
+                  hintText: 'Buscar alimento',
+                  prefixIcon: const Icon(Icons.search),
+                  suffixIcon: _query.text.isEmpty
+                      ? null
+                      : IconButton(
+                          tooltip: 'Borrar búsqueda',
+                          icon: const Icon(Icons.clear),
+                          onPressed: () => setState(() => _query.clear()),
+                        ),
+                ),
               ),
             ),
-          ),
-          _CategoryFilters(
-            categories: foodCategoriesIn(store.foods),
-            selected: _category,
-            onSelected: (c) => setState(() => _category = c),
-          ),
-          Expanded(
-            child: _FoodList(
-              foods: foods,
-              catalogEmpty: store.foods.isEmpty,
-              onTap: (food) => _add(store, food),
+            _CategoryFilters(
+              categories: foodCategoriesIn(store.foods),
+              selected: _category,
+              onSelected: (c) => setState(() => _category = c),
             ),
-          ),
-        ],
+            Expanded(
+              child: _FoodList(
+                foods: foods,
+                catalogEmpty: store.foods.isEmpty,
+                onTap: (food) => _add(store, food),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

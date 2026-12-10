@@ -13,6 +13,7 @@ import 'steps/goal_step.dart';
 import 'steps/injuries_step.dart';
 import 'steps/personal_step.dart';
 import 'steps/physical_step.dart';
+import '../../widgets/responsive.dart';
 
 /// Cuestionario inicial. Las respuestas se guardan en [_draft] y no llegan
 /// a Firestore hasta pulsar "Empezar".
@@ -128,16 +129,18 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     final plan = _plan;
     return Scaffold(
       body: SafeArea(
-        child: plan == null
-            ? _questions()
-            : PlanView(
-                profile: _draft,
-                plan: plan,
-                saving: _saving,
-                error: _error,
-                onStart: () => _start(plan),
-                onChangeAnswers: _changeAnswers,
-              ),
+        child: ResponsiveBody(
+          child: plan == null
+              ? _questions()
+              : PlanView(
+                  profile: _draft,
+                  plan: plan,
+                  saving: _saving,
+                  error: _error,
+                  onStart: () => _start(plan),
+                  onChangeAnswers: _changeAnswers,
+                ),
+        ),
       ),
     );
   }

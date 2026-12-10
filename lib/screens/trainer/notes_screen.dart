@@ -5,6 +5,7 @@ import '../../data/client_overview.dart';
 import '../../widgets/brand.dart';
 import 'client_notes.dart';
 import 'client_screen.dart';
+import '../../widgets/responsive.dart';
 
 /// Pestaña "Notas" del modo entrenador: las notas de todos los clientes,
 /// primero las no leídas. Al tocar una se abre la pestaña Notas de la
@@ -21,7 +22,10 @@ class NotesScreen extends StatelessWidget {
       body: RefreshIndicator(
         onRefresh: store.loadClientOverviews,
         child: ListView(
-          padding: const EdgeInsets.fromLTRB(16, 16, 16, 96),
+          padding: Responsive.padding(
+            context,
+            const EdgeInsets.fromLTRB(16, 16, 16, 96),
+          ),
           children: [
             if (notes.isEmpty)
               const Padding(

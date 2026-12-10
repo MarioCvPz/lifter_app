@@ -7,6 +7,7 @@ import 'clients_screen.dart';
 import 'link_requests_tab.dart';
 import 'notes_screen.dart';
 import 'trainer_profile_screen.dart';
+import '../../widgets/responsive.dart';
 
 /// Modo entrenador: su propia barra de navegación (solo iconos) con
 /// Clientes, Solicitudes, Notas y Mi perfil de entrenador. Es como
@@ -48,7 +49,7 @@ class _TrainerShellState extends State<TrainerShell> {
       ClientsScreen(onOpenRequests: () => _select(_requestsIndex)),
       Scaffold(
         appBar: const BrandAppBar(title: 'Solicitudes'),
-        body: LinkRequestsTab(store: store),
+        body: ResponsiveBody(child: LinkRequestsTab(store: store)),
       ),
       const NotesScreen(),
       const TrainerProfileScreen(),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../data/workout_draft.dart';
+import '../../widgets/responsive.dart';
 
 /// Devuelve los segundos elegidos, o null. El interruptor avisa al momento
 /// con [onAutoRestChanged].
@@ -108,33 +109,42 @@ class RestTimerBar extends StatelessWidget {
             LinearProgressIndicator(
               value: totalSeconds == 0 ? 0 : remainingSeconds / totalSeconds,
             ),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-              child: Row(
-                children: [
-                  const Icon(Icons.timer_outlined),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: Text(
-                      'Descanso ${formatRest(remainingSeconds)}',
-                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        fontFeatures: const [FontFeature.tabularFigures()],
+            // En una ventana ancha, los controles no se separan de más.
+            ResponsiveBar(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 8,
+                ),
+                child: Row(
+                  children: [
+                    const Icon(Icons.timer_outlined),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        'Descanso ${formatRest(remainingSeconds)}',
+                        style: Theme.of(context).textTheme.titleMedium
+                            ?.copyWith(
+                              fontFeatures: const [
+                                FontFeature.tabularFigures(),
+                              ],
+                            ),
                       ),
                     ),
-                  ),
-                  TextButton(
-                    onPressed: onSubtract,
-                    child: const Text('−${RestCountdown.step} s'),
-                  ),
-                  TextButton(
-                    onPressed: onAdd,
-                    child: const Text('+${RestCountdown.step} s'),
-                  ),
-                  FilledButton.tonal(
-                    onPressed: onSkip,
-                    child: const Text('Saltar'),
-                  ),
-                ],
+                    TextButton(
+                      onPressed: onSubtract,
+                      child: const Text('−${RestCountdown.step} s'),
+                    ),
+                    TextButton(
+                      onPressed: onAdd,
+                      child: const Text('+${RestCountdown.step} s'),
+                    ),
+                    FilledButton.tonal(
+                      onPressed: onSkip,
+                      child: const Text('Saltar'),
+                    ),
+                  ],
+                ),
               ),
             ),
           ],

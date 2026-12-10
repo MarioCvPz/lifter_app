@@ -11,6 +11,7 @@ import 'score_card.dart';
 import 'steps_weight_cards.dart';
 import 'week_selector.dart';
 import 'workout_week_card.dart';
+import '../../widgets/responsive.dart';
 
 /// Pestaña Progreso ("Mi semana"), de arriba abajo: título con el selector
 /// de semana, nota de la semana, entrenos, nutrición, y pasos y peso.
@@ -41,7 +42,10 @@ class _ProgressScreenState extends State<ProgressScreen> {
     return Scaffold(
       appBar: const BrandAppBar(title: 'Progreso', help: HelpTopic.progress),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+        padding: Responsive.padding(
+          context,
+          const EdgeInsets.fromLTRB(16, 8, 16, 24),
+        ),
         children: [
           Row(
             children: [

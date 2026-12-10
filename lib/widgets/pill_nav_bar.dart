@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../theme/app_theme.dart';
+import 'responsive.dart';
 
 /// Una pestaña de [PillNavBar]. Si [badge] es mayor que 0, se ve un globo
 /// con el número sobre el icono.
@@ -41,33 +42,36 @@ class PillNavBar extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     return SafeArea(
       minimum: const EdgeInsets.fromLTRB(16, 0, 16, 12),
-      child: Container(
-        height: 64,
-        padding: const EdgeInsets.symmetric(horizontal: 4),
-        decoration: BoxDecoration(
-          color: scheme.surfaceContainer,
-          borderRadius: BorderRadius.circular(99),
-          boxShadow: const [
-            BoxShadow(
-              color: Color(0xB3000000),
-              blurRadius: 32,
-              offset: Offset(0, 12),
-              spreadRadius: -8,
-            ),
-          ],
-        ),
-        child: Row(
-          children: [
-            for (var i = 0; i < items.length; i++)
-              Expanded(
-                child: _NavButton(
-                  item: items[i],
-                  selected: i == selectedIndex,
-                  showLabel: showLabels,
-                  onTap: () => onSelected(i),
-                ),
+      child: ResponsiveBar(
+        maxWidth: Responsive.navMaxWidth,
+        child: Container(
+          height: 64,
+          padding: const EdgeInsets.symmetric(horizontal: 4),
+          decoration: BoxDecoration(
+            color: scheme.surfaceContainer,
+            borderRadius: BorderRadius.circular(99),
+            boxShadow: const [
+              BoxShadow(
+                color: Color(0xB3000000),
+                blurRadius: 32,
+                offset: Offset(0, 12),
+                spreadRadius: -8,
               ),
-          ],
+            ],
+          ),
+          child: Row(
+            children: [
+              for (var i = 0; i < items.length; i++)
+                Expanded(
+                  child: _NavButton(
+                    item: items[i],
+                    selected: i == selectedIndex,
+                    showLabel: showLabels,
+                    onTap: () => onSelected(i),
+                  ),
+                ),
+            ],
+          ),
         ),
       ),
     );
