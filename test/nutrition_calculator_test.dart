@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:lifter_app/data/nutrition_calculator.dart';
+import 'package:lifter_app/data/nutrition/nutrition_calculator.dart';
 import 'package:lifter_app/models/models.dart';
 
 /// La fecha de nacimiento se calcula desde hoy para que la edad no cambie.

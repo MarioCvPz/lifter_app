@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../data/workout_draft.dart';
+import '../../data/workouts/workout_draft.dart';
 
 /// Resumen antes de guardar. Devuelve true con "Guardar" y false si sigue
 /// entrenando (o la cierra). La duración no se escribe: la pone el

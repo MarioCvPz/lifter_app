@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import '../../data/coach_plan.dart';
+import '../../data/trainer/coach_plan.dart';
 import '../../models/models.dart';
 
 /// Diálogo para que el entrenador cambie las series, repeticiones,

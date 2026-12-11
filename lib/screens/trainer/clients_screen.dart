@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import '../../data/app_store.dart';
-import '../../data/client_overview.dart';
+import '../../data/store/app_store.dart';
+import '../../data/trainer/client_overview.dart';
 import '../../widgets/help.dart';
 import '../../widgets/mode_switch.dart';
 import 'client_screen.dart';

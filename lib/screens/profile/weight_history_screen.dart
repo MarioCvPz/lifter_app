@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
-import '../../data/app_store.dart';
-import '../../data/formatters.dart';
-import '../../data/stats.dart';
+import '../../data/store/app_store.dart';
+import '../../data/common/formatters.dart';
+import '../../data/progress/stats.dart';
 import '../../models/models.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/log_value_sheet.dart';

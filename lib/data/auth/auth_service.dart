@@ -3,7 +3,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:google_sign_in/google_sign_in.dart';
 
-import '../models/models.dart';
+import '../../models/models.dart';
 
 /// Al crear una cuenta guarda también su perfil en `users/{uid}`. Los
 /// métodos devuelven null si va bien o el mensaje de error.

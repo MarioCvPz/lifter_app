@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../data/app_store.dart';
+import '../data/store/app_store.dart';
 
 /// Selector "Usuario | Entrenador" (dos botones en forma de píldora). Solo
 /// lo ven los entrenadores y admins; para el resto no ocupa nada. Al

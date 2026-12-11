@@ -1,4 +1,4 @@
-import '../models/models.dart';
+import '../../models/models.dart';
 
 /// Estadísticas de un usuario en las últimas [weeks] semanas (la última, de
 /// lunes a hoy). Para la ficha de cliente y los informes. No lee de Firestore.

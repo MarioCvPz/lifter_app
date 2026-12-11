@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../../data/app_store.dart';
-import '../../data/client_overview.dart';
+import '../../data/store/app_store.dart';
+import '../../data/trainer/client_overview.dart';
 import '../../widgets/brand.dart';
 import 'client_notes.dart';
 import 'client_screen.dart';

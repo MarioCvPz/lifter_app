@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import '../../data/app_store.dart';
-import '../../data/formatters.dart';
-import '../../data/nutrition_calculator.dart';
+import '../../data/store/app_store.dart';
+import '../../data/common/formatters.dart';
+import '../../data/nutrition/nutrition_calculator.dart';
 import '../../models/models.dart';
 
 /// Pestaña "Objetivos" de la ficha de un cliente: calorías (1.000–5.000)

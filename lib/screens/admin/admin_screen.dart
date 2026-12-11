@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../../data/app_store.dart';
-import '../../data/catalog.dart';
+import '../../data/store/app_store.dart';
+import '../../data/catalog/catalog.dart';
 import '../../models/models.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/brand.dart';
@@ -386,6 +386,7 @@ class _CatalogTab extends StatelessWidget {
     final messenger = ScaffoldMessenger.of(context);
     final seed = await CatalogSeed.load();
     final count = seed.foods.length;
+    final legacy = store.legacySeedFoods(seed).length;
     if (!context.mounted) return;
     final ok = await showDialog<bool>(
       context: context,
@@ -393,8 +394,10 @@ class _CatalogTab extends StatelessWidget {
         title: const Text('¿Actualizar alimentos?'),
         content: Text(
           'Se subirán $count alimentos. Los que ya existen con el mismo id '
-          'se sobrescriben; los que has creado a mano, los ejercicios y las '
-          'plantillas no se tocan.',
+          'se sobrescriben'
+          '${legacy > 0 ? ' y se borrarán $legacy con el id antiguo (f1, f2…)' : ''}'
+          '; los que has creado a mano, los ejercicios y las plantillas no '
+          'se tocan.',
         ),
         actions: [
           TextButton(

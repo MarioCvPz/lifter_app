@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../data/week_summary.dart';
+import '../../data/progress/week_summary.dart';
 import '../../models/models.dart';
 import '../../theme/app_theme.dart';
 

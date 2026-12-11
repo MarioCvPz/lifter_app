@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../../data/app_store.dart';
-import '../../data/catalog.dart';
+import '../../data/store/app_store.dart';
+import '../../data/catalog/catalog.dart';
 import '../../models/models.dart';
 import 'add_food_sheet.dart';
 import 'food_category_icon.dart';

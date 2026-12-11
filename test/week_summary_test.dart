@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:lifter_app/data/week_summary.dart';
+import 'package:lifter_app/data/progress/week_summary.dart';
 import 'package:lifter_app/models/models.dart';
 
 import 'helpers.dart';

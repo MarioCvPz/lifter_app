@@ -1043,7 +1043,7 @@
   ],
   "foods": [
     {
-      "id": "f1",
+      "id": "pechuga_de_pollo",
       "name": "Pechuga de pollo",
       "category": "meat",
       "kcalPer100": 110,
@@ -1052,7 +1052,7 @@
       "fatPer100": 1.5
     },
     {
-      "id": "f7",
+      "id": "muslo_de_pollo_sin_piel",
       "name": "Muslo de pollo sin piel",
       "category": "meat",
       "kcalPer100": 121,
@@ -1061,7 +1061,7 @@
       "fatPer100": 4.1
     },
     {
-      "id": "f8",
+      "id": "pechuga_de_pavo",
       "name": "Pechuga de pavo",
       "category": "meat",
       "kcalPer100": 107,
@@ -1070,7 +1070,7 @@
       "fatPer100": 1
     },
     {
-      "id": "f9",
+      "id": "ternera_magra_filete",
       "name": "Ternera magra (filete)",
       "category": "meat",
       "kcalPer100": 131,
@@ -1079,7 +1079,7 @@
       "fatPer100": 5.1
     },
     {
-      "id": "f10",
+      "id": "carne_picada_de_vacuno_15_grasa",
       "name": "Carne picada de vacuno (15 % grasa)",
       "category": "meat",
       "kcalPer100": 215,
@@ -1088,7 +1088,7 @@
       "fatPer100": 15
     },
     {
-      "id": "f11",
+      "id": "lomo_de_cerdo",
       "name": "Lomo de cerdo",
       "category": "meat",
       "kcalPer100": 143,
@@ -1097,7 +1097,7 @@
       "fatPer100": 6.3
     },
     {
-      "id": "f12",
+      "id": "solomillo_de_cerdo",
       "name": "Solomillo de cerdo",
       "category": "meat",
       "kcalPer100": 120,
@@ -1106,7 +1106,7 @@
       "fatPer100": 3.5
     },
     {
-      "id": "f13",
+      "id": "conejo",
       "name": "Conejo",
       "category": "meat",
       "kcalPer100": 136,
@@ -1115,7 +1115,7 @@
       "fatPer100": 5.6
     },
     {
-      "id": "f14",
+      "id": "jamon_serrano",
       "name": "Jamón serrano",
       "category": "meat",
       "kcalPer100": 241,
@@ -1124,7 +1124,7 @@
       "fatPer100": 13
     },
     {
-      "id": "f15",
+      "id": "jamon_cocido",
       "name": "Jamón cocido",
       "category": "meat",
       "kcalPer100": 107,
@@ -1133,7 +1133,7 @@
       "fatPer100": 3.2
     },
     {
-      "id": "f16",
+      "id": "pechuga_de_pavo_en_lonchas",
       "name": "Pechuga de pavo en lonchas",
       "category": "meat",
       "kcalPer100": 95,
@@ -1142,7 +1142,7 @@
       "fatPer100": 1.5
     },
     {
-      "id": "f17",
+      "id": "chorizo",
       "name": "Chorizo",
       "category": "meat",
       "kcalPer100": 455,
@@ -1151,7 +1151,7 @@
       "fatPer100": 39
     },
     {
-      "id": "f18",
+      "id": "salmon",
       "name": "Salmón",
       "category": "fish",
       "kcalPer100": 208,
@@ -1160,7 +1160,7 @@
       "fatPer100": 13.4
     },
     {
-      "id": "f19",
+      "id": "merluza",
       "name": "Merluza",
       "category": "fish",
       "kcalPer100": 82,
@@ -1169,7 +1169,7 @@
       "fatPer100": 1.3
     },
     {
-      "id": "f20",
+      "id": "atun_al_natural_lata",
       "name": "Atún al natural (lata)",
       "category": "fish",
       "kcalPer100": 111,
@@ -1178,7 +1178,7 @@
       "fatPer100": 1
     },
     {
-      "id": "f21",
+      "id": "atun_en_aceite_escurrido_lata",
       "name": "Atún en aceite escurrido (lata)",
       "category": "fish",
       "kcalPer100": 198,
@@ -1187,7 +1187,7 @@
       "fatPer100": 8.2
     },
     {
-      "id": "f22",
+      "id": "bacalao_fresco",
       "name": "Bacalao fresco",
       "category": "fish",
       "kcalPer100": 82,
@@ -1196,7 +1196,7 @@
       "fatPer100": 0.7
     },
     {
-      "id": "f23",
+      "id": "sardinas_en_aceite_lata",
       "name": "Sardinas en aceite (lata)",
       "category": "fish",
       "kcalPer100": 208,
@@ -1205,7 +1205,7 @@
       "fatPer100": 11.5
     },
     {
-      "id": "f24",
+      "id": "gambas_y_langostinos",
       "name": "Gambas y langostinos",
       "category": "fish",
       "kcalPer100": 85,
@@ -1214,7 +1214,7 @@
       "fatPer100": 0.5
     },
     {
-      "id": "f25",
+      "id": "lubina",
       "name": "Lubina",
       "category": "fish",
       "kcalPer100": 97,
@@ -1223,7 +1223,7 @@
       "fatPer100": 2
     },
     {
-      "id": "f26",
+      "id": "caballa",
       "name": "Caballa",
       "category": "fish",
       "kcalPer100": 205,
@@ -1232,7 +1232,7 @@
       "fatPer100": 13.9
     },
     {
-      "id": "f27",
+      "id": "pulpo",
       "name": "Pulpo",
       "category": "fish",
       "kcalPer100": 82,
@@ -1241,7 +1241,7 @@
       "fatPer100": 1
     },
     {
-      "id": "f28",
+      "id": "surimi",
       "name": "Surimi",
       "category": "fish",
       "kcalPer100": 99,
@@ -1250,7 +1250,7 @@
       "fatPer100": 0.9
     },
     {
-      "id": "f29",
+      "id": "mejillones",
       "name": "Mejillones",
       "category": "fish",
       "kcalPer100": 86,
@@ -1259,7 +1259,7 @@
       "fatPer100": 2.2
     },
     {
-      "id": "f3",
+      "id": "huevo_entero",
       "name": "Huevo entero",
       "category": "eggsDairy",
       "kcalPer100": 143,
@@ -1268,7 +1268,7 @@
       "fatPer100": 9.5
     },
     {
-      "id": "f30",
+      "id": "clara_de_huevo",
       "name": "Clara de huevo",
       "category": "eggsDairy",
       "kcalPer100": 52,
@@ -1277,7 +1277,7 @@
       "fatPer100": 0.2
     },
     {
-      "id": "f6",
+      "id": "yogur_griego",
       "name": "Yogur griego",
       "category": "eggsDairy",
       "kcalPer100": 97,
@@ -1286,7 +1286,7 @@
       "fatPer100": 5
     },
     {
-      "id": "f31",
+      "id": "yogur_natural",
       "name": "Yogur natural",
       "category": "eggsDairy",
       "kcalPer100": 61,
@@ -1295,7 +1295,7 @@
       "fatPer100": 3.3
     },
     {
-      "id": "f32",
+      "id": "yogur_natural_desnatado",
       "name": "Yogur natural desnatado",
       "category": "eggsDairy",
       "kcalPer100": 56,
@@ -1304,7 +1304,7 @@
       "fatPer100": 0.2
     },
     {
-      "id": "f33",
+      "id": "leche_entera",
       "name": "Leche entera",
       "category": "eggsDairy",
       "kcalPer100": 61,
@@ -1313,7 +1313,7 @@
       "fatPer100": 3.3
     },
     {
-      "id": "f34",
+      "id": "leche_semidesnatada",
       "name": "Leche semidesnatada",
       "category": "eggsDairy",
       "kcalPer100": 46,
@@ -1322,7 +1322,7 @@
       "fatPer100": 1.6
     },
     {
-      "id": "f35",
+      "id": "leche_desnatada",
       "name": "Leche desnatada",
       "category": "eggsDairy",
       "kcalPer100": 34,
@@ -1331,7 +1331,7 @@
       "fatPer100": 0.1
     },
     {
-      "id": "f36",
+      "id": "kefir",
       "name": "Kéfir",
       "category": "eggsDairy",
       "kcalPer100": 42,
@@ -1340,7 +1340,7 @@
       "fatPer100": 1
     },
     {
-      "id": "f37",
+      "id": "queso_fresco_batido_0",
       "name": "Queso fresco batido 0 %",
       "category": "eggsDairy",
       "kcalPer100": 46,
@@ -1349,7 +1349,7 @@
       "fatPer100": 0.1
     },
     {
-      "id": "f38",
+      "id": "queso_cottage",
       "name": "Queso cottage",
       "category": "eggsDairy",
       "kcalPer100": 98,
@@ -1358,7 +1358,7 @@
       "fatPer100": 4.3
     },
     {
-      "id": "f39",
+      "id": "queso_fresco_tipo_burgos",
       "name": "Queso fresco tipo Burgos",
       "category": "eggsDairy",
       "kcalPer100": 174,
@@ -1367,7 +1367,7 @@
       "fatPer100": 11.5
     },
     {
-      "id": "f40",
+      "id": "queso_curado",
       "name": "Queso curado",
       "category": "eggsDairy",
       "kcalPer100": 394,
@@ -1376,7 +1376,7 @@
       "fatPer100": 32
     },
     {
-      "id": "f41",
+      "id": "mozzarella",
       "name": "Mozzarella",
       "category": "eggsDairy",
       "kcalPer100": 299,
@@ -1385,7 +1385,7 @@
       "fatPer100": 22.4
     },
     {
-      "id": "f2",
+      "id": "arroz_blanco_cocido",
       "name": "Arroz blanco cocido",
       "category": "grains",
       "kcalPer100": 130,
@@ -1394,7 +1394,7 @@
       "fatPer100": 0.3
     },
     {
-      "id": "f42",
+      "id": "arroz_blanco_crudo",
       "name": "Arroz blanco crudo",
       "category": "grains",
       "kcalPer100": 365,
@@ -1403,7 +1403,7 @@
       "fatPer100": 0.7
     },
     {
-      "id": "f43",
+      "id": "arroz_integral_cocido",
       "name": "Arroz integral cocido",
       "category": "grains",
       "kcalPer100": 123,
@@ -1412,7 +1412,7 @@
       "fatPer100": 1
     },
     {
-      "id": "f5",
+      "id": "avena",
       "name": "Avena",
       "category": "grains",
       "kcalPer100": 379,
@@ -1421,7 +1421,7 @@
       "fatPer100": 6.5
     },
     {
-      "id": "f44",
+      "id": "pasta_cocida",
       "name": "Pasta cocida",
       "category": "grains",
       "kcalPer100": 158,
@@ -1430,7 +1430,7 @@
       "fatPer100": 0.9
     },
     {
-      "id": "f45",
+      "id": "pasta_cruda",
       "name": "Pasta cruda",
       "category": "grains",
       "kcalPer100": 371,
@@ -1439,7 +1439,7 @@
       "fatPer100": 1.5
     },
     {
-      "id": "f46",
+      "id": "pan_blanco_barra",
       "name": "Pan blanco (barra)",
       "category": "grains",
       "kcalPer100": 261,
@@ -1448,7 +1448,7 @@
       "fatPer100": 1.6
     },
     {
-      "id": "f47",
+      "id": "pan_integral",
       "name": "Pan integral",
       "category": "grains",
       "kcalPer100": 247,
@@ -1457,7 +1457,7 @@
       "fatPer100": 3.4
     },
     {
-      "id": "f48",
+      "id": "pan_de_molde",
       "name": "Pan de molde",
       "category": "grains",
       "kcalPer100": 265,
@@ -1466,7 +1466,7 @@
       "fatPer100": 3.3
     },
     {
-      "id": "f49",
+      "id": "tortilla_de_trigo_wrap",
       "name": "Tortilla de trigo (wrap)",
       "category": "grains",
       "kcalPer100": 310,
@@ -1475,7 +1475,7 @@
       "fatPer100": 8
     },
     {
-      "id": "f50",
+      "id": "tortitas_de_arroz",
       "name": "Tortitas de arroz",
       "category": "grains",
       "kcalPer100": 387,
@@ -1484,7 +1484,7 @@
       "fatPer100": 2.8
     },
     {
-      "id": "f51",
+      "id": "quinoa_cocida",
       "name": "Quinoa cocida",
       "category": "grains",
       "kcalPer100": 120,
@@ -1493,7 +1493,7 @@
       "fatPer100": 1.9
     },
     {
-      "id": "f52",
+      "id": "cuscus_cocido",
       "name": "Cuscús cocido",
       "category": "grains",
       "kcalPer100": 112,
@@ -1502,7 +1502,7 @@
       "fatPer100": 0.2
     },
     {
-      "id": "f53",
+      "id": "copos_de_maiz",
       "name": "Copos de maíz",
       "category": "grains",
       "kcalPer100": 357,
@@ -1511,7 +1511,7 @@
       "fatPer100": 0.4
     },
     {
-      "id": "f54",
+      "id": "harina_de_trigo",
       "name": "Harina de trigo",
       "category": "grains",
       "kcalPer100": 364,
@@ -1520,7 +1520,7 @@
       "fatPer100": 1
     },
     {
-      "id": "f55",
+      "id": "patata_cocida",
       "name": "Patata cocida",
       "category": "grains",
       "kcalPer100": 87,
@@ -1529,7 +1529,7 @@
       "fatPer100": 0.1
     },
     {
-      "id": "f56",
+      "id": "boniato_asado",
       "name": "Boniato asado",
       "category": "grains",
       "kcalPer100": 90,
@@ -1538,7 +1538,7 @@
       "fatPer100": 0.2
     },
     {
-      "id": "f57",
+      "id": "lentejas_cocidas",
       "name": "Lentejas cocidas",
       "category": "legumes",
       "kcalPer100": 116,
@@ -1547,7 +1547,7 @@
       "fatPer100": 0.4
     },
     {
-      "id": "f58",
+      "id": "garbanzos_cocidos",
       "name": "Garbanzos cocidos",
       "category": "legumes",
       "kcalPer100": 164,
@@ -1556,7 +1556,7 @@
       "fatPer100": 2.6
     },
     {
-      "id": "f59",
+      "id": "alubias_cocidas",
       "name": "Alubias cocidas",
       "category": "legumes",
       "kcalPer100": 140,
@@ -1565,7 +1565,7 @@
       "fatPer100": 0.6
     },
     {
-      "id": "f60",
+      "id": "guisantes",
       "name": "Guisantes",
       "category": "legumes",
       "kcalPer100": 81,
@@ -1574,7 +1574,7 @@
       "fatPer100": 0.4
     },
     {
-      "id": "f61",
+      "id": "edamame",
       "name": "Edamame",
       "category": "legumes",
       "kcalPer100": 121,
@@ -1583,7 +1583,7 @@
       "fatPer100": 5.2
     },
     {
-      "id": "f62",
+      "id": "tofu_firme",
       "name": "Tofu firme",
       "category": "legumes",
       "kcalPer100": 144,
@@ -1592,7 +1592,7 @@
       "fatPer100": 8.7
     },
     {
-      "id": "f63",
+      "id": "soja_texturizada",
       "name": "Soja texturizada",
       "category": "legumes",
       "kcalPer100": 330,
@@ -1601,7 +1601,7 @@
       "fatPer100": 1
     },
     {
-      "id": "f64",
+      "id": "hummus",
       "name": "Hummus",
       "category": "legumes",
       "kcalPer100": 166,
@@ -1610,7 +1610,7 @@
       "fatPer100": 9.6
     },
     {
-      "id": "f65",
+      "id": "brocoli",
       "name": "Brócoli",
       "category": "vegetables",
       "kcalPer100": 34,
@@ -1619,7 +1619,7 @@
       "fatPer100": 0.4
     },
     {
-      "id": "f66",
+      "id": "espinacas",
       "name": "Espinacas",
       "category": "vegetables",
       "kcalPer100": 23,
@@ -1628,7 +1628,7 @@
       "fatPer100": 0.4
     },
     {
-      "id": "f67",
+      "id": "tomate",
       "name": "Tomate",
       "category": "vegetables",
       "kcalPer100": 18,
@@ -1637,7 +1637,7 @@
       "fatPer100": 0.2
     },
     {
-      "id": "f68",
+      "id": "lechuga",
       "name": "Lechuga",
       "category": "vegetables",
       "kcalPer100": 15,
@@ -1646,7 +1646,7 @@
       "fatPer100": 0.2
     },
     {
-      "id": "f69",
+      "id": "zanahoria",
       "name": "Zanahoria",
       "category": "vegetables",
       "kcalPer100": 41,
@@ -1655,7 +1655,7 @@
       "fatPer100": 0.2
     },
     {
-      "id": "f70",
+      "id": "pepino",
       "name": "Pepino",
       "category": "vegetables",
       "kcalPer100": 15,
@@ -1664,7 +1664,7 @@
       "fatPer100": 0.1
     },
     {
-      "id": "f71",
+      "id": "pimiento_rojo",
       "name": "Pimiento rojo",
       "category": "vegetables",
       "kcalPer100": 31,
@@ -1673,7 +1673,7 @@
       "fatPer100": 0.3
     },
     {
-      "id": "f72",
+      "id": "cebolla",
       "name": "Cebolla",
       "category": "vegetables",
       "kcalPer100": 40,
@@ -1682,7 +1682,7 @@
       "fatPer100": 0.1
     },
     {
-      "id": "f73",
+      "id": "calabacin",
       "name": "Calabacín",
       "category": "vegetables",
       "kcalPer100": 17,
@@ -1691,7 +1691,7 @@
       "fatPer100": 0.3
     },
     {
-      "id": "f74",
+      "id": "champinones",
       "name": "Champiñones",
       "category": "vegetables",
       "kcalPer100": 22,
@@ -1700,7 +1700,7 @@
       "fatPer100": 0.3
     },
     {
-      "id": "f75",
+      "id": "judias_verdes",
       "name": "Judías verdes",
       "category": "vegetables",
       "kcalPer100": 31,
@@ -1709,7 +1709,7 @@
       "fatPer100": 0.2
     },
     {
-      "id": "f76",
+      "id": "esparragos",
       "name": "Espárragos",
       "category": "vegetables",
       "kcalPer100": 20,
@@ -1718,7 +1718,7 @@
       "fatPer100": 0.1
     },
     {
-      "id": "f77",
+      "id": "coliflor",
       "name": "Coliflor",
       "category": "vegetables",
       "kcalPer100": 25,
@@ -1727,7 +1727,7 @@
       "fatPer100": 0.3
     },
     {
-      "id": "f78",
+      "id": "berenjena",
       "name": "Berenjena",
       "category": "vegetables",
       "kcalPer100": 25,
@@ -1736,7 +1736,7 @@
       "fatPer100": 0.2
     },
     {
-      "id": "f4",
+      "id": "platano",
       "name": "Plátano",
       "category": "fruits",
       "kcalPer100": 89,
@@ -1745,7 +1745,7 @@
       "fatPer100": 0.3
     },
     {
-      "id": "f79",
+      "id": "manzana",
       "name": "Manzana",
       "category": "fruits",
       "kcalPer100": 52,
@@ -1754,7 +1754,7 @@
       "fatPer100": 0.2
     },
     {
-      "id": "f80",
+      "id": "naranja",
       "name": "Naranja",
       "category": "fruits",
       "kcalPer100": 47,
@@ -1763,7 +1763,7 @@
       "fatPer100": 0.1
     },
     {
-      "id": "f81",
+      "id": "fresas",
       "name": "Fresas",
       "category": "fruits",
       "kcalPer100": 32,
@@ -1772,7 +1772,7 @@
       "fatPer100": 0.3
     },
     {
-      "id": "f82",
+      "id": "kiwi",
       "name": "Kiwi",
       "category": "fruits",
       "kcalPer100": 61,
@@ -1781,7 +1781,7 @@
       "fatPer100": 0.5
     },
     {
-      "id": "f83",
+      "id": "pera",
       "name": "Pera",
       "category": "fruits",
       "kcalPer100": 57,
@@ -1790,7 +1790,7 @@
       "fatPer100": 0.1
     },
     {
-      "id": "f84",
+      "id": "uvas",
       "name": "Uvas",
       "category": "fruits",
       "kcalPer100": 69,
@@ -1799,7 +1799,7 @@
       "fatPer100": 0.2
     },
     {
-      "id": "f85",
+      "id": "pina",
       "name": "Piña",
       "category": "fruits",
       "kcalPer100": 50,
@@ -1808,7 +1808,7 @@
       "fatPer100": 0.1
     },
     {
-      "id": "f86",
+      "id": "sandia",
       "name": "Sandía",
       "category": "fruits",
       "kcalPer100": 30,
@@ -1817,7 +1817,7 @@
       "fatPer100": 0.2
     },
     {
-      "id": "f87",
+      "id": "melon",
       "name": "Melón",
       "category": "fruits",
       "kcalPer100": 34,
@@ -1826,7 +1826,7 @@
       "fatPer100": 0.2
     },
     {
-      "id": "f88",
+      "id": "arandanos",
       "name": "Arándanos",
       "category": "fruits",
       "kcalPer100": 57,
@@ -1835,7 +1835,7 @@
       "fatPer100": 0.3
     },
     {
-      "id": "f89",
+      "id": "mango",
       "name": "Mango",
       "category": "fruits",
       "kcalPer100": 60,
@@ -1844,7 +1844,7 @@
       "fatPer100": 0.4
     },
     {
-      "id": "f90",
+      "id": "melocoton",
       "name": "Melocotón",
       "category": "fruits",
       "kcalPer100": 39,
@@ -1853,7 +1853,7 @@
       "fatPer100": 0.3
     },
     {
-      "id": "f91",
+      "id": "aguacate",
       "name": "Aguacate",
       "category": "fruits",
       "kcalPer100": 160,
@@ -1862,7 +1862,7 @@
       "fatPer100": 14.7
     },
     {
-      "id": "f92",
+      "id": "datiles",
       "name": "Dátiles",
       "category": "fruits",
       "kcalPer100": 277,
@@ -1871,7 +1871,7 @@
       "fatPer100": 0.2
     },
     {
-      "id": "f93",
+      "id": "pasas",
       "name": "Pasas",
       "category": "fruits",
       "kcalPer100": 299,
@@ -1880,7 +1880,7 @@
       "fatPer100": 0.5
     },
     {
-      "id": "f94",
+      "id": "almendras",
       "name": "Almendras",
       "category": "nuts",
       "kcalPer100": 579,
@@ -1889,7 +1889,7 @@
       "fatPer100": 49.9
     },
     {
-      "id": "f95",
+      "id": "nueces",
       "name": "Nueces",
       "category": "nuts",
       "kcalPer100": 654,
@@ -1898,7 +1898,7 @@
       "fatPer100": 65.2
     },
     {
-      "id": "f96",
+      "id": "cacahuetes",
       "name": "Cacahuetes",
       "category": "nuts",
       "kcalPer100": 567,
@@ -1907,7 +1907,7 @@
       "fatPer100": 49.2
     },
     {
-      "id": "f97",
+      "id": "crema_de_cacahuete",
       "name": "Crema de cacahuete",
       "category": "nuts",
       "kcalPer100": 588,
@@ -1916,7 +1916,7 @@
       "fatPer100": 50.4
     },
     {
-      "id": "f98",
+      "id": "anacardos",
       "name": "Anacardos",
       "category": "nuts",
       "kcalPer100": 553,
@@ -1925,7 +1925,7 @@
       "fatPer100": 43.9
     },
     {
-      "id": "f99",
+      "id": "pistachos",
       "name": "Pistachos",
       "category": "nuts",
       "kcalPer100": 560,
@@ -1934,7 +1934,7 @@
       "fatPer100": 45.3
     },
     {
-      "id": "f100",
+      "id": "avellanas",
       "name": "Avellanas",
       "category": "nuts",
       "kcalPer100": 628,
@@ -1943,7 +1943,7 @@
       "fatPer100": 60.8
     },
     {
-      "id": "f101",
+      "id": "semillas_de_chia",
       "name": "Semillas de chía",
       "category": "nuts",
       "kcalPer100": 486,
@@ -1952,7 +1952,7 @@
       "fatPer100": 30.7
     },
     {
-      "id": "f102",
+      "id": "pipas_de_girasol_peladas",
       "name": "Pipas de girasol peladas",
       "category": "nuts",
       "kcalPer100": 584,
@@ -1961,7 +1961,7 @@
       "fatPer100": 51.5
     },
     {
-      "id": "f103",
+      "id": "aceite_de_oliva_virgen_extra",
       "name": "Aceite de oliva virgen extra",
       "category": "fats",
       "kcalPer100": 884,
@@ -1970,7 +1970,7 @@
       "fatPer100": 100
     },
     {
-      "id": "f104",
+      "id": "aceite_de_girasol",
       "name": "Aceite de girasol",
       "category": "fats",
       "kcalPer100": 884,
@@ -1979,7 +1979,7 @@
       "fatPer100": 100
     },
     {
-      "id": "f105",
+      "id": "mantequilla",
       "name": "Mantequilla",
       "category": "fats",
       "kcalPer100": 717,
@@ -1988,7 +1988,7 @@
       "fatPer100": 81.1
     },
     {
-      "id": "f106",
+      "id": "aceitunas_verdes",
       "name": "Aceitunas verdes",
       "category": "fats",
       "kcalPer100": 145,
@@ -1997,7 +1997,7 @@
       "fatPer100": 15.3
     },
     {
-      "id": "f107",
+      "id": "mayonesa",
       "name": "Mayonesa",
       "category": "fats",
       "kcalPer100": 680,
@@ -2006,7 +2006,7 @@
       "fatPer100": 75
     },
     {
-      "id": "f108",
+      "id": "zumo_de_naranja",
       "name": "Zumo de naranja",
       "category": "drinks",
       "kcalPer100": 45,
@@ -2015,7 +2015,7 @@
       "fatPer100": 0.2
     },
     {
-      "id": "f109",
+      "id": "bebida_de_soja_sin_azucar",
       "name": "Bebida de soja sin azúcar",
       "category": "drinks",
       "kcalPer100": 33,
@@ -2024,7 +2024,7 @@
       "fatPer100": 1.8
     },
     {
-      "id": "f110",
+      "id": "refresco_de_cola",
       "name": "Refresco de cola",
       "category": "drinks",
       "kcalPer100": 42,
@@ -2033,7 +2033,7 @@
       "fatPer100": 0
     },
     {
-      "id": "f111",
+      "id": "bebida_isotonica",
       "name": "Bebida isotónica",
       "category": "drinks",
       "kcalPer100": 26,
@@ -2042,7 +2042,7 @@
       "fatPer100": 0
     },
     {
-      "id": "f112",
+      "id": "chocolate_negro_70",
       "name": "Chocolate negro 70 %",
       "category": "sweets",
       "kcalPer100": 598,
@@ -2051,7 +2051,7 @@
       "fatPer100": 42.6
     },
     {
-      "id": "f113",
+      "id": "miel",
       "name": "Miel",
       "category": "sweets",
       "kcalPer100": 304,
@@ -2060,7 +2060,7 @@
       "fatPer100": 0
     },
     {
-      "id": "f114",
+      "id": "mermelada",
       "name": "Mermelada",
       "category": "sweets",
       "kcalPer100": 250,
@@ -2069,7 +2069,7 @@
       "fatPer100": 0.1
     },
     {
-      "id": "f115",
+      "id": "azucar",
       "name": "Azúcar",
       "category": "sweets",
       "kcalPer100": 387,
@@ -2078,7 +2078,7 @@
       "fatPer100": 0
     },
     {
-      "id": "f116",
+      "id": "galletas_maria",
       "name": "Galletas María",
       "category": "sweets",
       "kcalPer100": 436,
@@ -2087,7 +2087,7 @@
       "fatPer100": 12
     },
     {
-      "id": "f117",
+      "id": "patatas_fritas_de_bolsa",
       "name": "Patatas fritas de bolsa",
       "category": "sweets",
       "kcalPer100": 536,
@@ -2096,7 +2096,7 @@
       "fatPer100": 34
     },
     {
-      "id": "f118",
+      "id": "proteina_whey_en_polvo",
       "name": "Proteína whey en polvo",
       "category": "supplements",
       "kcalPer100": 400,
@@ -2105,7 +2105,7 @@
       "fatPer100": 6
     },
     {
-      "id": "f119",
+      "id": "caseina_en_polvo",
       "name": "Caseína en polvo",
       "category": "supplements",
       "kcalPer100": 360,
@@ -2114,7 +2114,7 @@
       "fatPer100": 1.5
     },
     {
-      "id": "f120",
+      "id": "barrita_de_proteinas",
       "name": "Barrita de proteínas",
       "category": "supplements",
       "kcalPer100": 350,

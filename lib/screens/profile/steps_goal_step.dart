@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import '../../data/app_store.dart';
-import '../../data/formatters.dart';
+import '../../data/store/app_store.dart';
+import '../../data/common/formatters.dart';
 import '../../models/models.dart';
 import '../onboarding/onboarding_widgets.dart';
 

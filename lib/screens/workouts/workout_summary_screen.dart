@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../data/formatters.dart';
+import '../../data/common/formatters.dart';
 import '../../models/models.dart';
 import 'sets_table.dart';
 import '../../widgets/responsive.dart';

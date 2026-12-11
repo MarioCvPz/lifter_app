@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:lifter_app/data/app_store.dart';
-import 'package:lifter_app/data/stats.dart';
-import 'package:lifter_app/data/week_summary.dart';
+import 'package:lifter_app/data/store/app_store.dart';
+import 'package:lifter_app/data/progress/stats.dart';
+import 'package:lifter_app/data/progress/week_summary.dart';
 import 'package:lifter_app/models/models.dart';
 import 'package:lifter_app/screens/profile/training_settings.dart';
 import 'package:lifter_app/screens/progress/progress_screen.dart';

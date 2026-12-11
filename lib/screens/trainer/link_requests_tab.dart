@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../../data/app_store.dart';
-import '../../data/client_report.dart';
+import '../../data/store/app_store.dart';
+import '../../data/trainer/client_report.dart';
 import '../../models/models.dart';
 
 /// Pestaña "Solicitudes": los usuarios que han enviado una solicitud con

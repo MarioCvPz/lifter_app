@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../data/catalog.dart';
+import '../../data/catalog/catalog.dart';
 import '../../models/models.dart';
 
 /// La misma para "Añadir ejercicio" y "Sustituir". No muestra

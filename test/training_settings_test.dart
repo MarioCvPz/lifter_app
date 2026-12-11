@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:lifter_app/data/app_store.dart';
+import 'package:lifter_app/data/store/app_store.dart';
 import 'package:lifter_app/screens/profile/save_training_profile.dart';
 import 'package:lifter_app/screens/profile/training_settings.dart';
 

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../../data/stats.dart';
-import '../../data/workout_draft.dart';
+import '../../data/progress/stats.dart';
+import '../../data/workouts/workout_draft.dart';
 import 'live_workout_screen.dart';
 import '../../widgets/responsive.dart';
 

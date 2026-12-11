@@ -1,4 +1,4 @@
-import '../models/models.dart';
+import '../../models/models.dart';
 import 'routine_generator.dart';
 
 // Borrador del entrenamiento en directo, en Dart puro para poder probarlo

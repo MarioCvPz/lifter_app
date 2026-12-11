@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import '../../data/app_store.dart';
-import '../../data/trainer_link.dart';
+import '../../data/store/app_store.dart';
+import '../../data/trainer/trainer_link.dart';
 import '../../widgets/confirm_dialog.dart';
 
 /// Tarjeta "Mi entrenador" de Perfil. Tiene tres estados

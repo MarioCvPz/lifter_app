@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
-import '../../data/app_store.dart';
-import '../../data/client_report.dart';
-import '../../data/report_export.dart';
+import '../../data/store/app_store.dart';
+import '../../data/trainer/client_report.dart';
+import '../../data/trainer/report_export.dart';
 import '../../models/models.dart';
 import '../routines/routine_widgets.dart';
 import 'assign_day_sheet.dart';

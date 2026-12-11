@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1690" height="930" viewBox="0 0 1690 930" font-family="Segoe UI, Arial, sans-serif">
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#c2410c"/></marker>
+<marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#15803d"/></marker>
+<marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#475569"/></marker>
+</defs>
+<rect width="1690" height="930" fill="#ffffff"/>
+<text x="40" y="52" font-size="28" font-weight="800" fill="#111">LiFTeR+ · Base de datos Cloud Firestore (NoSQL documental)</text>
+<text x="40" y="80" font-size="15" fill="#555">Colecciones de documentos. No hay JOIN ni claves foráneas: los datos se relacionan guardando ids o copiando el dato dentro del documento.</text>
+<rect x="40" y="120" width="250" height="190" rx="18" fill="#f8fafc" stroke="#475569" stroke-width="2"/>
+<text x="60" y="152" font-size="19" font-weight="700" fill="#475569">Firebase Authentication</text>
+<text x="60" y="174" font-size="13" fill="#555">Inicio de sesión</text>
+<rect x="60" y="190" width="210" height="86" rx="10" fill="#fff" stroke="#475569" stroke-width="1.6"/>
+<path d="M60 200 a10 10 0 0 1 10 -10 h190 a10 10 0 0 1 10 10 v22 h-210 z" fill="#e2e8f0"/>
+<text x="72" y="212" font-size="14.5" font-weight="700" fill="#1a1a1a" font-family="Consolas, monospace">Usuario</text>
+<text x="72" y="246" font-size="13" fill="#333" font-weight="400">uid  (identificador único)</text>
+<text x="72" y="265" font-size="13" fill="#333" font-weight="400">email · Google</text>
+<text x="44" y="338" font-size="13" font-weight="600" fill="#475569">El uid de Authentication es</text>
+<text x="44" y="356" font-size="13" font-weight="600" fill="#475569">el id del documento en users.</text>
+<rect x="340" y="120" width="640" height="760" rx="18" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+<text x="360" y="152" font-size="19" font-weight="700" fill="#1d4ed8">users/{uid}</text>
+<text x="360" y="174" font-size="13" fill="#555">Un documento por persona. Todo lo suyo cuelga de él como subcolecciones.</text>
+<rect x="360" y="192" width="600" height="124" rx="10" fill="#fff" stroke="#1d4ed8" stroke-width="1.6"/>
+<path d="M360 202 a10 10 0 0 1 10 -10 h580 a10 10 0 0 1 10 10 v22 h-600 z" fill="#dbeafe"/>
+<text x="372" y="214" font-size="14.5" font-weight="700" fill="#1a1a1a" font-family="Consolas, monospace">Documento del perfil</text>
+<text x="372" y="248" font-size="13" fill="#333" font-weight="400">name · email · sex · birthDate · heightCm · weightKg</text>
+<text x="372" y="267" font-size="13" fill="#333" font-weight="400">goal · experience · activityLevel · trainingDays · sessionMinutes</text>
+<text x="372" y="286" font-size="13" fill="#333" font-weight="400">trainingPlace · equipment · injuries · stepsGoal · onboardingCompleted</text>
+<text x="372" y="305" font-size="13" fill="#333" font-weight="400">role:  user | trainer | admin   (lo cambia solo un admin)</text>
+<text x="360" y="382" font-size="14" font-weight="700" fill="#1d4ed8">Subcolecciones</text>
+<rect x="360" y="398" width="190" height="124" rx="10" fill="#fff" stroke="#1d4ed8" stroke-width="1.6"/>
+<path d="M360 408 a10 10 0 0 1 10 -10 h170 a10 10 0 0 1 10 10 v22 h-190 z" fill="#dbeafe"/>
+<text x="372" y="420" font-size="14.5" font-weight="700" fill="#1a1a1a" font-family="Consolas, monospace">workouts/{id}</text>
+<text x="372" y="454" font-size="13" fill="#333" font-weight="400">date · durationMin</text>
+<text x="372" y="473" font-size="13" fill="#15803d" font-weight="600">⧉ exercises[ ] + series</text>
+<text x="372" y="492" font-size="13" fill="#333" font-weight="400">   (reps, weightKg, comment)</text>
+<text x="372" y="511" font-size="13" fill="#c2410c" font-weight="600">→ routineId</text>
+<rect x="565" y="398" width="190" height="105" rx="10" fill="#fff" stroke="#1d4ed8" stroke-width="1.6"/>
+<path d="M565 408 a10 10 0 0 1 10 -10 h170 a10 10 0 0 1 10 10 v22 h-190 z" fill="#dbeafe"/>
+<text x="577" y="420" font-size="14.5" font-weight="700" fill="#1a1a1a" font-family="Consolas, monospace">routines/{id}</text>
+<text x="577" y="454" font-size="13" fill="#333" font-weight="400">name · description</text>
+<text x="577" y="473" font-size="13" fill="#15803d" font-weight="600">⧉ exercises[ ]</text>
+<text x="577" y="492" font-size="13" fill="#333" font-weight="400">recommendedDays</text>
+<rect x="770" y="398" width="190" height="124" rx="10" fill="#fff" stroke="#1d4ed8" stroke-width="1.6"/>
+<path d="M770 408 a10 10 0 0 1 10 -10 h170 a10 10 0 0 1 10 10 v22 h-190 z" fill="#dbeafe"/>
+<text x="782" y="420" font-size="14.5" font-weight="700" fill="#1a1a1a" font-family="Consolas, monospace">plan/current</text>
+<text x="782" y="454" font-size="13" fill="#333" font-weight="400">generatedAt</text>
+<text x="782" y="473" font-size="13" fill="#333" font-weight="400">days[ ] → tipo de día</text>
+<text x="782" y="492" font-size="13" fill="#15803d" font-weight="600">⧉ exercises[ ] con series,</text>
+<text x="782" y="511" font-size="13" fill="#333" font-weight="400">   reps y descanso</text>
+<rect x="360" y="558" width="190" height="86" rx="10" fill="#fff" stroke="#1d4ed8" stroke-width="1.6"/>
+<path d="M360 568 a10 10 0 0 1 10 -10 h170 a10 10 0 0 1 10 10 v22 h-190 z" fill="#dbeafe"/>
+<text x="372" y="580" font-size="14.5" font-weight="700" fill="#1a1a1a" font-family="Consolas, monospace">nutrition/{id}</text>
+<text x="372" y="614" font-size="13" fill="#15803d" font-weight="600">⧉ food (copia)</text>
+<text x="372" y="633" font-size="13" fill="#333" font-weight="400">grams · date</text>
+<rect x="565" y="558" width="190" height="86" rx="10" fill="#fff" stroke="#1d4ed8" stroke-width="1.6"/>
+<path d="M565 568 a10 10 0 0 1 10 -10 h170 a10 10 0 0 1 10 10 v22 h-190 z" fill="#dbeafe"/>
+<text x="577" y="580" font-size="14.5" font-weight="700" fill="#1a1a1a" font-family="Consolas, monospace">water/{día}</text>
+<text x="577" y="614" font-size="13" fill="#333" font-weight="400">ml · date</text>
+<text x="577" y="633" font-size="13" fill="#333" font-weight="400">Un documento por día</text>
+<rect x="770" y="558" width="190" height="86" rx="10" fill="#fff" stroke="#1d4ed8" stroke-width="1.6"/>
+<path d="M770 568 a10 10 0 0 1 10 -10 h170 a10 10 0 0 1 10 10 v22 h-190 z" fill="#dbeafe"/>
+<text x="782" y="580" font-size="14.5" font-weight="700" fill="#1a1a1a" font-family="Consolas, monospace">weights/{día}</text>
+<text x="782" y="614" font-size="13" fill="#333" font-weight="400">kg · date</text>
+<text x="782" y="633" font-size="13" fill="#333" font-weight="400">Un documento por día</text>
+<rect x="360" y="680" width="190" height="86" rx="10" fill="#fff" stroke="#1d4ed8" stroke-width="1.6"/>
+<path d="M360 690 a10 10 0 0 1 10 -10 h170 a10 10 0 0 1 10 10 v22 h-190 z" fill="#dbeafe"/>
+<text x="372" y="702" font-size="14.5" font-weight="700" fill="#1a1a1a" font-family="Consolas, monospace">steps/{día}</text>
+<text x="372" y="736" font-size="13" fill="#333" font-weight="400">steps · date</text>
+<text x="372" y="755" font-size="13" fill="#333" font-weight="400">Un documento por día</text>
+<rect x="565" y="680" width="190" height="86" rx="10" fill="#fff" stroke="#1d4ed8" stroke-width="1.6"/>
+<path d="M565 690 a10 10 0 0 1 10 -10 h170 a10 10 0 0 1 10 10 v22 h-190 z" fill="#dbeafe"/>
+<text x="577" y="702" font-size="14.5" font-weight="700" fill="#1a1a1a" font-family="Consolas, monospace">coach/settings</text>
+<text x="577" y="736" font-size="13" fill="#333" font-weight="400">kcalTarget · stepsGoal</text>
+<text x="577" y="755" font-size="13" fill="#333" font-weight="400">Lo escribe el entrenador</text>
+<rect x="770" y="680" width="190" height="105" rx="10" fill="#fff" stroke="#1d4ed8" stroke-width="1.6"/>
+<path d="M770 690 a10 10 0 0 1 10 -10 h170 a10 10 0 0 1 10 10 v22 h-190 z" fill="#dbeafe"/>
+<text x="782" y="702" font-size="14.5" font-weight="700" fill="#1a1a1a" font-family="Consolas, monospace">coachReplies/{id}</text>
+<text x="782" y="736" font-size="13" fill="#c2410c" font-weight="600">→ workoutId</text>
+<text x="782" y="755" font-size="13" fill="#333" font-weight="400">reply · readAt</text>
+<text x="782" y="774" font-size="13" fill="#333" font-weight="400">Lo escribe el entrenador</text>
+<text x="360" y="838" font-size="13" fill="#1e3a8a">Acceso: cada usuario lee y escribe lo suyo. Su entrenador (vínculo aceptado)</text>
+<text x="360" y="856" font-size="13" fill="#1e3a8a">y los admins pueden leerlo; coach y coachReplies solo los escribe el entrenador.</text>
+<rect x="1130" y="120" width="520" height="330" rx="18" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
+<text x="1150" y="152" font-size="19" font-weight="700" fill="#15803d">Catálogo común</text>
+<text x="1150" y="174" font-size="13" fill="#555">Lo leen todos; solo un admin lo modifica.</text>
+<rect x="1150" y="192" width="152" height="143" rx="10" fill="#fff" stroke="#15803d" stroke-width="1.6"/>
+<path d="M1150 202 a10 10 0 0 1 10 -10 h132 a10 10 0 0 1 10 10 v22 h-152 z" fill="#dcfce7"/>
+<text x="1162" y="214" font-size="14.5" font-weight="700" fill="#1a1a1a" font-family="Consolas, monospace">exercises/{id}</text>
+<text x="1162" y="248" font-size="13" fill="#333" font-weight="400">ej.: flexiones</text>
+<text x="1162" y="267" font-size="13" fill="#333" font-weight="400">name · muscleGroup</text>
+<text x="1162" y="286" font-size="13" fill="#333" font-weight="400">equipment · level</text>
+<text x="1162" y="305" font-size="13" fill="#333" font-weight="400">pattern · type</text>
+<text x="1162" y="324" font-size="13" fill="#333" font-weight="400">stressedZones</text>
+<rect x="1314" y="192" width="152" height="124" rx="10" fill="#fff" stroke="#15803d" stroke-width="1.6"/>
+<path d="M1314 202 a10 10 0 0 1 10 -10 h132 a10 10 0 0 1 10 10 v22 h-152 z" fill="#dcfce7"/>
+<text x="1326" y="214" font-size="14.5" font-weight="700" fill="#1a1a1a" font-family="Consolas, monospace">foods/{id}</text>
+<text x="1326" y="248" font-size="13" fill="#333" font-weight="400">ej.: pechuga_de_pollo</text>
+<text x="1326" y="267" font-size="13" fill="#333" font-weight="400">name · category</text>
+<text x="1326" y="286" font-size="13" fill="#333" font-weight="400">kcalPer100</text>
+<text x="1326" y="305" font-size="13" fill="#333" font-weight="400">protein/carbs/fat</text>
+<rect x="1478" y="192" width="152" height="105" rx="10" fill="#fff" stroke="#15803d" stroke-width="1.6"/>
+<path d="M1478 202 a10 10 0 0 1 10 -10 h132 a10 10 0 0 1 10 10 v22 h-152 z" fill="#dcfce7"/>
+<text x="1490" y="214" font-size="14.5" font-weight="700" fill="#1a1a1a" font-family="Consolas, monospace">routineTemplates</text>
+<text x="1490" y="248" font-size="13" fill="#333" font-weight="400">ej.: tpl-full</text>
+<text x="1490" y="267" font-size="13" fill="#333" font-weight="400">name · description</text>
+<text x="1490" y="286" font-size="13" fill="#15803d" font-weight="600">⧉ exercises[ ]</text>
+<text x="1150" y="428" font-size="12.5" fill="#166534">Origen: assets/seed/catalog.json (lo sube un admin desde la app)</text>
+<rect x="1130" y="480" width="520" height="400" rx="18" fill="#fff7ed" stroke="#c2410c" stroke-width="2"/>
+<text x="1150" y="512" font-size="19" font-weight="700" fill="#c2410c">Entrenador ↔ cliente</text>
+<text x="1150" y="534" font-size="13" fill="#555">Colecciones que unen usuarios por su uid.</text>
+<rect x="1150" y="560" width="220" height="86" rx="10" fill="#fff" stroke="#c2410c" stroke-width="1.6"/>
+<path d="M1150 570 a10 10 0 0 1 10 -10 h200 a10 10 0 0 1 10 10 v22 h-220 z" fill="#ffedd5"/>
+<text x="1162" y="582" font-size="14.5" font-weight="700" fill="#1a1a1a" font-family="Consolas, monospace">trainerCodes/{código}</text>
+<text x="1162" y="616" font-size="13" fill="#333" font-weight="400">Código de 6 caracteres</text>
+<text x="1162" y="635" font-size="13" fill="#c2410c" font-weight="600">→ trainerId</text>
+<rect x="1400" y="560" width="230" height="124" rx="10" fill="#fff" stroke="#c2410c" stroke-width="1.6"/>
+<path d="M1400 570 a10 10 0 0 1 10 -10 h210 a10 10 0 0 1 10 10 v22 h-230 z" fill="#ffedd5"/>
+<text x="1412" y="582" font-size="14.5" font-weight="700" fill="#1a1a1a" font-family="Consolas, monospace">trainerLinks/{uidCliente}</text>
+<text x="1412" y="616" font-size="13" fill="#c2410c" font-weight="600">→ clientId · clientName</text>
+<text x="1412" y="635" font-size="13" fill="#c2410c" font-weight="600">→ trainerId · trainerName</text>
+<text x="1412" y="654" font-size="13" fill="#c2410c" font-weight="600">→ code</text>
+<text x="1412" y="673" font-size="13" fill="#333" font-weight="400">status:  pending | accepted</text>
+<rect x="1150" y="715" width="220" height="105" rx="10" fill="#fff" stroke="#c2410c" stroke-width="1.6"/>
+<path d="M1150 725 a10 10 0 0 1 10 -10 h200 a10 10 0 0 1 10 10 v22 h-220 z" fill="#ffedd5"/>
+<text x="1162" y="737" font-size="14.5" font-weight="700" fill="#1a1a1a" font-family="Consolas, monospace">assignedRoutines/{id}</text>
+<text x="1162" y="771" font-size="13" fill="#c2410c" font-weight="600">→ trainerId · trainerName</text>
+<text x="1162" y="790" font-size="13" fill="#c2410c" font-weight="600">→ userId · userName</text>
+<text x="1162" y="809" font-size="13" fill="#15803d" font-weight="600">⧉ exercises[ ] · dayNumber</text>
+<text x="1400" y="716" font-size="13" fill="#7c2d12" font-weight="700">Cómo se vinculan</text>
+<text x="1400" y="738" font-size="13" fill="#7c2d12">1. El entrenador crea su código.</text>
+<text x="1400" y="757" font-size="13" fill="#7c2d12">2. El cliente lo introduce: se crea</text>
+<text x="1400" y="776" font-size="13" fill="#7c2d12">    trainerLinks con status pending.</text>
+<text x="1400" y="795" font-size="13" fill="#7c2d12">3. El entrenador acepta: accepted.</text>
+<text x="1400" y="814" font-size="13" fill="#7c2d12">4. Ya puede leer los datos del</text>
+<text x="1400" y="833" font-size="13" fill="#7c2d12">    cliente y asignarle rutinas,</text>
+<text x="1400" y="852" font-size="13" fill="#7c2d12">    plan y objetivos.</text>
+<path d="M270 240 L 358 240" fill="none" stroke="#475569" stroke-width="2.2"  marker-end="url(#ak)"/>
+<path d="M1130 410 L 984 410" fill="none" stroke="#15803d" stroke-width="2.2" stroke-dasharray="2 5" stroke-linecap="round" marker-end="url(#ag)"/>
+<text x="1055" y="352" font-size="13" font-weight="600" fill="#15803d" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="5">Se copian dentro de</text>
+<text x="1055" y="368" font-size="13" font-weight="600" fill="#15803d" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="5">workouts, routines,</text>
+<text x="1055" y="384" font-size="13" font-weight="600" fill="#15803d" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="5">plan y nutrition</text>
+<path d="M1130 590 L 984 590" fill="none" stroke="#c2410c" stroke-width="2.2" stroke-dasharray="8 6" marker-end="url(#ah)"/>
+<text x="1055" y="556" font-size="13" font-weight="600" fill="#c2410c" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="5">clientId · trainerId</text>
+<text x="1055" y="572" font-size="13" font-weight="600" fill="#c2410c" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="5">userId → users/{uid}</text>
+<path d="M1398 650 L 1374 650" fill="none" stroke="#c2410c" stroke-width="2.2" stroke-dasharray="8 6" marker-end="url(#ah)"/>
+<text x="1385" y="672" font-size="12" font-weight="600" fill="#c2410c" text-anchor="middle">code</text>
+<g font-size="13" fill="#333">
+<rect x="40" y="730" width="270" height="168" rx="12" fill="#fafafa" stroke="#ddd"/>
+<text x="56" y="756" font-weight="700" font-size="14">Leyenda</text>
+<rect x="56" y="772" width="34" height="18" rx="5" fill="#eff6ff" stroke="#1d4ed8"/><text x="100" y="786">Subcolección (dentro del padre)</text>
+<line x1="56" y1="812" x2="90" y2="812" stroke="#c2410c" stroke-width="2.2" stroke-dasharray="8 6"/><text x="100" y="817">→ Referencia por id</text>
+<line x1="56" y1="842" x2="90" y2="842" stroke="#15803d" stroke-width="2.2" stroke-dasharray="2 5" stroke-linecap="round"/><text x="100" y="847">⧉ Copia embebida del dato</text>
+<text x="56" y="874" fill="#666" font-size="12">{id} = id del documento</text>
+</g>
+</svg>

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../data/app_store.dart';
+import '../../data/store/app_store.dart';
 import '../../models/models.dart';
 
 /// Si falla, muestra el error y la pantalla sigue abierta. Si va bien,

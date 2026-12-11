@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../data/app_store.dart';
+import '../../data/store/app_store.dart';
 import '../../models/models.dart';
 import '../onboarding/steps/activity_step.dart';
 import '../onboarding/steps/availability_step.dart';

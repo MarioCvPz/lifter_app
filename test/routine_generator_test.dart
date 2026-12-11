@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:lifter_app/data/app_store.dart';
-import 'package:lifter_app/data/routine_generator.dart';
-import 'package:lifter_app/data/stats.dart';
+import 'package:lifter_app/data/store/app_store.dart';
+import 'package:lifter_app/data/workouts/routine_generator.dart';
+import 'package:lifter_app/data/progress/stats.dart';
 import 'package:lifter_app/models/models.dart';
 
 import 'helpers.dart';

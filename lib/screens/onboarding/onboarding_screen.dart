@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../../data/app_store.dart';
-import '../../data/routine_generator.dart';
+import '../../data/store/app_store.dart';
+import '../../data/workouts/routine_generator.dart';
 import '../../models/models.dart';
 import '../../widgets/brand.dart';
 import 'plan_view.dart';

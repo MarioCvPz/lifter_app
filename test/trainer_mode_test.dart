@@ -3,11 +3,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:lifter_app/app.dart';
-import 'package:lifter_app/data/app_store.dart';
-import 'package:lifter_app/data/client_overview.dart';
-import 'package:lifter_app/data/nutrition_calculator.dart';
-import 'package:lifter_app/data/stats.dart';
-import 'package:lifter_app/data/trainer_link.dart';
+import 'package:lifter_app/data/store/app_store.dart';
+import 'package:lifter_app/data/trainer/client_overview.dart';
+import 'package:lifter_app/data/nutrition/nutrition_calculator.dart';
+import 'package:lifter_app/data/progress/stats.dart';
+import 'package:lifter_app/data/trainer/trainer_link.dart';
 import 'package:lifter_app/models/models.dart';
 import 'package:lifter_app/screens/trainer/client_screen.dart';
 import 'package:lifter_app/screens/trainer/trainer_shell.dart';

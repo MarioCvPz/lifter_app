@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import '../../data/workout_draft.dart';
+import '../../data/workouts/workout_draft.dart';
 import '../../models/models.dart';
 
 /// Los campos vacíos muestran como pista lo de la última vez ([hint]).

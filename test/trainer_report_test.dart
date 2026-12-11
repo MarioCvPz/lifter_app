@@ -3,8 +3,8 @@ import 'dart:convert';
 import 'package:excel/excel.dart' as xl;
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:lifter_app/data/client_report.dart';
-import 'package:lifter_app/data/report_export.dart';
+import 'package:lifter_app/data/trainer/client_report.dart';
+import 'package:lifter_app/data/trainer/report_export.dart';
 import 'package:lifter_app/models/models.dart';
 
 const _bench = Exercise(

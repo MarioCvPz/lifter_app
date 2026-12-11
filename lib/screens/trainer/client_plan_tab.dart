@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
-import '../../data/app_store.dart';
-import '../../data/coach_plan.dart';
-import '../../data/routine_generator.dart';
+import '../../data/store/app_store.dart';
+import '../../data/trainer/coach_plan.dart';
+import '../../data/workouts/routine_generator.dart';
 import '../../models/models.dart';
 import '../../widgets/confirm_dialog.dart';
 import '../workouts/exercise_picker.dart';

@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 
-import '../models/models.dart';
-import 'app_store.dart';
-import 'formatters.dart' show shortDate;
-import 'nutrition_calculator.dart';
-import 'routine_generator.dart';
+import '../../models/models.dart';
+import '../store/app_store.dart';
+import '../common/formatters.dart' show shortDate;
+import '../nutrition/nutrition_calculator.dart';
+import '../workouts/routine_generator.dart';
 import 'week_summary.dart';
-import 'workout_draft.dart';
+import '../workouts/workout_draft.dart';
 
 /// Datos calculados a partir del store. No leen ni escriben en Firestore.
 extension AppStoreStats on AppStore {

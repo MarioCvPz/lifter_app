@@ -3,9 +3,9 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import '../../data/app_store.dart';
-import '../../data/stats.dart';
-import '../../data/workout_draft.dart';
+import '../../data/store/app_store.dart';
+import '../../data/progress/stats.dart';
+import '../../data/workouts/workout_draft.dart';
 import '../../models/models.dart';
 import 'exercise_card.dart';
 import 'exercise_info_sheet.dart';

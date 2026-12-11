@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../data/app_store.dart';
+import '../../data/store/app_store.dart';
 import '../../widgets/brand.dart';
 import '../../widgets/pill_nav_bar.dart';
 import 'clients_screen.dart';

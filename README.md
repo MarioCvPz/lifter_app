@@ -68,38 +68,24 @@ El estado se gestiona con `ChangeNotifier` + `InheritedNotifier` de Flutter, sin
 
 ## Estructura del código
 
+La explicación completa, con qué hay en cada carpeta y dónde mirar para cambiar algo, está en [ARQUITECTURA.md](ARQUITECTURA.md).
+
 ```
 lib/
-├── main.dart              # Inicializa Firebase y lanza la app
-├── app.dart               # MaterialApp: tema, idioma y elección entre login, cuestionario y app
-├── firebase_options.dart  # Configuración de Firebase para web
-├── models/
-│   └── models.dart        # Modelos (Exercise, Workout, Routine, UserProfile, TrainingPlan…)
-├── data/
-│   ├── app_store.dart          # Estado global + lectura/escritura en Firestore
-│   ├── auth_service.dart       # Login, registro, Google y logout
-│   ├── routine_generator.dart  # Genera y actualiza el plan de entrenamiento
-│   ├── workout_draft.dart      # Lógica del entrenamiento en directo
-│   ├── nutrition_calculator.dart # Calorías y macros objetivo
-│   ├── stats.dart              # Rachas, volumen, agua, entreno de hoy…
-│   ├── achievements.dart       # Insignias
-│   ├── client_report.dart      # Estadísticas de un usuario para el entrenador
-│   ├── report_export.dart      # Informes en Excel y PDF
-│   └── catalog.dart            # Carga inicial del catálogo desde assets/seed
-├── screens/
-│   ├── auth/              # Login y registro
-│   ├── onboarding/        # Cuestionario inicial y "Tu plan"
-│   ├── shell/             # Barra de navegación inferior
-│   ├── home/              # Inicio
-│   ├── workouts/          # Historial, vista previa y entrenamiento en directo
-│   ├── routines/          # Rutinas y plantillas
-│   ├── nutrition/         # Comidas y macros
-│   ├── profile/           # Perfil, edición y ajustes de entrenamiento
-│   ├── trainer/           # Panel del entrenador
-│   └── admin/             # Panel de administración
-├── theme/
-│   └── app_theme.dart     # Tema oscuro
-└── widgets/               # Componentes reutilizables (marca, ayuda contextual)
+├── main.dart, app.dart   # Arranque, tema y primera pantalla
+├── models/               # Clases de datos, un archivo por tema (user, workout, plan, nutrition…)
+├── data/                 # Lógica y estado
+│   ├── store/            # AppStore (estado + Firestore) y sus acciones por tema
+│   ├── auth/             # Login, registro y Google
+│   ├── catalog/          # Catálogo inicial
+│   ├── workouts/         # Generador del plan y entreno en directo
+│   ├── nutrition/        # Calorías y macros
+│   ├── progress/         # Estadísticas, nota semanal e insignias
+│   ├── trainer/          # Clientes, informes Excel/PDF y códigos
+│   └── common/           # Formatos de fechas y números
+├── screens/              # Pantallas, una carpeta por sección
+├── widgets/              # Componentes reutilizables
+└── theme/                # Temas oscuro y claro
 ```
 
 **Flujo de datos:** las pantallas nunca acceden a Firebase directamente. Leen el estado con `SessionScope.of(context)` y llaman a sus métodos, por ejemplo `addWorkout`. `AppStore` escucha Firestore en tiempo real (`snapshots()`) y llama a `notifyListeners()`, lo que hace que la interfaz se redibuje sola. La lógica (generador, entrenamiento en directo, nutrición, estadísticas) está en Dart puro, sin Flutter ni Firebase, y por eso se prueba con tests normales.

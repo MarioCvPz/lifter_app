@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
-import '../../data/app_store.dart';
-import '../../data/client_overview.dart';
-import '../../data/client_report.dart';
+import '../../data/store/app_store.dart';
+import '../../data/trainer/client_overview.dart';
+import '../../data/trainer/client_report.dart';
 import '../../models/models.dart';
 import '../workouts/exercise_card.dart';
 

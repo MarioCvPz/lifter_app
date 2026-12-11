@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import '../data/app_store.dart';
-import '../data/formatters.dart';
-import '../data/stats.dart';
+import '../data/store/app_store.dart';
+import '../data/common/formatters.dart';
+import '../data/progress/stats.dart';
 import '../models/models.dart';
 
 /// Abre la hoja para apuntar el peso de un día (hoy por defecto). Si ese

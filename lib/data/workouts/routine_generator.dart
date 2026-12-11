@@ -1,4 +1,4 @@
-import '../models/models.dart';
+import '../../models/models.dart';
 
 /// El plan nuevo y los avisos para el usuario ("Hemos cambiado Zancadas por
 /// Sentadilla goblet porque ya no tienes mancuernas.").

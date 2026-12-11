@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import '../models/models.dart';
+import '../../models/models.dart';
 
 /// Calorías y macros diarios a partir del perfil: basal → mantenimiento →
 /// calorías objetivo → macros.

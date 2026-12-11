@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
-import '../../data/app_store.dart';
-import '../../data/stats.dart';
-import '../../data/week_summary.dart';
+import '../../data/store/app_store.dart';
+import '../../data/progress/stats.dart';
+import '../../data/progress/week_summary.dart';
 import '../../widgets/brand.dart';
 import '../../widgets/help.dart';
 import '../home/day_workout_card.dart';

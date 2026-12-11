@@ -3,7 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
-import '../../data/week_summary.dart';
+import '../../data/progress/week_summary.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/brand.dart';
 

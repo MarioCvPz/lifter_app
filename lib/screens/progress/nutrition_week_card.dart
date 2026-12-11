@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../data/week_summary.dart';
+import '../../data/progress/week_summary.dart';
 import 'day_circles.dart';
 
 /// Tarjeta "Nutrición" ("5 de 7 días") con un círculo por día:

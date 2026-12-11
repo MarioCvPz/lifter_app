@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:lifter_app/data/app_store.dart';
-import 'package:lifter_app/data/catalog.dart';
-import 'package:lifter_app/data/stats.dart';
+import 'package:lifter_app/data/store/app_store.dart';
+import 'package:lifter_app/data/catalog/catalog.dart';
+import 'package:lifter_app/data/progress/stats.dart';
 import 'package:lifter_app/models/models.dart';
 import 'package:lifter_app/screens/home/home_screen.dart';
 import 'package:lifter_app/screens/nutrition/food_catalog_screen.dart';

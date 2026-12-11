@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../data/workout_draft.dart';
+import '../../data/workouts/workout_draft.dart';
 import '../../models/models.dart';
 import 'exercise_menu.dart';
 import 'set_row.dart';

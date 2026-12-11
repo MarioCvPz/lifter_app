@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../data/catalog.dart';
+import '../../data/catalog/catalog.dart';
 import '../../models/models.dart';
 import '../../theme/app_theme.dart';
 import '../workouts/live_workout_screen.dart';

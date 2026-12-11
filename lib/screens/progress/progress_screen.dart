@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
-import '../../data/app_store.dart';
-import '../../data/stats.dart';
-import '../../data/week_summary.dart';
+import '../../data/store/app_store.dart';
+import '../../data/progress/stats.dart';
+import '../../data/progress/week_summary.dart';
 import '../../widgets/brand.dart';
 import '../../widgets/coach_badge.dart';
 import '../../widgets/help.dart';

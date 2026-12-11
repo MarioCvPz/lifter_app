@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../data/workout_draft.dart';
+import '../../data/workouts/workout_draft.dart';
 import '../../widgets/help.dart';
 
 /// "Terminar entrenamiento" no está aquí: es el botón del final de la lista.

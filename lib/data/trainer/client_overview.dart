@@ -1,7 +1,7 @@
-import '../models/models.dart';
-import 'formatters.dart';
-import 'nutrition_calculator.dart';
-import 'week_summary.dart';
+import '../../models/models.dart';
+import '../common/formatters.dart';
+import '../nutrition/nutrition_calculator.dart';
+import '../progress/week_summary.dart';
 
 /// Datos de un cliente para la lista "Mis clientes" del modo entrenador: su
 /// nota de la semana, los avisos y sus notas. Es Dart puro: recibe los

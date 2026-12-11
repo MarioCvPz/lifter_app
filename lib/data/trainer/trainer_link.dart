@@ -1,6 +1,6 @@
 import 'dart:math';
 
-import '../models/models.dart';
+import '../../models/models.dart';
 
 /// Códigos de entrenador: 6 caracteres en mayúsculas, sin los que se
 /// confunden al dictarlos o copiarlos (O, 0, I, 1). Solo calcula: no lee

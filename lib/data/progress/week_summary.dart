@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
-import '../models/models.dart';
-import 'formatters.dart';
+import '../../models/models.dart';
+import '../common/formatters.dart';
 
 /// Estado de un día en la tarjeta "Entrenos" de Progreso.
 enum WorkoutDayStatus {

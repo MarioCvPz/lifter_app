@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../data/client_overview.dart';
+import '../../data/trainer/client_overview.dart';
 
 /// Color de la nota de la semana según su nivel: verde (≥ 70), ámbar
 /// (50–69) o rojizo (< 50). Son colores del tema, así que cambian con el

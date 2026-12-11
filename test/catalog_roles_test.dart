@@ -3,9 +3,9 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:lifter_app/data/achievements.dart';
-import 'package:lifter_app/data/app_store.dart';
-import 'package:lifter_app/data/catalog.dart';
+import 'package:lifter_app/data/progress/achievements.dart';
+import 'package:lifter_app/data/store/app_store.dart';
+import 'package:lifter_app/data/catalog/catalog.dart';
 import 'package:lifter_app/models/models.dart';
 
 import 'helpers.dart';
@@ -77,6 +77,30 @@ void main() {
     });
     expect(old.category, FoodCategory.other);
     expect(FoodCategory.fromName('inventada'), FoodCategory.other);
+  });
+
+  test('Los alimentos del archivo tienen id descriptivo y único', () {
+    final ids = [for (final f in readSeed().foods) f.id];
+    expect(ids.toSet().length, ids.length);
+    for (final id in ids) {
+      expect(id, matches(RegExp(r'^[a-z0-9]+(_[a-z0-9]+)*$')));
+      expect(id, isNot(matches(RegExp(r'^f\d+$'))));
+    }
+    expect(ids, contains('pechuga_de_pollo'));
+  });
+
+  test('Al actualizar se borran solo los alimentos con id antiguo', () {
+    final seed = readSeed();
+    final store = AppStore()
+      ..foods.addAll([
+        Food.fromMap({...chicken.toMap(), 'id': 'f1'}),
+        Food.fromMap({...chicken.toMap(), 'id': 'f120'}),
+        // Creado a mano por un admin: id aleatorio de Firestore.
+        Food.fromMap({...chicken.toMap(), 'id': 'aB3xYz9QpL'}),
+        // Ya con el id nuevo.
+        Food.fromMap({...chicken.toMap(), 'id': 'pechuga_de_pollo'}),
+      ]);
+    expect([for (final f in store.legacySeedFoods(seed)) f.id], ['f1', 'f120']);
   });
 
   test('Solo un admin puede subir los alimentos del archivo', () async {

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'app_store.dart';
+import '../store/app_store.dart';
 import 'stats.dart';
 
 /// Se calculan al vuelo a partir de los entrenos, comidas y agua.

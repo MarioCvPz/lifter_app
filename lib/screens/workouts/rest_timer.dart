@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../data/workout_draft.dart';
+import '../../data/workouts/workout_draft.dart';
 import '../../widgets/responsive.dart';
 
 /// Devuelve los segundos elegidos, o null. El interruptor avisa al momento

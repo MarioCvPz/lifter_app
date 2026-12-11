@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../../data/app_store.dart';
-import '../../data/formatters.dart';
+import '../../data/store/app_store.dart';
+import '../../data/common/formatters.dart';
 import '../../models/models.dart';
 import '../../widgets/brand.dart';
 import '../onboarding/steps/availability_step.dart';

@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 
-import '../../data/client_overview.dart';
-import '../../data/client_report.dart';
+import '../../data/trainer/client_overview.dart';
+import '../../data/trainer/client_report.dart';
 // Solo lo que hace falta: formatters.dart también tiene un `shortDate`
 // (con otro formato) y chocaría con el de client_report.dart.
-import '../../data/formatters.dart'
+import '../../data/common/formatters.dart'
     show formatKg, formatThousands, relativeDayLabel;
-import '../../data/week_summary.dart';
+import '../../data/progress/week_summary.dart';
 import '../../models/models.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/brand.dart';

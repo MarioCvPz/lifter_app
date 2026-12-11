@@ -2,7 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/services.dart';
 
-import '../models/models.dart';
+import '../../models/models.dart';
 
 // El catálogo vive en Firestore. Este archivo solo sirve para la carga
 // inicial desde assets/seed/catalog.json.

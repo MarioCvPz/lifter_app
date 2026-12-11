@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:lifter_app/app.dart';
-import 'package:lifter_app/data/app_store.dart';
+import 'package:lifter_app/data/store/app_store.dart';
 import 'package:lifter_app/models/models.dart';
 
 import 'helpers.dart';

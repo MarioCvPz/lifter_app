@@ -1,5 +1,5 @@
-import '../models/models.dart';
-import 'routine_generator.dart';
+import '../../models/models.dart';
+import '../workouts/routine_generator.dart';
 
 /// Cambios que hace el entrenador en el plan de su cliente. Todo lo que
 /// toca queda marcado como suyo ([PlanExercise.byTrainer]) y como
