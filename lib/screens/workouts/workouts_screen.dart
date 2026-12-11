@@ -63,6 +63,11 @@ class _WorkoutsScreenState extends State<WorkoutsScreen> {
       today: now,
     );
     final weeksBack = WeekSummary.weeksBackAllowed(store.accountCreatedAt, now);
+    // "Registrar" solo sale en un día sin entreno del plan y sin entreno
+    // hecho: así no se guardan dos entrenos en el mismo día.
+    final canRegister =
+        store.workoutFor(_selected.weekday) == null &&
+        store.doneWorkoutOn(_selected) == null;
 
     return Scaffold(
       appBar: const BrandAppBar(
@@ -70,15 +75,20 @@ class _WorkoutsScreenState extends State<WorkoutsScreen> {
         help: HelpTopic.workouts,
       ),
       floatingActionButtonLocation: const ContentEndFabLocation(),
-      floatingActionButton: FloatingActionButton.extended(
-        onPressed: () {
-          Navigator.of(
-            context,
-          ).push(MaterialPageRoute(builder: (_) => const LiveWorkoutScreen()));
-        },
-        icon: const Icon(Icons.add),
-        label: const Text('Registrar'),
-      ),
+      floatingActionButton: canRegister
+          ? FloatingActionButton.extended(
+              onPressed: () {
+                // Se guarda en el día elegido, no siempre en hoy.
+                Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder: (_) => LiveWorkoutScreen(date: _selected),
+                  ),
+                );
+              },
+              icon: const Icon(Icons.add),
+              label: const Text('Registrar'),
+            )
+          : null,
       body: ListView(
         padding: Responsive.padding(
           context,

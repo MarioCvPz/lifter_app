@@ -6,6 +6,7 @@ import 'package:lifter_app/data/progress/stats.dart';
 import 'package:lifter_app/data/workouts/workout_draft.dart';
 import 'package:lifter_app/models/models.dart';
 import 'package:lifter_app/screens/home/home_screen.dart';
+import 'package:lifter_app/screens/workouts/live_workout_screen.dart';
 import 'package:lifter_app/screens/workouts/workout_summary_screen.dart';
 import 'package:lifter_app/screens/workouts/workouts_screen.dart';
 import 'package:lifter_app/theme/app_theme.dart';
@@ -27,6 +28,18 @@ TrainingPlan planForToday() => TrainingPlan(
           restSeconds: 90,
         ),
       ],
+    ),
+  ],
+);
+
+/// Plan con un solo día, mañana: hoy es descanso.
+TrainingPlan restToday() => TrainingPlan(
+  generatedAt: DateTime(2026, 11, 10),
+  days: [
+    PlanDay(
+      weekday: DateTime.now().weekday % 7 + 1,
+      type: PlanDayType.push,
+      exercises: const [],
     ),
   ],
 );
@@ -191,20 +204,9 @@ void main() {
   testWidgets('Inicio: un entreno en día de descanso también se ve', (
     tester,
   ) async {
-    // Plan sin el día de hoy: hoy es descanso.
-    final restToday = TrainingPlan(
-      generatedAt: DateTime(2026, 11, 10),
-      days: [
-        PlanDay(
-          weekday: DateTime.now().weekday % 7 + 1,
-          type: PlanDayType.push,
-          exercises: const [],
-        ),
-      ],
-    );
     final store = AppStore()
       ..user = profile()
-      ..plan = restToday;
+      ..plan = restToday();
     store.workouts.add(workoutOn(DateTime.now()));
     await pumpScreen(tester, store, const HomeScreen());
 
@@ -247,6 +249,50 @@ void main() {
     await tester.tap(find.text('Hoy'));
     await tester.pumpAndSettle();
     expect(find.text('Completado'), findsOneWidget);
+  });
+
+  testWidgets('Entrenamientos: "Registrar" no sale si el día tiene entreno '
+      'del plan o uno hecho', (tester) async {
+    // Hoy toca entreno del plan: no hay "Registrar".
+    final planned = AppStore()
+      ..user = profile()
+      ..plan = planForToday();
+    await pumpScreen(tester, planned, const WorkoutsScreen());
+    expect(find.text('Registrar'), findsNothing);
+
+    // Hoy es descanso, pero ya entrenó: tampoco.
+    final trained = AppStore()
+      ..user = profile()
+      ..plan = restToday();
+    trained.workouts.add(workoutOn(DateTime.now()));
+    await pumpScreen(tester, trained, const WorkoutsScreen());
+    expect(find.text('Completado'), findsOneWidget);
+    expect(find.text('Registrar'), findsNothing);
+  });
+
+  testWidgets('Entrenamientos: "Registrar" guarda en el día elegido', (
+    tester,
+  ) async {
+    // Hoy es descanso y no ha entrenado: sí hay "Registrar".
+    final store = AppStore()
+      ..user = profile()
+      ..plan = restToday();
+    await pumpScreen(tester, store, const WorkoutsScreen());
+
+    // Elige el mismo día de la semana pasada, también de descanso.
+    await tester.tap(find.text('‹ Semana anterior'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Registrar'));
+    await tester.pumpAndSettle();
+
+    final now = DateTime.now();
+    final screen = tester.widget<LiveWorkoutScreen>(
+      find.byType(LiveWorkoutScreen),
+    );
+    expect(screen.date, DateTime(now.year, now.month, now.day - 7));
+
+    // Se quita la pantalla para que se cancele el Timer del cronómetro.
+    await tester.pumpWidget(const SizedBox());
   });
 
   test('Completar un día pasado lo guarda con su fecha, no con la de hoy', () {

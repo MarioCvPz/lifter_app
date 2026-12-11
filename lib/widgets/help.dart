@@ -83,8 +83,10 @@ enum HelpTopic {
     (
       Icons.add,
       'Registrar',
-      'Pulsa "Registrar" para apuntar un entreno nuevo desde cero. Para '
-          'hacer el entreno de tu plan, usa la tarjeta de arriba o Inicio.',
+      'En un día de descanso sin entreno, pulsa "Registrar" para apuntar '
+          'uno desde cero; se guarda en el día que tengas elegido. Si el día '
+          'ya tiene entreno del plan o uno hecho, el botón no sale: usa la '
+          'tarjeta del día.',
     ),
     (
       Icons.history,
