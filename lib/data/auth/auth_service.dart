@@ -8,6 +8,9 @@ import '../../models/models.dart';
 /// Al crear una cuenta guarda también su perfil en `users/{uid}`. Los
 /// métodos devuelven null si va bien o el mensaje de error.
 class AuthService {
+  static const _googleWebClientId =
+      '606937997717-3tqotg6hjdej478gb0ka5jo2r5gjshmn.apps.googleusercontent.com';
+
   bool _googleReady = false;
 
   FirebaseAuth get _auth => FirebaseAuth.instance;
@@ -70,9 +73,13 @@ class AuthService {
         // ventana emergente de Firebase.
         cred = await _auth.signInWithPopup(GoogleAuthProvider());
       } else {
-        // En Android el ID de cliente sale de google-services.json.
+        // ID del cliente web (client_type 3 de google-services.json). Se pasa
+        // a mano porque en release la reducción de recursos elimina
+        // default_web_client_id y Google falla con clientConfigurationError.
         if (!_googleReady) {
-          await GoogleSignIn.instance.initialize();
+          await GoogleSignIn.instance.initialize(
+            serverClientId: _googleWebClientId,
+          );
           _googleReady = true;
         }
         final account = await GoogleSignIn.instance.authenticate();
@@ -94,8 +101,8 @@ class AuthService {
           return null;
         case GoogleSignInExceptionCode.clientConfigurationError:
         case GoogleSignInExceptionCode.providerConfigurationError:
-          return 'Google no está configurado: actívalo en Firebase y vuelve '
-              'a descargar google-services.json.';
+          return 'Google no está bien configurado en la app '
+              '(${e.description ?? e.code.name}).';
         default:
           return 'No se pudo entrar con Google: '
               '${e.description ?? e.code.name}';
